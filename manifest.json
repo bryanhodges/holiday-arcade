@@ -1,0 +1,29 @@
+{
+  "name": "Holiday Wonder Arcade",
+  "short_name": "Holiday Arcade",
+  "description": "9 festive Christmas & New Year math, reading, card, and strategy games for kids aged 7 to 11 with profiles, points, and 2-player sibling duels!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#112f25",
+  "theme_color": "#112f25",
+  "icons": [
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
