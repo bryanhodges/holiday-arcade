@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Holiday Wonder Arcade — Nolan & Abby Edition</title>
-  <meta name="description" content="9 festive Christmas & New Year games for Nolan (7) & Abby (11) with profiles, points, trophies, and 2-player duels!" />
+  <title>Holiday Wonder Arcade — Nolan & Abby Deluxe Edition</title>
+  <meta name="description" content="15 festive Christmas & New Year games, Advent Calendar, Snowglobe Shop, Co-Op Raids, 180 Tabletop Mode, and Golden Family Rewards for Nolan (7) & Abby (11)!" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1792,6 +1792,434 @@ html, body {
   }
 }
 
+/* ==========================================================================
+   V2 EXPANSION: Tabletop 180°, Advent Vault, Snowglobe Shop, Rewards,
+   Wordle, Battleship, Air Hockey, Dots & Boxes, Checkers, Co-Op Boss Raid!
+   ========================================================================== */
+
+/* 180° Face-to-Face Tabletop Mode */
+.tabletop-flipped {
+  transform: rotate(180deg);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tabletop-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pill-coins {
+  background: hsla(44, 98%, 54%, 0.22);
+  color: hsl(34, 90%, 26%);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+/* Quick Feature Hub Strip in Lobby */
+.feature-hub-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.hub-banner-btn {
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-panel-border);
+  color: var(--on-dark);
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.14s ease, background-color 0.15s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.hub-banner-btn:hover {
+  transform: translateY(-2px);
+  background: hsla(0, 0%, 100%, 0.13);
+}
+.hub-banner-btn:active {
+  transform: translateY(2px);
+}
+.hub-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  background: var(--gold);
+  color: var(--gold-fg);
+  box-shadow: 0 3px 0 var(--gold-lip);
+}
+
+/* Advent Calendar & Jan 1 Countdown Vault */
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.advent-door {
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  border: none;
+  font-family: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  transition: transform 0.15s ease;
+}
+
+.advent-door.ready {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: 0 4px 0 var(--primary-lip);
+}
+.advent-door.ready:hover { transform: scale(1.04); }
+
+.advent-door.opened {
+  background: #ffffff;
+  color: var(--ink-strong);
+  box-shadow: inset 0 0 0 2px var(--gold), 0 3px 0 var(--surface-cream-shadow);
+}
+
+.advent-door.locked {
+  background: var(--surface-cream-2);
+  color: var(--ink-muted);
+  opacity: 0.62;
+}
+
+.advent-door .d-num {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.advent-door .d-sub {
+  font-size: 1.25rem;
+}
+
+/* Interactive Personal Snowglobe & Workshop Shop */
+.snowglobe-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.snowglobe-dome {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 28px;
+  border: 6px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 12px 28px rgba(255, 255, 255, 0.42), 0 14px 30px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.snowglobe-dome.sky-snow { background: radial-gradient(circle at 50% 30%, #2c5364, #0f2027); }
+.snowglobe-dome.sky-aurora { background: linear-gradient(160deg, #0b486b 0%, #16a085 52%, #0f2027 100%); }
+.snowglobe-dome.sky-candy { background: radial-gradient(circle at 50% 25%, #c0392b, #5b1414); }
+.snowglobe-dome.sky-fireworks { background: radial-gradient(circle at 50% 22%, #1e3c72, #09152b); }
+
+.snowglobe-dome.shaking {
+  animation: globeShake 0.55s ease;
+}
+
+@keyframes globeShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-9deg) translateY(-4px); }
+  40% { transform: rotate(9deg) translateY(-4px); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(6deg); }
+}
+
+.snowglobe-floor {
+  position: absolute;
+  bottom: -14px;
+  left: -10%;
+  width: 120%;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #dce8f2);
+}
+
+.snowglobe-scene-icons {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.snowglobe-pedestal {
+  width: 168px;
+  height: 36px;
+  margin-top: -16px;
+  z-index: 4;
+  border-radius: 12px 12px 18px 18px;
+  background: linear-gradient(180deg, #795548, #4e342e);
+  color: #ffe082;
+  font-weight: 900;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 0 #3e2723;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.shop-item-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 3px 0 var(--surface-cream-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Golden Family Reward Coupons */
+.coupon-ticket {
+  background: linear-gradient(135deg, #fffdf5 0%, #fff3cd 100%);
+  border: 2px dashed hsl(38, 88%, 44%);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.coupon-ticket.claimed {
+  background: linear-gradient(135deg, #ffe57f 0%, #ffd54f 100%);
+  border-style: solid;
+  box-shadow: 0 4px 0 hsl(36, 86%, 38%);
+}
+
+/* GAME 10: Holiday Wordle (Secret Code Word) */
+.wordle-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.wordle-row {
+  display: flex;
+  gap: 8px;
+}
+
+.wordle-cell {
+  width: clamp(46px, 9vw, 58px);
+  height: clamp(48px, 9.5vw, 60px);
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid var(--surface-cream-shadow);
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--ink-strong);
+}
+
+.wordle-cell.st-correct {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+.wordle-cell.st-present {
+  background: var(--gold);
+  border-color: var(--gold-lip);
+  color: var(--gold-fg);
+}
+.wordle-cell.st-absent {
+  background: hsl(200, 14%, 56%);
+  border-color: hsl(200, 14%, 46%);
+  color: #ffffff;
+}
+
+/* GAME 11: Snowball / Starlight Fleet (Battleship + Privacy Curtain) */
+.fleet-grids {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  justify-items: center;
+}
+
+.sea-grid {
+  display: grid;
+  grid-template-columns: repeat(6, clamp(38px, 7.5vw, 48px));
+  grid-template-rows: repeat(6, clamp(38px, 7.5vw, 48px));
+  gap: 5px;
+  background: hsl(204, 68%, 28%);
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 hsl(208, 74%, 18%);
+}
+
+.sea-cell {
+  border: none;
+  border-radius: 8px;
+  background: hsl(200, 74%, 78%);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.sea-cell.ship { background: hsl(200, 48%, 62%); }
+.sea-cell.hit { background: hsl(10, 82%, 56%); color: #ffffff; }
+.sea-cell.miss { background: hsl(204, 52%, 44%); color: #ffffff; opacity: 0.78; }
+
+.privacy-curtain {
+  background: var(--bg-deep);
+  color: var(--on-dark);
+  border-radius: 22px;
+  padding: 36px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* GAME 12: Multi-Touch Penguin / Starlight Air Hockey */
+.hockey-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hockey-canvas {
+  width: min(100%, 680px);
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  background: #e8f6ff;
+  box-shadow: 0 8px 0 var(--board-frame-lip), 0 16px 32px rgba(0, 0, 0, 0.25);
+  touch-action: none;
+}
+
+/* GAME 13: Gift-Wrap Dots & Boxes */
+.dots-board-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* GAME 14: Holiday Checkers */
+.checkers-board {
+  display: grid;
+  grid-template-columns: repeat(8, clamp(34px, 7.6vw, 54px));
+  grid-template-rows: repeat(8, clamp(34px, 7.6vw, 54px));
+  border: 8px solid var(--board-frame);
+  border-radius: 16px;
+  box-shadow: 0 7px 0 var(--board-frame-lip);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.chk-sq {
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+}
+.chk-sq.light { background: hsl(39, 58%, 90%); }
+.chk-sq.dark { background: hsl(156, 36%, 28%); }
+.arcade-shell[data-season="newyear"] .chk-sq.dark { background: hsl(218, 42%, 28%); }
+
+.chk-sq.legal-dest::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: hsla(44, 98%, 56%, 0.88);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+.chk-piece {
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(14px, 2.8vw, 22px);
+  transition: transform 0.14s ease;
+}
+.chk-piece.p1 {
+  background: radial-gradient(circle at 35% 30%, var(--p1-token-inner), var(--p1-token));
+  box-shadow: 0 3px 0 var(--p1-token-lip);
+}
+.chk-piece.p2 {
+  background: radial-gradient(circle at 35% 30%, var(--p2-token-inner), var(--p2-token));
+  box-shadow: 0 3px 0 var(--p2-token-lip);
+}
+.chk-piece.selected {
+  outline: 3px solid #ffffff;
+  transform: scale(1.1);
+}
+
+/* GAME 15: Sibling Co-Op Boss Raid */
+.boss-arena-banner {
+  background: var(--bg-deep);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.boss-hp-outer {
+  height: 24px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.boss-hp-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #ff5252, #ffca28);
+  transition: width 0.25s ease;
+}
+
+@media (max-width: 720px) {
+  .feature-hub-row {
+    grid-template-columns: 1fr;
+  }
+  .advent-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -1896,10 +2324,53 @@ html, body {
       });
     }
 
-    win() {
+    win(style = null) {
+      let chosen = style;
+      try {
+        if (!chosen && window.ArcadeStore) {
+          const p = window.ArcadeStore.getActiveProfile();
+          chosen = p && p.equipped && p.equipped.fanfare;
+        }
+      } catch (_) {}
+      if (chosen === 'royal') {
+        const notes = [392.0, 523.25, 659.25, 783.99, 659.25, 1046.5];
+        notes.forEach((n, i) => this.tone(n, 0.24, 'sawtooth', 0.08, i * 0.08));
+        return;
+      }
+      if (chosen === 'starlaser') {
+        const notes = [587.33, 783.99, 987.77, 1174.66, 1567.98];
+        notes.forEach((n, i) => this.tone(n, 0.19, 'sine', 0.13, i * 0.06, n * 1.08));
+        return;
+      }
       const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
       notes.forEach((n, i) => {
         this.tone(n, 0.22, 'triangle', 0.13, i * 0.075);
+      });
+    }
+
+    coin() {
+      this.tone(987.77, 0.09, 'sine', 0.11, 0);
+      this.tone(1318.5, 0.18, 'sine', 0.12, 0.07);
+    }
+
+    doorOpen() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+        this.tone(n, 0.16, 'sine', 0.11, i * 0.055);
+      });
+    }
+
+    splash() {
+      this.tone(310, 0.16, 'sine', 0.1, 0, 140);
+    }
+
+    boom() {
+      this.tone(150, 0.25, 'sawtooth', 0.12, 0, 65);
+      this.tone(220, 0.18, 'triangle', 0.1, 0.04, 90);
+    }
+
+    goal() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+        this.tone(n, 0.2, 'triangle', 0.14, i * 0.06);
       });
     }
 
@@ -1908,6 +2379,30 @@ html, body {
       notes.forEach((n, i) => {
         this.tone(n, 0.18, 'sine', 0.1, i * 0.055);
       });
+    }
+
+    speak(text) {
+      if (this.muted || !('speechSynthesis' in window)) return false;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(text));
+        utter.rate = 0.94;
+        utter.pitch = 1.05;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const preferred = voices.find(v => /Samantha|Ava|Nicky|Daniel|Google US English/i.test(v.name))
+          || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) utter.voice = preferred;
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    stopSpeak() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
     }
   }
 
@@ -2063,7 +2558,7 @@ html, body {
 })();
 
 /* ==========================================================================
-   Arcade State, Seasonal Date Engine, Profiles, Ranks & Trophy System
+   Arcade State, Seasonal Date Engine, Profiles, Coins, Shop, Advent & Coupons
    ========================================================================== */
 (function () {
   const STORAGE_KEY = 'holiday_wonder_arcade_v2';
@@ -2092,10 +2587,14 @@ html, body {
     { id: 'streak_6', icon: '⚡', name: 'Unstoppable', desc: 'Reach a 6-game streak!' },
     { id: 'c4_champ', icon: '🔴', name: 'Four-in-a-Row Pro', desc: 'Win a game of Festive Four.' },
     { id: 'war_hero', icon: '🃏', name: 'Card Commander', desc: 'Win a game of Holiday War.' },
-    { id: 'math_whiz', icon: '🧮', name: 'Number Ninja', desc: 'Score 150+ in a Math game.' },
-    { id: 'word_wizard', icon: '📚', name: 'Word & Story Detective', desc: 'Win a Reading or Word game.' },
+    { id: 'math_whiz', icon: '🧮', name: 'Number Ninja', desc: 'Score 140+ in a Math game.' },
+    { id: 'word_wizard', icon: '📚', name: 'Word & Story Detective', desc: 'Win a Reading, Wordle, or Word game.' },
     { id: 'ice_master', icon: '🧊', name: 'Ice Rink Architect', desc: 'Clear 3+ Penguin/Skater Ice Mazes.' },
-    { id: 'all_rounder', icon: '🌈', name: 'Grand Explorer', desc: 'Play at least 5 different games!' }
+    { id: 'coop_hero', icon: '🤝', name: 'Sibling Raid Heroes', desc: 'Defeat the Boss in Co-Op Raid!' },
+    { id: 'fleet_admiral', icon: '🚢', name: 'Snowball Admiral', desc: 'Win a match of Snowball/Starlight Fleet.' },
+    { id: 'advent_explorer', icon: '📅', name: 'Calendar Quester', desc: 'Complete 3+ Advent or New Year Doors.' },
+    { id: 'globe_stylist', icon: '🔮', name: 'Snowglobe Designer', desc: 'Unlock a new item in the Workshop Shop!' },
+    { id: 'all_rounder', icon: '🌈', name: 'Grand Explorer', desc: 'Play at least 6 different games!' }
   ];
 
   const RANKS = {
@@ -2116,6 +2615,14 @@ html, body {
       { min: 3500, title: 'New Year Legend', icon: '👑' }
     ]
   };
+
+  const DEFAULT_COUPONS = [
+    { id: 'cp_cocoa', icon: '☕', title: 'Extra Marshmallows in Hot Cocoa', costPts: 400 },
+    { id: 'cp_game', icon: '🎲', title: 'Pick the Next Family Game', costPts: 850 },
+    { id: 'cp_movie', icon: '🎬', title: 'Choose Friday Night Family Movie', costPts: 1400 },
+    { id: 'cp_bedtime', icon: '🌙', title: 'Stay Up 20 Minutes Past Bedtime', costPts: 2100 },
+    { id: 'cp_breakfast', icon: '🥞', title: 'Pick Special Weekend Breakfast', costPts: 3000 }
+  ];
 
   class SafeStore {
     constructor() {
@@ -2140,58 +2647,91 @@ html, body {
   const store = new SafeStore();
 
   function detectSeasonByDate(d = new Date()) {
-    const month = d.getMonth(); // 0 = Jan ... 10 = Nov, 11 = Dec
-    // Nov & Dec = Christmas theme; flips on Jan 1 (month 0+) to New Year's theme!
-    if (month === 10 || month === 11) {
-      return 'christmas';
-    }
+    const month = d.getMonth();
+    if (month === 10 || month === 11) return 'christmas';
     return 'newyear';
   }
 
-  function createProfileObj(name, avatarIdx, ageTier, age = null) {
-    const av = AVATARS[avatarIdx % AVATARS.length];
-    return {
-      id: 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-      name: name.trim().slice(0, 16) || 'Player',
-      age: age,
-      avatar: av.icon,
-      color: av.bg,
-      ageTier: ageTier === 'challenger' ? 'challenger' : 'explorer', // explorer: 7-8, challenger: 9-11
-      points: 0,
-      wins: 0,
-      played: 0,
-      streak: 0,
-      bestStreak: 0,
+  function normalizeProfile(p) {
+    const defaults = {
+      coins: 120,
+      adventOpened: { christmas: [], newyear: [] },
+      stickers: [],
+      ownedItems: ['c_cabin', 'p_penguin', 's_snow', 't_classic', 'f_classic'],
+      equipped: {
+        center: 'c_cabin',
+        pet: 'p_penguin',
+        sky: 's_snow',
+        token: 't_classic',
+        fanfare: 'f_classic'
+      },
+      claimedCoupons: [],
+      redeemedCoupons: [],
       iceCleared: 0,
       gamesPlayed: [],
       bestScores: {},
       badges: []
     };
+    const merged = Object.assign({}, defaults, p);
+    merged.adventOpened = Object.assign({ christmas: [], newyear: [] }, p.adventOpened || {});
+    merged.equipped = Object.assign({}, defaults.equipped, p.equipped || {});
+    if (!Array.isArray(merged.ownedItems)) merged.ownedItems = [...defaults.ownedItems];
+    if (!Array.isArray(merged.stickers)) merged.stickers = [];
+    if (!Array.isArray(merged.claimedCoupons)) merged.claimedCoupons = [];
+    if (!Array.isArray(merged.redeemedCoupons)) merged.redeemedCoupons = [];
+    return merged;
+  }
+
+  function createProfileObj(name, avatarIdx, ageTier, age = null) {
+    const av = AVATARS[avatarIdx % AVATARS.length];
+    return normalizeProfile({
+      id: 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+      name: name.trim().slice(0, 16) || 'Player',
+      age: age,
+      avatar: av.icon,
+      color: av.bg,
+      ageTier: ageTier === 'challenger' ? 'challenger' : 'explorer',
+      points: 0,
+      coins: 120,
+      wins: 0,
+      played: 0,
+      streak: 0,
+      bestStreak: 0
+    });
   }
 
   function getDefaultState() {
     const p1 = createProfileObj('Nolan', 1, 'explorer', 7);
     const p2 = createProfileObj('Abby', 10, 'challenger', 11);
     return {
-      seasonMode: 'auto', // 'auto' | 'christmas' | 'newyear'
+      seasonMode: 'auto',
       muted: false,
+      tabletopMode: false,
+      adventUnlockAll: false,
+      parentPin: '1225',
       activeProfileId: p1.id,
       secondProfileId: p2.id,
       profiles: [p1, p2],
-      rivalries: {} // key: sorted "id1__id2" -> { [id1]: wins, [id2]: wins, ties: 0 }
+      rivalries: {},
+      rewardCoupons: DEFAULT_COUPONS.map(c => Object.assign({}, c))
     };
   }
 
   class ArcadeState {
     constructor() {
       const saved = store.get(STORAGE_KEY);
-      this.data = saved && Array.isArray(saved.profiles) && saved.profiles.length > 0
-        ? Object.assign(getDefaultState(), saved)
-        : getDefaultState();
+      if (saved && Array.isArray(saved.profiles) && saved.profiles.length > 0) {
+        this.data = Object.assign(getDefaultState(), saved);
+        this.data.profiles = this.data.profiles.map(normalizeProfile);
+        if (!Array.isArray(this.data.rewardCoupons) || !this.data.rewardCoupons.length) {
+          this.data.rewardCoupons = DEFAULT_COUPONS.map(c => Object.assign({}, c));
+        }
+      } else {
+        this.data = getDefaultState();
+      }
       this.listeners = [];
       this.lastResolvedSeason = this.getSeason();
 
-      // Watch for live midnight Jan 1 rollover!
       setInterval(() => {
         const current = this.getSeason();
         if (current !== this.lastResolvedSeason) {
@@ -2236,6 +2776,18 @@ html, body {
       this.save();
     }
 
+    toggleTabletop() {
+      this.data.tabletopMode = !this.data.tabletopMode;
+      this.save();
+      return this.data.tabletopMode;
+    }
+
+    toggleAdventUnlockAll() {
+      this.data.adventUnlockAll = !this.data.adventUnlockAll;
+      this.save();
+      return this.data.adventUnlockAll;
+    }
+
     getSeasonCountdownText() {
       const now = new Date();
       const season = this.getSeason();
@@ -2261,7 +2813,10 @@ html, body {
 
     toggleMute() {
       this.data.muted = !this.data.muted;
-      if (window.ArcadeSFX) window.ArcadeSFX.setMuted(this.data.muted);
+      if (window.ArcadeSFX) {
+        window.ArcadeSFX.setMuted(this.data.muted);
+        if (this.data.muted) window.ArcadeSFX.stopSpeak();
+      }
       this.save();
       return this.data.muted;
     }
@@ -2300,8 +2855,8 @@ html, body {
       }
     }
 
-    addProfile(name, avatarIdx, ageTier) {
-      const p = createProfileObj(name, avatarIdx, ageTier);
+    addProfile(name, avatarIdx, ageTier, age = null) {
+      const p = createProfileObj(name, avatarIdx, ageTier, age);
       this.data.profiles.push(p);
       this.data.activeProfileId = p.id;
       this.save();
@@ -2315,6 +2870,7 @@ html, body {
       if (updates.avatar) p.avatar = updates.avatar;
       if (updates.color) p.color = updates.color;
       if (updates.ageTier) p.ageTier = updates.ageTier;
+      if (updates.age !== undefined) p.age = updates.age;
       this.save();
     }
 
@@ -2335,6 +2891,7 @@ html, body {
     resetAllScores() {
       for (const p of this.data.profiles) {
         p.points = 0;
+        p.coins = 120;
         p.wins = 0;
         p.played = 0;
         p.streak = 0;
@@ -2343,6 +2900,8 @@ html, body {
         p.gamesPlayed = [];
         p.bestScores = {};
         p.badges = [];
+        p.claimedCoupons = [];
+        p.redeemedCoupons = [];
       }
       this.data.rivalries = {};
       this.save();
@@ -2363,7 +2922,7 @@ html, body {
 
     awardPoints(profileId, basePoints, opts = {}) {
       const p = this.data.profiles.find(x => x.id === profileId);
-      if (!p) return { added: 0, newBadges: [] };
+      if (!p) return { added: 0, coinsAdded: 0, newBadges: [] };
 
       const { gameId = null, won = true, isIceClear = false } = opts;
       p.played += 1;
@@ -2388,7 +2947,9 @@ html, body {
       }
 
       const added = Math.max(10, Math.round(basePoints + streakBonus));
+      const coinsAdded = Math.max(8, Math.round(added * 0.45));
       p.points += added;
+      p.coins = (p.coins || 0) + coinsAdded;
 
       if (gameId) {
         const prevBest = p.bestScores[gameId] || 0;
@@ -2399,24 +2960,24 @@ html, body {
       this.save();
 
       if (window.ArcadeUI && window.ArcadeUI.toast) {
-        const streakTxt = streakBonus > 0 ? ` (+${streakBonus} Streak!)` : '';
-        window.ArcadeUI.toast(`${p.avatar} ${p.name}: +${added} pts${streakTxt}`);
+        const streakTxt = streakBonus > 0 ? ` (+${streakBonus}🔥)` : '';
+        window.ArcadeUI.toast(`${p.avatar} ${p.name}: +${added} pts${streakTxt} • +${coinsAdded} 🪙`);
         for (const b of newBadges) {
           window.ArcadeUI.toast(`🏅 Unlocked Trophy: ${b.icon} ${b.name}!`);
         }
       }
-      return { added, streakBonus, newBadges };
+      return { added, coinsAdded, streakBonus, newBadges };
     }
 
-    recordDuelResult(p1Id, p2Id, winnerId, gameId, winnerPts = 130, runnerUpPts = 40) {
+    recordDuelResult(p1Id, p2Id, winnerId, gameId, winnerPts = 135, runnerUpPts = 45) {
       const key = [p1Id, p2Id].sort().join('__');
       if (!this.data.rivalries[key]) {
         this.data.rivalries[key] = { [p1Id]: 0, [p2Id]: 0, ties: 0 };
       }
       if (!winnerId) {
         this.data.rivalries[key].ties = (this.data.rivalries[key].ties || 0) + 1;
-        this.awardPoints(p1Id, 75, { gameId, won: true });
-        this.awardPoints(p2Id, 75, { gameId, won: true });
+        this.awardPoints(p1Id, 80, { gameId, won: true });
+        this.awardPoints(p2Id, 80, { gameId, won: true });
       } else {
         this.data.rivalries[key][winnerId] = (this.data.rivalries[key][winnerId] || 0) + 1;
         const loserId = winnerId === p1Id ? p2Id : p1Id;
@@ -2424,6 +2985,13 @@ html, body {
         this.awardPoints(loserId, runnerUpPts, { gameId, won: false });
       }
       this.save();
+    }
+
+    recordCoopVictory(p1Id, p2Id, ptsEach = 145) {
+      this.awardPoints(p1Id, ptsEach, { gameId: 'coop-boss', won: true });
+      if (p2Id && p2Id !== p1Id) {
+        this.awardPoints(p2Id, ptsEach, { gameId: 'coop-boss', won: true });
+      }
     }
 
     getRivalryRecord(p1Id, p2Id) {
@@ -2435,6 +3003,117 @@ html, body {
         p2Wins: rec[p2Id] || 0,
         ties: rec.ties || 0
       };
+    }
+
+    // Advent & New Year Vault Door completion
+    completeAdventDoor(profileId, season, dayNum, stickerIcon) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      if (!p) return false;
+      if (!p.adventOpened[season]) p.adventOpened[season] = [];
+      if (p.adventOpened[season].includes(dayNum)) return false;
+
+      p.adventOpened[season].push(dayNum);
+      if (stickerIcon && !p.stickers.includes(stickerIcon)) {
+        p.stickers.push(stickerIcon);
+      }
+      p.points += 60;
+      p.coins = (p.coins || 0) + 45;
+      const newBadges = this.evaluateBadges(p, 'advent', true, 60);
+      this.save();
+      if (window.ArcadeUI && window.ArcadeUI.toast) {
+        window.ArcadeUI.toast(`${p.avatar} ${p.name} opened Door #${dayNum}! +60 pts • +45 🪙 • Sticker ${stickerIcon}`);
+        for (const b of newBadges) {
+          window.ArcadeUI.toast(`🏅 Unlocked Trophy: ${b.icon} ${b.name}!`);
+        }
+      }
+      return true;
+    }
+
+    // Workshop Shop & Snowglobe Equip
+    buyOrEquipItem(profileId, item) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      if (!p) return { ok: false, reason: 'No profile' };
+      if (!p.ownedItems.includes(item.id)) {
+        if ((p.coins || 0) < item.cost) {
+          return { ok: false, reason: 'Need more coins!' };
+        }
+        p.coins -= item.cost;
+        p.ownedItems.push(item.id);
+        p.equipped[item.slot] = item.id;
+        const newBadges = this.evaluateBadges(p, 'shop', false, 0);
+        this.save();
+        if (window.ArcadeUI && window.ArcadeUI.toast) {
+          window.ArcadeUI.toast(`🛍️ Unlocked & Equipped ${item.icon} ${item.name}!`);
+          for (const b of newBadges) {
+            window.ArcadeUI.toast(`🏅 Unlocked Trophy: ${b.icon} ${b.name}!`);
+          }
+        }
+        return { ok: true, bought: true };
+      } else {
+        p.equipped[item.slot] = item.id;
+        this.save();
+        return { ok: true, bought: false };
+      }
+    }
+
+    // Real-Life Family Reward Coupons + Parent PIN Controls
+    claimCoupon(profileId, couponId) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      const cp = this.data.rewardCoupons.find(c => c.id === couponId);
+      if (!p || !cp) return false;
+      if (p.points < cp.costPts) return false;
+      if (!p.claimedCoupons.includes(couponId)) {
+        p.claimedCoupons.push(couponId);
+        this.save();
+        return true;
+      }
+      return false;
+    }
+
+    toggleRedeemCoupon(profileId, couponId) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      if (!p) return;
+      if (p.redeemedCoupons.includes(couponId)) {
+        p.redeemedCoupons = p.redeemedCoupons.filter(x => x !== couponId);
+      } else {
+        if (!p.claimedCoupons.includes(couponId)) p.claimedCoupons.push(couponId);
+        p.redeemedCoupons.push(couponId);
+      }
+      this.save();
+    }
+
+    addRewardCoupon(icon, title, costPts) {
+      this.data.rewardCoupons.push({
+        id: 'cp_' + Date.now().toString(36),
+        icon: icon || '🎟️',
+        title: title.trim().slice(0, 48) || 'Special Family Reward',
+        costPts: Math.max(50, Number(costPts) || 500)
+      });
+      this.save();
+    }
+
+    deleteRewardCoupon(couponId) {
+      this.data.rewardCoupons = this.data.rewardCoupons.filter(c => c.id !== couponId);
+      this.save();
+    }
+
+    grantParentBonus(profileId, bonusPts, bonusCoins) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      if (!p) return;
+      p.points += Math.max(0, Number(bonusPts) || 0);
+      p.coins = (p.coins || 0) + Math.max(0, Number(bonusCoins) || 0);
+      this.evaluateBadges(p, 'bonus', false, 0);
+      this.save();
+    }
+
+    setParentPin(newPin) {
+      const clean = String(newPin || '').trim();
+      if (clean.length >= 3 && clean.length <= 8) {
+        this.data.parentPin = clean;
+        this.save();
+        return true;
+      }
+      return false;
     }
 
     evaluateBadges(p, gameId, won, earnedPts) {
@@ -2456,15 +3135,21 @@ html, body {
       if (won && gameId === 'connect4') grant('c4_champ');
       if (won && gameId === 'war') grant('war_hero');
       if ((gameId === 'math-blitz' || gameId === 'number-alchemy') && earnedPts >= 140) grant('math_whiz');
-      if (won && (gameId === 'word-mystery' || gameId === 'reading-detective' || gameId === 'word-hunt')) grant('word_wizard');
+      if (won && (gameId === 'word-mystery' || gameId === 'reading-detective' || gameId === 'word-hunt' || gameId === 'word-guess')) grant('word_wizard');
       if ((p.iceCleared || 0) >= 3) grant('ice_master');
-      if (p.gamesPlayed.length >= 5) grant('all_rounder');
+      if (won && gameId === 'coop-boss') grant('coop_hero');
+      if (won && gameId === 'battleship') grant('fleet_admiral');
+      const totalDoors = ((p.adventOpened && p.adventOpened.christmas ? p.adventOpened.christmas.length : 0) +
+                          (p.adventOpened && p.adventOpened.newyear ? p.adventOpened.newyear.length : 0));
+      if (totalDoors >= 3) grant('advent_explorer');
+      if ((p.ownedItems || []).length > 5) grant('globe_stylist');
+      if (p.gamesPlayed.length >= 6) grant('all_rounder');
 
       return unlocked;
     }
   }
 
-  window.ArcadeCatalog = { AVATARS, BADGE_DEFS, RANKS };
+  window.ArcadeCatalog = { AVATARS, BADGE_DEFS, RANKS, DEFAULT_COUPONS };
   window.ArcadeStore = new ArcadeState();
 })();
 
@@ -2898,13 +3583,616 @@ html, body {
     { name: 'Grandmaster Glacier', par: 9, sol: 'DLULDRURU', rows: ['.#..#.G', '###....', '**##.#.', '...#...', '..#...*', '..S.#..', '#.....#'] }
   ];
 
+  const SHOP_ITEMS = [
+    // Centerpieces
+    { id: 'c_cabin', slot: 'center', cat: 'Centerpiece', icon: '🏡', name: 'Cozy Pine Cabin', cost: 0 },
+    { id: 'c_tree', slot: 'center', cat: 'Centerpiece', icon: '🎄', name: 'Grand Holiday Tree', cost: 65 },
+    { id: 'c_castle', slot: 'center', cat: 'Centerpiece', icon: '🏰', name: 'Ice Palace', cost: 110 },
+    { id: 'c_sleigh', slot: 'center', cat: 'Centerpiece', icon: '🛷', name: 'Golden Sleigh', cost: 130 },
+    { id: 'c_rocket', slot: 'center', cat: 'Centerpiece', icon: '🚀', name: 'Starlight Launchpad', cost: 150 },
+
+    // Snowglobe Pets
+    { id: 'p_penguin', slot: 'pet', cat: 'Pet Friend', icon: '🐧', name: 'Pip the Penguin', cost: 0 },
+    { id: 'p_reindeer', slot: 'pet', cat: 'Pet Friend', icon: '🦌', name: 'Dash the Fawn', cost: 60 },
+    { id: 'p_fox', slot: 'pet', cat: 'Pet Friend', icon: '🦊', name: 'Blaze Arctic Fox', cost: 90 },
+    { id: 'p_polar', slot: 'pet', cat: 'Pet Friend', icon: '🐻‍❄️', name: 'Snowball Bear', cost: 115 },
+    { id: 'p_unicorn', slot: 'pet', cat: 'Pet Friend', icon: '🦄', name: 'Aurora Unicorn', cost: 145 },
+    { id: 'p_dragon', slot: 'pet', cat: 'Pet Friend', icon: '🐉', name: 'Starlight Dragon', cost: 180 },
+
+    // Sky Magic
+    { id: 's_snow', slot: 'sky', cat: 'Sky Magic', icon: '❄️', cls: 'sky-snow', name: 'Starry Snowfall', cost: 0 },
+    { id: 's_aurora', slot: 'sky', cat: 'Sky Magic', icon: '🌌', cls: 'sky-aurora', name: 'Northern Lights', cost: 85 },
+    { id: 's_candy', slot: 'sky', cat: 'Sky Magic', icon: '🍬', cls: 'sky-candy', name: 'Peppermint Glow', cost: 95 },
+    { id: 's_fireworks', slot: 'sky', cat: 'Sky Magic', icon: '🎆', cls: 'sky-fireworks', name: 'Midnight Gala Sky', cost: 120 },
+
+    // Game Token Flair & Victory Fanfare
+    { id: 't_classic', slot: 'token', cat: 'Game Flair', icon: '🍬', name: 'Classic Holiday Discs', cost: 0 },
+    { id: 't_gem', slot: 'token', cat: 'Game Flair', icon: '💎', name: 'Crystal Diamond Discs', cost: 95 },
+    { id: 't_crown', slot: 'token', cat: 'Game Flair', icon: '👑', name: 'Royal Crown Discs', cost: 125 },
+    { id: 'f_classic', slot: 'fanfare', cat: 'Fanfare', icon: '🔔', val: 'classic', name: 'Sleigh Bell Chime', cost: 0 },
+    { id: 'f_royal', slot: 'fanfare', cat: 'Fanfare', icon: '🎺', val: 'royal', name: 'Royal Brass Fanfare', cost: 80 },
+    { id: 'f_laser', slot: 'fanfare', cat: 'Fanfare', icon: '⚡', val: 'starlaser', name: 'Hyper Star Synth', cost: 110 }
+  ];
+
+  const ADVENT_DOORS = {
+    christmas: [
+      { day: 1, sticker: '🕯️', q: 'Welcome to December! How many days until Christmas Eve (Dec 24) from Dec 1?', opts: ['20 days', '23 days', '25 days'], ans: 1 },
+      { day: 2, sticker: '🦌', q: 'Which reindeer is famous for having a glowing red nose?', opts: ['Comet', 'Rudolph', 'Blitzen'], ans: 1 },
+      { day: 3, sticker: '🍪', q: 'If Nolan bakes 6 cookies and Abby bakes 8 cookies, how many cookies in all?', opts: ['12', '14', '16'], ans: 1 },
+      { day: 4, sticker: '⛄', q: 'How many sides (points) does every real snow crystal have?', opts: ['5', '6', '8'], ans: 1 },
+      { day: 5, sticker: '🧦', q: 'Where do families traditionally hang holiday stockings?', opts: ['By the fireplace', 'Inside the fridge', 'On the mailbox'], ans: 0 },
+      { day: 6, sticker: '🔔', q: 'Unscramble this festive sound: G L E J I N', opts: ['GLIDER', 'JINGLE', 'JUNGLE'], ans: 1 },
+      { day: 7, sticker: '🐧', q: 'Where do wild Emperor Penguins live?', opts: ['The North Pole', 'Antarctica (South)', 'Hawaii'], ans: 1 },
+      { day: 8, sticker: '🎁', q: 'A square gift box needs 4 ribbons of 7 inches each. Total ribbon needed?', opts: ['21 in', '28 in', '32 in'], ans: 1 },
+      { day: 9, sticker: '🌲', q: 'What kind of tree keeps its green needles all winter long?', opts: ['Evergreen', 'Maple', 'Apple'], ans: 0 },
+      { day: 10, sticker: '☕', q: 'Which fluffy white treat melts on top of hot cocoa?', opts: ['Popcorn', 'Marshmallows', 'Pretzels'], ans: 1 },
+      { day: 11, sticker: '🛷', q: 'Santa’s 8 reindeer + Rudolph = how many reindeer altogether?', opts: ['8', '9', '10'], ans: 1 },
+      { day: 12, sticker: '❄️', q: 'At what temperature (Fahrenheit) does liquid water freeze into ice?', opts: ['32°F', '50°F', '10°F'], ans: 0 },
+      { day: 13, sticker: '🧝', q: 'If 3 elves wrap 5 presents each, how many presents are wrapped?', opts: ['8', '15', '18'], ans: 1 },
+      { day: 14, sticker: '🍬', q: 'Red-and-white striped candy canes usually taste like which cool herb?', opts: ['Peppermint', 'Cinnamon', 'Lemon'], ans: 0 },
+      { day: 15, sticker: '🦉', q: 'Snowy Owls have white feathers in winter mainly for...', opts: ['Camouflage in snow', 'Staying awake', 'Diving underwater'], ans: 0 },
+      { day: 16, sticker: '💂', q: 'Which famous holiday ballet features a wooden toy soldier and the Mouse King?', opts: ['Swan Lake', 'The Nutcracker', 'Sleeping Beauty'], ans: 1 },
+      { day: 17, sticker: '🌟', q: 'Which bright star sits almost directly above Earth’s North Pole?', opts: ['Polaris (North Star)', 'Sirius', 'Mars'], ans: 0 },
+      { day: 18, sticker: '🏠', q: 'What sweet spice gives gingerbread houses their warm brown color?', opts: ['Ginger & Molasses', 'Vanilla', 'Salt'], ans: 0 },
+      { day: 19, sticker: '🐻‍❄️', q: 'Surprise science fact! Underneath white fur, what color is a polar bear’s skin?', opts: ['Bright pink', 'Black (absorbs sun!)', 'Light blue'], ans: 1 },
+      { day: 20, sticker: '🎶', q: 'In "Jingle Bells," what pulls the open sleigh?', opts: ['One horse', 'Four ponies', 'Two moose'], ans: 0 },
+      { day: 21, sticker: '🌙', q: 'Around December 21 is the Winter Solstice—what makes that day special?', opts: ['Shortest daylight of the year', 'Hottest day of the year', 'Full eclipse'], ans: 0 },
+      { day: 22, sticker: '🧤', q: 'You have 6 pairs of mittens in a basket. How many individual mittens is that?', opts: ['6', '12', '18'], ans: 1 },
+      { day: 23, sticker: '🧭', q: 'Sleigh fuel check! What is (9 × 4) − 6?', opts: ['28', '30', '34'], ans: 1 },
+      { day: 24, sticker: '🎅', q: 'Christmas Eve! Which treat is famously left out on a plate for Santa?', opts: ['Cookies & milk', 'Broccoli soup', 'Tacos'], ans: 0 },
+      { day: 25, sticker: '🎄', q: 'Merry Christmas! What is the best holiday superpower to share all year?', opts: ['Kindness & generosity', 'Invisibility', 'Loud snoring'], ans: 0 }
+    ],
+    newyear: [
+      { day: 1, sticker: '🎆', q: 'Happy January 1! How many months are in a brand-new calendar year?', opts: ['10', '12', '14'], ans: 1 },
+      { day: 2, sticker: '🕰️', q: 'How many seconds are in the final 1-minute countdown to midnight?', opts: ['30', '60', '100'], ans: 1 },
+      { day: 3, sticker: '🚀', q: 'What do we call a personal goal or good habit chosen for the New Year?', opts: ['A Resolution', 'A hibernation', 'Adetour'], ans: 0 },
+      { day: 4, sticker: '🎊', q: 'Tiny colorful bits of paper tossed at a celebration are called...', opts: ['Spaghetti', 'Confetti', 'Origami'], ans: 1 },
+      { day: 5, sticker: '🌍', q: 'One year is the time it takes Earth to travel all the way around...', opts: ['The Moon', 'The Sun', 'Jupiter'], ans: 1 },
+      { day: 6, sticker: '🪩', q: 'If 4 rockets each burst into 9 golden stars, how many stars light the sky?', opts: ['32', '36', '40'], ans: 1 },
+      { day: 7, sticker: '📅', q: 'How many days are in a regular (non-leap) year?', opts: ['360', '365', '400'], ans: 1 },
+      { day: 8, sticker: '🌠', q: 'A "shooting star" streaking across the night sky is actually a tiny...', opts: ['Meteor', 'Cloud', 'Satellite dish'], ans: 0 },
+      { day: 9, sticker: '🎺', q: 'Unscramble this joyful New Year word: H E R E C', opts: ['CHEER', 'CHESS', 'CREEK'], ans: 0 },
+      { day: 10, sticker: '🏮', q: 'Why do sky lanterns float gently upward when lit?', opts: ['Warm air inside is lighter than cool air', 'Tiny propellers', 'Magnets'], ans: 0 },
+      { day: 11, sticker: '⚡', q: 'Why do you SEE a firework flash before you HEAR its boom?', opts: ['Light travels much faster than sound', 'Ears blink first', 'Wind blocks light'], ans: 0 },
+      { day: 12, sticker: '👑', q: 'Starlight Finale! 12 months × 3 weeks of practice = how many weeks?', opts: ['24', '36', '48'], ans: 1 }
+    ]
+  };
+
+  const WORDLE_4 = [
+    { word: 'SLED', icon: '🛷', hint: 'Rides fast down snowy hills!' },
+    { word: 'SNOW', icon: '❄️', hint: 'Cold white flakes falling from winter clouds' },
+    { word: 'STAR', icon: '🌟', hint: 'Shines right on top of the holiday tree' },
+    { word: 'BELL', icon: '🔔', hint: 'Rings with a bright jingle sound' },
+    { word: 'GIFT', icon: '🎁', hint: 'Wrapped up with paper and a bow' },
+    { word: 'TREE', icon: '🎄', hint: 'Green pine decorated with lights' },
+    { word: 'PINE', icon: '🌲', hint: 'Forest tree with fragrant green needles' },
+    { word: 'COZY', icon: '🧣', hint: 'Snug, warm, and comfortable indoors' },
+    { word: 'DEER', icon: '🦌', hint: 'Woodland animal with antlers' },
+    { word: 'BEAR', icon: '🐻‍❄️', hint: 'Big furry arctic swimmer' },
+    { word: 'CAKE', icon: '🎂', hint: 'Sweet baked dessert for a party' },
+    { word: 'WISH', icon: '🌠', hint: 'Something hopeful you make on a shooting star' },
+    { word: 'GLOW', icon: '🕯️', hint: 'Shine softly with warm light' },
+    { word: 'YEAR', icon: '📅', hint: 'Twelve months from January to December' },
+    { word: 'ZERO', icon: '0️⃣', hint: 'Three, two, one... blastoff!' },
+    { word: 'GOLD', icon: '🪙', hint: 'Shiny yellow treasure color' },
+    { word: 'HORN', icon: '🎺', hint: 'Toot this noisemaker at midnight!' },
+    { word: 'BALL', icon: '🪩', hint: 'Sparkling sphere dropped in Times Square' },
+    { word: 'COLD', icon: '🥶', hint: 'Chilly winter weather—put on a coat!' },
+    { word: 'MITT', icon: '🧤', hint: 'Keeps your hand warm in a snowball fight' }
+  ];
+
+  const WORDLE_5 = [
+    { word: 'FROST', cat: 'Winter Weather', hint: 'Sparkling ice crystals on a cold window' },
+    { word: 'SLEET', cat: 'Winter Weather', hint: 'Icy mix of rain and snow' },
+    { word: 'JOLLY', cat: 'Holiday Mood', hint: 'Cheerful, merry, and full of laughs' },
+    { word: 'CAROL', cat: 'Music', hint: 'A festive song sung during December' },
+    { word: 'ELVES', cat: 'North Pole', hint: 'Pointy-eared toy makers in the workshop' },
+    { word: 'FEAST', cat: 'Celebration', hint: 'A grand holiday dinner with family' },
+    { word: 'TREAT', cat: 'Bakery', hint: 'A special cookie, candy, or sweet snack' },
+    { word: 'NORTH', cat: 'Compass', hint: 'Direction pointing straight to Santa’s workshop' },
+    { word: 'SCARF', cat: 'Cozy Gear', hint: 'knitted wool wrapped warmly around your neck' },
+    { word: 'COCOA', cat: 'Warm Drink', hint: 'Hot chocolate served in a mug' },
+    { word: 'ANGEL', cat: 'Tree Topper', hint: 'Winged figure often placed atop a tree' },
+    { word: 'HOLLY', cat: 'Winter Plant', hint: 'Prickly green leaves with bright red berries' },
+    { word: 'SPARK', cat: 'New Year', hint: 'A tiny bright flash of fire or light' },
+    { word: 'SHINE', cat: 'Starlight', hint: 'Give off bright, gleaming light' },
+    { word: 'CLOCK', cat: 'Midnight', hint: 'Its hands strike twelve on New Year’s Eve' },
+    { word: 'PARTY', cat: 'Gala', hint: 'Friends gathering with music, games, and snacks' },
+    { word: 'CHEER', cat: 'Celebration', hint: 'Shout hooray with joy and excitement' },
+    { word: 'CROWN', cat: 'Royalty', hint: 'Golden headpiece worn by a king or queen' },
+    { word: 'PRIZE', cat: 'Competition', hint: 'Trophy or reward won by a champion' },
+    { word: 'MAGIC', cat: 'Wonder', hint: 'Enchanting, mysterious holiday power' },
+    { word: 'SMILE', cat: 'Happiness', hint: 'Happy expression when unwrapping a surprise' },
+    { word: 'SKATE', cat: 'Ice Rink', hint: 'Glide smoothly across a frozen pond' },
+    { word: 'SNOWY', cat: 'Forecast', hint: 'Covered in fresh white powder' },
+    { word: 'CANDY', cat: 'Sweet Shop', hint: 'Peppermints, gumdrops, and chocolates' }
+  ];
+
   window.ArcadeContent = {
     WORD_MYSTERIES,
     DETECTIVE_STORIES,
     ALCHEMY_PUZZLES,
     WORD_HUNT_BOARDS,
     COMMON_WORDS,
-    ICE_LEVELS
+    ICE_LEVELS,
+    SHOP_ITEMS,
+    ADVENT_DOORS,
+    WORDLE_4,
+    WORDLE_5
+  };
+})();
+
+/* ==========================================================================
+   Meta-Progression Suite:
+   1. Interactive December Advent Calendar (25 Doors) -> Jan 1 Starlight Vault (12 Doors)
+   2. Personal Shakeable Snowglobe Studio & Peppermint Coin Shop
+   3. Real-Life Family Golden Reward Coupons & Parent-PIN Vault
+   ========================================================================== */
+(function () {
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function closeModal() {
+    window.ArcadeSFX.stopSpeak();
+    const root = document.getElementById('modal-root');
+    if (root) root.innerHTML = '';
+  }
+
+  /* ========================================================================
+     1. ADVENT CALENDAR & NEW YEAR STARLIGHT VAULT
+     ======================================================================== */
+  function maxUnlockedDayForDate(season, unlockAll) {
+    if (unlockAll) return season === 'christmas' ? 25 : 12;
+    const now = new Date();
+    const m = now.getMonth();
+    const d = now.getDate();
+    if (season === 'christmas') {
+      if (m === 11) return Math.min(25, d);
+      // On Nov 30 (or previewing Christmas outside Dec), unlock Door #1 as a sneak-peek!
+      return 1;
+    } else {
+      if (m === 0) return Math.min(12, d);
+      return 12;
+    }
+  }
+
+  function openAdventModal(store, onUpdate) {
+    const root = document.getElementById('modal-root');
+    let activeQuest = null;
+    let questFeedback = '';
+
+    function paint() {
+      const season = store.getSeason();
+      const p1 = store.getActiveProfile();
+      const doors = window.ArcadeContent.ADVENT_DOORS[season];
+      const openedArr = (p1.adventOpened && p1.adventOpened[season]) || [];
+      const maxDay = maxUnlockedDayForDate(season, store.data.adventUnlockAll);
+
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-card" style="width:min(100%, 700px);" role="dialog" aria-modal="true" aria-label="Holiday Calendar Vault">
+            <div class="modal-header">
+              <h2>${season === 'christmas' ? '📅 December Advent Calendar' : '🎆 New Year Starlight Vault'}</h2>
+              <button id="m-close" class="btn btn-cream btn-sm">✕ Close</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--surface-cream-2); padding:10px 14px; border-radius:14px;">
+              <div style="font-weight:900; font-size:0.9rem;">
+                ${p1.avatar} ${esc(p1.name)}’s Doors: <span class="pill-pts">${openedArr.length} / ${doors.length}</span>
+              </div>
+              <button id="adv-toggle-all" class="btn ${store.data.adventUnlockAll ? 'btn-gold' : 'btn-cream'} btn-sm">
+                ${store.data.adventUnlockAll ? '🔓 All Doors Unlocked' : '🗓️ Real Date Mode (Tap to Unlock All)'}
+              </button>
+            </div>
+
+            ${activeQuest ? `
+              <div style="background:#ffffff; padding:18px; border-radius:18px; box-shadow:0 4px 0 var(--surface-cream-shadow); display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="tag-badge">Door #${activeQuest.day} Mini-Quest • Sticker ${activeQuest.sticker}</span>
+                  <button id="adv-speak" class="btn btn-cream btn-sm">🔊 Read</button>
+                </div>
+                <div style="font-weight:900; font-size:1.1rem;">${esc(activeQuest.q)}</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${activeQuest.opts.map((opt, idx) => `
+                    <button class="q-option adv-opt" data-idx="${idx}">${esc(opt)}</button>
+                  `).join('')}
+                </div>
+                ${questFeedback ? `<div style="font-weight:800; color:var(--primary);">${esc(questFeedback)}</div>` : ''}
+                <button id="adv-back" class="btn btn-cream btn-sm" style="align-self:flex-start;">◀ Back to Doors</button>
+              </div>
+            ` : `
+              <div class="advent-grid">
+                ${doors.map(d => {
+                  const isOpened = openedArr.includes(d.day);
+                  const isReady = !isOpened && d.day <= maxDay;
+                  const cls = isOpened ? 'opened' : isReady ? 'ready' : 'locked';
+                  return `
+                    <button class="advent-door ${cls}" data-day="${d.day}" ${!isOpened && !isReady ? 'disabled' : ''}>
+                      <span class="d-num">${d.day}</span>
+                      <span class="d-sub">${isOpened ? d.sticker : isReady ? '🎁' : '🔒'}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="background:var(--surface-cream-2); padding:10px 14px; border-radius:14px;">
+                <div style="font-size:0.8rem; font-weight:900; margin-bottom:4px;">✨ ${esc(p1.name)}’s Sticker Collection (${(p1.stickers || []).length})</div>
+                <div style="font-size:1.45rem; letter-spacing:4px;">
+                  ${(p1.stickers || []).length ? p1.stickers.join(' ') : '<span style="font-size:0.84rem; opacity:0.65;">Open daily doors to collect rare holiday stickers!</span>'}
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      root.querySelector('#modal-bg').onclick = (e) => { if (e.target.id === 'modal-bg') closeModal(); };
+      root.querySelector('#m-close').onclick = closeModal;
+      root.querySelector('#adv-toggle-all').onclick = () => {
+        window.ArcadeSFX.tap();
+        store.toggleAdventUnlockAll();
+        paint();
+      };
+
+      const spk = root.querySelector('#adv-speak');
+      if (spk && activeQuest) {
+        spk.onclick = () => window.ArcadeSFX.speak(`Door ${activeQuest.day}. ${activeQuest.q}. Options: ${activeQuest.opts.join(', ')}`);
+      }
+      const bk = root.querySelector('#adv-back');
+      if (bk) bk.onclick = () => { window.ArcadeSFX.stopSpeak(); activeQuest = null; questFeedback = ''; paint(); };
+
+      root.querySelectorAll('.advent-door').forEach(btn => {
+        btn.onclick = () => {
+          const dayNum = Number(btn.dataset.day);
+          const doorObj = doors.find(x => x.day === dayNum);
+          if (!doorObj) return;
+          if (openedArr.includes(dayNum)) {
+            window.ArcadeSFX.doorOpen();
+            window.ArcadeUI.toast(`Door #${dayNum} Sticker: ${doorObj.sticker} (Already claimed by ${p1.name}!)`);
+            return;
+          }
+          window.ArcadeSFX.doorOpen();
+          activeQuest = doorObj;
+          questFeedback = '';
+          paint();
+        };
+      });
+
+      root.querySelectorAll('.adv-opt').forEach(btn => {
+        btn.onclick = () => {
+          const chosen = Number(btn.dataset.idx);
+          if (chosen === activeQuest.ans) {
+            window.ArcadeSFX.win();
+            window.ArcadeFX.celebrate(75);
+            store.completeAdventDoor(p1.id, season, activeQuest.day, activeQuest.sticker);
+            activeQuest = null;
+            questFeedback = '';
+            if (onUpdate) onUpdate();
+            paint();
+          } else {
+            window.ArcadeSFX.wrong();
+            questFeedback = 'Not quite—try another choice!';
+            paint();
+          }
+        };
+      });
+    }
+
+    paint();
+  }
+
+  /* ========================================================================
+     2. PERSONAL SNOWGLOBE STUDIO & PEPPERMINT COIN SHOP
+     ======================================================================== */
+  function openSnowglobeShopModal(store, onUpdate) {
+    const root = document.getElementById('modal-root');
+    let catFilter = 'all';
+    let shaking = false;
+
+    function paint() {
+      const p1 = store.getActiveProfile();
+      const items = window.ArcadeContent.SHOP_ITEMS;
+      const eq = p1.equipped || {};
+      const skyObj = items.find(i => i.id === eq.sky) || items[0];
+      const centerObj = items.find(i => i.id === eq.center) || items[0];
+      const petObj = items.find(i => i.id === eq.pet) || items[5];
+      const filtered = items.filter(i => catFilter === 'all' || i.cat === catFilter);
+
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-card" style="width:min(100%, 720px);" role="dialog" aria-modal="true" aria-label="Snowglobe & Workshop Shop">
+            <div class="modal-header">
+              <h2>🔮 ${p1.avatar} ${esc(p1.name)}’s Snowglobe & Shop</h2>
+              <button id="m-close" class="btn btn-cream btn-sm">✕ Done</button>
+            </div>
+
+            <div class="snowglobe-stage">
+              <div id="globe-dome" class="snowglobe-dome ${skyObj.cls || 'sky-snow'} ${shaking ? 'shaking' : ''}" title="Tap to shake your Snowglobe!">
+                <div style="position:absolute; top:18px; font-size:1.15rem; opacity:0.9; letter-spacing:5px;">
+                  ${shaking ? '❄️✨❄️✨❄️' : '✨ ❄️ ✨'}
+                </div>
+                ${(p1.stickers || []).slice(-3).length ? `
+                  <div style="position:absolute; top:46px; font-size:1.05rem; letter-spacing:6px;">
+                    ${(p1.stickers || []).slice(-3).join('')}
+                  </div>
+                ` : ''}
+                <div class="snowglobe-scene-icons">
+                  <span style="font-size:3.2rem; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.35));">${centerObj.icon}</span>
+                  <span style="font-size:2.2rem; filter:drop-shadow(0 3px 5px rgba(0,0,0,0.35));">${petObj.icon}</span>
+                </div>
+                <div class="snowglobe-floor"></div>
+              </div>
+              <div class="snowglobe-pedestal">${esc(p1.name)}’s Winter Globe</div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <button id="btn-shake-globe" class="btn btn-cream btn-sm">❄️ Shake Globe!</button>
+                <span class="pill-pts" style="font-size:0.92rem; padding:5px 12px;">🪙 ${p1.coins || 0} Coins</span>
+              </div>
+            </div>
+
+            <div class="filter-bar" style="padding-bottom:2px;">
+              ${['all', 'Centerpiece', 'Pet Friend', 'Sky Magic', 'Game Flair', 'Fanfare'].map(c => `
+                <button class="seg-btn shop-cat ${catFilter === c ? 'active' : ''}" data-cat="${c}" style="background:${catFilter === c ? 'var(--gold)' : 'var(--surface-cream-2)'};">${c === 'all' ? '🛍️ All Items' : c}</button>
+              `).join('')}
+            </div>
+
+            <div class="shop-grid">
+              ${filtered.map(item => {
+                const owned = (p1.ownedItems || []).includes(item.id);
+                const isEq = eq[item.slot] === item.id;
+                const canAfford = (p1.coins || 0) >= item.cost;
+                return `
+                  <div class="shop-item-card">
+                    <div>
+                      <div style="font-size:2rem;">${item.icon}</div>
+                      <div style="font-weight:900; font-size:0.86rem; margin-top:4px;">${esc(item.name)}</div>
+                      <div style="font-size:0.73rem; color:var(--ink-muted);">${esc(item.cat)}</div>
+                    </div>
+                    ${isEq ? `
+                      <button class="btn btn-gold btn-sm" disabled>✓ Equipped</button>
+                    ` : owned ? `
+                      <button class="btn btn-secondary btn-sm shop-act" data-id="${item.id}">Equip</button>
+                    ` : `
+                      <button class="btn btn-primary btn-sm shop-act" data-id="${item.id}" ${!canAfford ? 'disabled' : ''}>🪙 ${item.cost} Buy</button>
+                    `}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      root.querySelector('#modal-bg').onclick = (e) => { if (e.target.id === 'modal-bg') closeModal(); };
+      root.querySelector('#m-close').onclick = closeModal;
+
+      const triggerShake = () => {
+        window.ArcadeSFX.doorOpen();
+        window.ArcadeFX.celebrate(40);
+        shaking = true;
+        paint();
+        setTimeout(() => { shaking = false; paint(); }, 580);
+      };
+      root.querySelector('#globe-dome').onclick = triggerShake;
+      root.querySelector('#btn-shake-globe').onclick = triggerShake;
+
+      root.querySelectorAll('.shop-cat').forEach(b => {
+        b.onclick = () => { window.ArcadeSFX.tap(); catFilter = b.dataset.cat; paint(); };
+      });
+
+      root.querySelectorAll('.shop-act').forEach(b => {
+        b.onclick = () => {
+          const item = items.find(x => x.id === b.dataset.id);
+          if (!item) return;
+          const res = store.buyOrEquipItem(p1.id, item);
+          if (res.ok) {
+            if (res.bought) {
+              window.ArcadeSFX.coin();
+              window.ArcadeFX.celebrate(55);
+            } else {
+              window.ArcadeSFX.tap();
+            }
+            if (item.slot === 'fanfare') window.ArcadeSFX.win(item.val);
+            if (onUpdate) onUpdate();
+            paint();
+          }
+        };
+      });
+    }
+
+    paint();
+  }
+
+  /* ========================================================================
+     3. REAL-LIFE FAMILY REWARD COUPONS & PARENT-PIN VAULT
+     ======================================================================== */
+  function openCouponsModal(store, onUpdate) {
+    const root = document.getElementById('modal-root');
+    let parentUnlocked = false;
+    let askingPin = false;
+    let pinError = '';
+
+    function paint() {
+      const p1 = store.getActiveProfile();
+      const coupons = store.data.rewardCoupons || [];
+
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-card" style="width:min(100%, 680px);" role="dialog" aria-modal="true" aria-label="Family Reward Coupons">
+            <div class="modal-header">
+              <h2>🎟️ Golden Family Reward Tickets</h2>
+              <div style="display:flex; gap:6px;">
+                <button id="cp-parent-btn" class="btn ${parentUnlocked ? 'btn-gold' : 'btn-cream'} btn-sm">
+                  ${parentUnlocked ? '🔓 Parent Mode ON' : '🔒 Parent PIN'}
+                </button>
+                <button id="m-close" class="btn btn-cream btn-sm">✕ Close</button>
+              </div>
+            </div>
+
+            <div style="font-size:0.9rem; font-weight:800; color:var(--ink-body);">
+              Showing milestones for <strong>${p1.avatar} ${esc(p1.name)}</strong> (Current Total: <strong>⭐ ${p1.points} pts</strong> — claiming tickets NEVER spends your points!)
+            </div>
+
+            ${askingPin && !parentUnlocked ? `
+              <div style="background:var(--surface-cream-2); padding:14px; border-radius:16px; display:flex; flex-direction:column; gap:8px;">
+                <div style="font-weight:900;">🔒 Enter Parent PIN <small style="opacity:0.65;">(Default: 1225)</small></div>
+                <div style="display:flex; gap:8px;">
+                  <input id="pin-inp" class="input-field" type="password" inputmode="numeric" maxlength="8" placeholder="PIN..." style="max-width:160px;" />
+                  <button id="pin-submit" class="btn btn-primary btn-sm">Unlock</button>
+                  <button id="pin-cancel" class="btn btn-cream btn-sm">Cancel</button>
+                </div>
+                ${pinError ? `<div style="color:var(--danger); font-weight:800; font-size:0.84rem;">${esc(pinError)}</div>` : ''}
+              </div>
+            ` : ''}
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${coupons.map(cp => {
+                const claimed = (p1.claimedCoupons || []).includes(cp.id);
+                const redeemed = (p1.redeemedCoupons || []).includes(cp.id);
+                const ready = p1.points >= cp.costPts;
+                const pct = Math.min(100, Math.round((p1.points / cp.costPts) * 100));
+                return `
+                  <div class="coupon-ticket ${claimed ? 'claimed' : ''}">
+                    <div style="flex:1; min-width:210px;">
+                      <div style="font-weight:900; font-size:1.02rem;">${cp.icon} ${esc(cp.title)}</div>
+                      <div style="font-size:0.8rem; font-weight:800; color:var(--ink-muted); margin-top:2px;">
+                        Milestone: ⭐ ${cp.costPts} pts (${pct}%)
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                      ${redeemed ? `
+                        <span class="hud-badge">✅ Redeemed!</span>
+                      ` : claimed ? `
+                        <span class="hud-badge">🎫 Ready! Show Mom/Dad!</span>
+                      ` : ready ? `
+                        <button class="btn btn-gold btn-sm claim-cp" data-id="${cp.id}">🎉 Claim Ticket!</button>
+                      ` : `
+                        <span class="tag-badge">${cp.costPts - p1.points} pts to go</span>
+                      `}
+
+                      ${parentUnlocked ? `
+                        <button class="btn btn-cream btn-sm parent-redeem" data-id="${cp.id}">${redeemed ? 'Undo Redeem' : 'Stamp Redeemed'}</button>
+                        <button class="btn btn-cream btn-sm parent-del-cp" data-id="${cp.id}" title="Delete Coupon">🗑️</button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${parentUnlocked ? `
+              <div style="background:var(--surface-cream-2); padding:16px; border-radius:18px; display:flex; flex-direction:column; gap:12px;">
+                <div style="font-weight:900;">🛠️ Parent Workshop Controls</div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <input id="new-cp-icon" class="input-field" style="width:68px;" value="🍦" maxlength="4" />
+                  <input id="new-cp-title" class="input-field" style="flex:1; min-width:170px;" placeholder="New reward (e.g., Ice Cream Trip)..." />
+                  <input id="new-cp-pts" class="input-field" style="width:110px;" type="number" value="1500" step="100" />
+                  <button id="add-cp-btn" class="btn btn-primary btn-sm">+ Add Ticket</button>
+                </div>
+
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding-top:6px; border-top:1px solid rgba(0,0,0,0.08);">
+                  <span style="font-weight:800; font-size:0.86rem;">Kindness / Chore Bonus:</span>
+                  ${store.getProfiles().map(pr => `
+                    <button class="btn btn-gold btn-sm bonus-kid" data-id="${pr.id}">+100 Pts & +60 🪙 to ${esc(pr.name)}</button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      root.querySelector('#modal-bg').onclick = (e) => { if (e.target.id === 'modal-bg') closeModal(); };
+      root.querySelector('#m-close').onclick = closeModal;
+
+      root.querySelector('#cp-parent-btn').onclick = () => {
+        window.ArcadeSFX.tap();
+        if (parentUnlocked) {
+          parentUnlocked = false;
+          askingPin = false;
+        } else {
+          askingPin = !askingPin;
+          pinError = '';
+        }
+        paint();
+      };
+
+      const pinSub = root.querySelector('#pin-submit');
+      if (pinSub) {
+        pinSub.onclick = () => {
+          const val = (root.querySelector('#pin-inp').value || '').trim();
+          if (val === store.data.parentPin) {
+            window.ArcadeSFX.correct(2);
+            parentUnlocked = true;
+            askingPin = false;
+            pinError = '';
+          } else {
+            window.ArcadeSFX.wrong();
+            pinError = 'Incorrect PIN! (Default is 1225)';
+          }
+          paint();
+        };
+      }
+      const pinCan = root.querySelector('#pin-cancel');
+      if (pinCan) pinCan.onclick = () => { askingPin = false; paint(); };
+
+      root.querySelectorAll('.claim-cp').forEach(b => {
+        b.onclick = () => {
+          if (store.claimCoupon(p1.id, b.dataset.id)) {
+            window.ArcadeSFX.win();
+            window.ArcadeFX.celebrate(80);
+            if (onUpdate) onUpdate();
+            paint();
+          }
+        };
+      });
+
+      root.querySelectorAll('.parent-redeem').forEach(b => {
+        b.onclick = () => {
+          window.ArcadeSFX.coin();
+          store.toggleRedeemCoupon(p1.id, b.dataset.id);
+          paint();
+        };
+      });
+
+      root.querySelectorAll('.parent-del-cp').forEach(b => {
+        b.onclick = () => {
+          store.deleteRewardCoupon(b.dataset.id);
+          paint();
+        };
+      });
+
+      const addCpBtn = root.querySelector('#add-cp-btn');
+      if (addCpBtn) {
+        addCpBtn.onclick = () => {
+          const ic = root.querySelector('#new-cp-icon').value || '🎟️';
+          const ti = root.querySelector('#new-cp-title').value || 'Special Family Treat';
+          const pt = Number(root.querySelector('#new-cp-pts').value) || 1000;
+          store.addRewardCoupon(ic, ti, pt);
+          window.ArcadeSFX.coin();
+          paint();
+        };
+      }
+
+      root.querySelectorAll('.bonus-kid').forEach(b => {
+        b.onclick = () => {
+          store.grantParentBonus(b.dataset.id, 100, 60);
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(50);
+          if (onUpdate) onUpdate();
+          paint();
+        };
+      });
+    }
+
+    paint();
+  }
+
+  window.ArcadeFeatures = {
+    openAdventModal,
+    openSnowglobeShopModal,
+    openCouponsModal
   };
 })();
 
@@ -3142,8 +4430,10 @@ html, body {
         const season = store.getSeason();
         const curP1 = store.getActiveProfile();
         const curP2 = store.getSecondProfile();
-        const p1Icon = season === 'christmas' ? '🍬' : '🌟';
-        const p2Icon = season === 'christmas' ? '🔔' : '💠';
+        const p1Tok = curP1.equipped && curP1.equipped.token;
+        const p2Tok = curP2 && curP2.equipped && curP2.equipped.token;
+        const p1Icon = p1Tok === 't_gem' ? '💎' : p1Tok === 't_crown' ? '👑' : (season === 'christmas' ? '🍬' : '🌟');
+        const p2Icon = mode === '2p' && p2Tok === 't_gem' ? '💠' : mode === '2p' && p2Tok === 't_crown' ? '👑' : (season === 'christmas' ? '🔔' : '💠');
         const botNames = season === 'christmas'
           ? { easy: 'Pip the Elf', medium: 'Comet Bot', hard: 'Frostbyte AI' }
           : { easy: 'Spark Bot', medium: 'Nova Bot', hard: 'Chrono AI' };
@@ -3492,7 +4782,10 @@ html, body {
               <button id="war-half" class="seg-btn ${halfDeck ? 'active' : ''}">Quick (26 Cards)</button>
               <button id="war-full" class="seg-btn ${!halfDeck ? 'active' : ''}">Full (52 Cards)</button>
             </div>
-            ${mode === '2p' && p2 ? `<button id="war-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>` : ''}
+            ${mode === '2p' && p2 ? `
+              <button id="war-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>
+              <button id="war-tabletop" class="btn ${store.data.tabletopMode ? 'btn-gold' : 'btn-cream'} btn-sm">🔄 Tabletop 180°</button>
+            ` : ''}
             <button id="war-new" class="btn btn-secondary btn-sm">New Deck</button>
           </div>
 
@@ -3524,7 +4817,7 @@ html, body {
               `}
             </div>
 
-            <div class="war-side">
+            <div class="war-side ${mode === '2p' && store.data.tabletopMode ? 'tabletop-flipped' : ''}">
               <div style="font-weight:900; font-size:1.05rem;">${p2Title} • <span class="pill-pts">${d2.length} cards</span></div>
               ${renderCard(c2, theme)}
               ${mode === '2p' ? `
@@ -3545,6 +4838,8 @@ html, body {
 
         const pickP2 = container.querySelector('#war-pick-p2');
         if (pickP2) pickP2.onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => startNewMatch());
+        const ttBtn = container.querySelector('#war-tabletop');
+        if (ttBtn) ttBtn.onclick = () => { window.ArcadeSFX.tap(); store.toggleTabletop(); render(); };
 
         const b1Btn = container.querySelector('#war-b1');
         if (b1Btn) b1Btn.onclick = () => { window.ArcadeSFX.tap(); p1BoostArmed = !p1BoostArmed; render(); };
@@ -3810,6 +5105,7 @@ html, body {
                 <button id="mb-2p" class="seg-btn active">2P Tug-of-War</button>
               </div>
               <button id="mb-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>
+              <button id="mb-tabletop" class="btn ${store.data.tabletopMode ? 'btn-gold' : 'btn-cream'} btn-sm">🔄 Tabletop 180°</button>
               <button id="mb-tug-reset" class="btn btn-secondary btn-sm">Restart Tug</button>
             </div>
 
@@ -3833,21 +5129,38 @@ html, body {
                 <button id="mb-tug-again" class="btn btn-gold btn-lg">Rematch Tug-of-War!</button>
               </div>
             ` : `
-              <div class="tug-duel-grid">
-                <div class="tug-panel">
-                  <div style="font-weight:900;">${p1.avatar} ${p1.name} ${p1Frozen ? '❄️ Frozen 1s!' : ''}</div>
-                  <div class="tug-eq">${p1Prob.text}</div>
-                  <div class="tug-choices">
-                    ${p1Prob.choices.map(c => `<button class="btn btn-primary p1-ans" data-val="${c}" ${p1Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+              <div class="${store.data.tabletopMode ? 'tabletop-stack' : 'tug-duel-grid'}">
+                ${store.data.tabletopMode ? `
+                  <div class="tug-panel tabletop-flipped">
+                    <div style="font-weight:900;">${p2.avatar} ${p2.name} ${p2Frozen ? '❄️ Frozen 1s!' : ''}</div>
+                    <div class="tug-eq">${p2Prob.text}</div>
+                    <div class="tug-choices">
+                      ${p2Prob.choices.map(c => `<button class="btn btn-gold p2-ans" data-val="${c}" ${p2Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                    </div>
                   </div>
-                </div>
-                <div class="tug-panel">
-                  <div style="font-weight:900;">${p2.avatar} ${p2.name} ${p2Frozen ? '❄️ Frozen 1s!' : ''}</div>
-                  <div class="tug-eq">${p2Prob.text}</div>
-                  <div class="tug-choices">
-                    ${p2Prob.choices.map(c => `<button class="btn btn-gold p2-ans" data-val="${c}" ${p2Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                  <div class="tug-panel">
+                    <div style="font-weight:900;">${p1.avatar} ${p1.name} ${p1Frozen ? '❄️ Frozen 1s!' : ''}</div>
+                    <div class="tug-eq">${p1Prob.text}</div>
+                    <div class="tug-choices">
+                      ${p1Prob.choices.map(c => `<button class="btn btn-primary p1-ans" data-val="${c}" ${p1Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                    </div>
                   </div>
-                </div>
+                ` : `
+                  <div class="tug-panel">
+                    <div style="font-weight:900;">${p1.avatar} ${p1.name} ${p1Frozen ? '❄️ Frozen 1s!' : ''}</div>
+                    <div class="tug-eq">${p1Prob.text}</div>
+                    <div class="tug-choices">
+                      ${p1Prob.choices.map(c => `<button class="btn btn-primary p1-ans" data-val="${c}" ${p1Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div class="tug-panel">
+                    <div style="font-weight:900;">${p2.avatar} ${p2.name} ${p2Frozen ? '❄️ Frozen 1s!' : ''}</div>
+                    <div class="tug-eq">${p2Prob.text}</div>
+                    <div class="tug-choices">
+                      ${p2Prob.choices.map(c => `<button class="btn btn-gold p2-ans" data-val="${c}" ${p2Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                    </div>
+                  </div>
+                `}
               </div>
             `}
           `;
@@ -3855,6 +5168,7 @@ html, body {
           container.querySelector('#mb-1p').onclick = () => { window.ArcadeSFX.tap(); mode = '1p'; render(); };
           container.querySelector('#mb-tug-reset').onclick = () => { window.ArcadeSFX.tap(); startTug(); };
           container.querySelector('#mb-pick-p2').onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => startTug());
+          container.querySelector('#mb-tabletop').onclick = () => { window.ArcadeSFX.tap(); store.toggleTabletop(); render(); };
           const ag = container.querySelector('#mb-tug-again');
           if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); startTug(); };
 
@@ -4242,6 +5556,7 @@ html, body {
               <button id="wm-exp" class="seg-btn ${tier === 'explorer' ? 'active' : ''}">Explorer (7–8)</button>
               <button id="wm-cha" class="seg-btn ${tier === 'challenger' ? 'active' : ''}">Challenger (9–11)</button>
             </div>
+            <button id="wm-speak" class="btn btn-cream btn-sm">🔊 Read Clue</button>
             <button id="wm-reveal" class="btn btn-cream btn-sm" ${state !== 'playing' ? 'disabled' : ''}>✨ Reveal 1 Letter</button>
             <button id="wm-skip" class="btn btn-secondary btn-sm">New Word</button>
           </div>
@@ -4285,6 +5600,9 @@ html, body {
 
         container.querySelector('#wm-exp').onclick = () => { window.ArcadeSFX.tap(); tier = 'explorer'; pickWord(); };
         container.querySelector('#wm-cha').onclick = () => { window.ArcadeSFX.tap(); tier = 'challenger'; pickWord(); };
+        container.querySelector('#wm-speak').onclick = () => {
+          window.ArcadeSFX.speak(`${current.cat}. ${current.word.length} letters. ${current.clue}`);
+        };
         container.querySelector('#wm-reveal').onclick = () => { window.ArcadeSFX.tap(); revealOneLetter(); };
         container.querySelector('#wm-skip').onclick = () => { window.ArcadeSFX.tap(); pickWord(); };
         const nxt = container.querySelector('#wm-next');
@@ -4299,6 +5617,7 @@ html, body {
       return {
         destroy() {
           window.removeEventListener('keydown', onKeyDown);
+          window.ArcadeSFX.stopSpeak();
         }
       };
     }
@@ -4385,6 +5704,8 @@ html, body {
             <button id="rd-next" class="btn btn-cream btn-sm">Next Case ▶</button>
             <button id="rd-font" class="btn ${largeText ? 'btn-gold' : 'btn-cream'} btn-sm">Aa Reader Size</button>
             <button id="rd-clues" class="btn ${showClues ? 'btn-gold' : 'btn-cream'} btn-sm">🔍 Highlight Clues</button>
+            <button id="rd-speak" class="btn btn-primary btn-sm">🔊 Read to Me</button>
+            <button id="rd-stop" class="btn btn-cream btn-sm">⏹</button>
           </div>
 
           <div class="detective-layout">
@@ -4423,21 +5744,30 @@ html, body {
           </div>
         `;
 
-        container.querySelector('#rd-prev').onclick = () => { window.ArcadeSFX.tap(); loadCase(storyIdx - 1); };
-        container.querySelector('#rd-next').onclick = () => { window.ArcadeSFX.tap(); loadCase(storyIdx + 1); };
+        container.querySelector('#rd-prev').onclick = () => { window.ArcadeSFX.stopSpeak(); window.ArcadeSFX.tap(); loadCase(storyIdx - 1); };
+        container.querySelector('#rd-next').onclick = () => { window.ArcadeSFX.stopSpeak(); window.ArcadeSFX.tap(); loadCase(storyIdx + 1); };
         container.querySelector('#rd-font').onclick = () => { window.ArcadeSFX.tap(); largeText = !largeText; render(); };
         container.querySelector('#rd-clues').onclick = () => { window.ArcadeSFX.tap(); showClues = !showClues; render(); };
+        container.querySelector('#rd-speak').onclick = () => {
+          const cleanStory = st.story.map(s => s.replace(/[{}]/g, '')).join(' ');
+          window.ArcadeSFX.speak(`${st.title}. ${cleanStory}`);
+        };
+        container.querySelector('#rd-stop').onclick = () => window.ArcadeSFX.stopSpeak();
 
         container.querySelectorAll('.q-option').forEach(b => {
           b.onclick = () => pickAnswer(Number(b.dataset.q), Number(b.dataset.o));
         });
 
         const nc = container.querySelector('#rd-next-case');
-        if (nc) nc.onclick = () => { window.ArcadeSFX.tap(); loadCase(storyIdx + 1); };
+        if (nc) nc.onclick = () => { window.ArcadeSFX.stopSpeak(); window.ArcadeSFX.tap(); loadCase(storyIdx + 1); };
       }
 
       render();
-      return { destroy() {} };
+      return {
+        destroy() {
+          window.ArcadeSFX.stopSpeak();
+        }
+      };
     }
   };
 })();
@@ -5115,17 +6445,1708 @@ html, body {
 })();
 
 /* ==========================================================================
+   GAME 10: Holiday Secret Code Word (Wordle-Style — 4-Letter Explorer & 5-Letter Challenger)
+   ========================================================================== */
+(function () {
+  const ROWS_KB = [
+    ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+    ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+    ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '⌫']
+  ];
+
+  function evaluateGuess(guess, target) {
+    const len = target.length;
+    const res = Array(len).fill('absent');
+    const remain = {};
+    for (let i = 0; i < len; i++) {
+      if (guess[i] === target[i]) {
+        res[i] = 'correct';
+      } else {
+        remain[target[i]] = (remain[target[i]] || 0) + 1;
+      }
+    }
+    for (let i = 0; i < len; i++) {
+      if (res[i] === 'correct') continue;
+      const ch = guess[i];
+      if (remain[ch] > 0) {
+        res[i] = 'present';
+        remain[ch]--;
+      }
+    }
+    return res;
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['word-guess'] = {
+    id: 'word-guess',
+    mount(container, store) {
+      let tier = store.getActiveProfile().ageTier; // explorer = 4 letters, challenger = 5 letters
+      let current = null;
+      let guesses = []; // [{ word, evals }]
+      let draft = '';
+      let showClue = tier === 'explorer';
+      let status = 'playing'; // 'playing' | 'won' | 'lost'
+      let msg = '';
+
+      function newPuzzle() {
+        const pool = tier === 'explorer' ? window.ArcadeContent.WORDLE_4 : window.ArcadeContent.WORDLE_5;
+        current = pool[Math.floor(Math.random() * pool.length)];
+        guesses = [];
+        draft = '';
+        showClue = tier === 'explorer';
+        status = 'playing';
+        msg = tier === 'explorer'
+          ? 'Spell a 4-letter word and tap ENTER! Green = Right Spot, Gold = Wrong Spot!'
+          : 'Guess the 5-letter holiday word in 6 tries! Green = Right Spot, Gold = Wrong Spot!';
+        render();
+      }
+
+      function pressKey(k) {
+        if (status !== 'playing') return;
+        const len = current.word.length;
+        if (k === '⌫' || k === 'BACKSPACE') {
+          if (draft.length > 0) {
+            window.ArcadeSFX.tap();
+            draft = draft.slice(0, -1);
+            render();
+          }
+          return;
+        }
+        if (k === 'ENTER') {
+          if (draft.length < len) {
+            window.ArcadeSFX.wrong();
+            msg = `Type ${len} letters first, then tap ENTER!`;
+            render();
+            return;
+          }
+          const evals = evaluateGuess(draft, current.word);
+          guesses.push({ word: draft, evals });
+          const won = draft === current.word;
+          draft = '';
+          if (won) {
+            status = 'won';
+            window.ArcadeSFX.win();
+            window.ArcadeFX.celebrate(75);
+            const bonus = (7 - guesses.length) * 15;
+            const pts = (tier === 'challenger' ? 105 : 85) + bonus;
+            store.awardPoints(store.getActiveProfile().id, pts, { gameId: 'word-guess', won: true });
+            msg = `🎉 Brilliant! You cracked ${current.word} in ${guesses.length} ${guesses.length === 1 ? 'try' : 'tries'}!`;
+          } else if (guesses.length >= 6) {
+            status = 'lost';
+            window.ArcadeSFX.wrong();
+            store.awardPoints(store.getActiveProfile().id, 30, { gameId: 'word-guess', won: false });
+            msg = `Nice effort! The secret word was ${current.word}.`;
+          } else {
+            window.ArcadeSFX.flip();
+            msg = `${6 - guesses.length} guesses left!`;
+          }
+          render();
+          return;
+        }
+        if (/^[A-Z]$/.test(k) && draft.length < len) {
+          window.ArcadeSFX.tap();
+          draft += k;
+          render();
+        }
+      }
+
+      function onKeyDown(e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        const k = e.key.toUpperCase();
+        if (k === 'BACKSPACE' || k === 'ENTER' || /^[A-Z]$/.test(k)) {
+          e.preventDefault();
+          pressKey(k);
+        }
+      }
+      window.addEventListener('keydown', onKeyDown);
+
+      function render() {
+        const len = current.word.length;
+        const keyStates = {};
+        const rankOrder = { absent: 1, present: 2, correct: 3 };
+        for (const g of guesses) {
+          for (let i = 0; i < len; i++) {
+            const ch = g.word[i];
+            const st = g.evals[i];
+            if (!keyStates[ch] || rankOrder[st] > rankOrder[keyStates[ch]]) {
+              keyStates[ch] = st;
+            }
+          }
+        }
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button id="wg-4" class="seg-btn ${tier === 'explorer' ? 'active' : ''}">4-Letter (Ages 7–8)</button>
+              <button id="wg-5" class="seg-btn ${tier === 'challenger' ? 'active' : ''}">5-Letter (Ages 9–11)</button>
+            </div>
+            <button id="wg-clue" class="btn ${showClue ? 'btn-gold' : 'btn-cream'} btn-sm">💡 ${showClue ? 'Clue Shown' : 'Show Clue'}</button>
+            <button id="wg-speak" class="btn btn-cream btn-sm">🔊 Read Hint</button>
+            <button id="wg-new" class="btn btn-secondary btn-sm">New Word</button>
+          </div>
+
+          ${showClue ? `
+            <div class="clue-card" style="margin:0 auto;">
+              <div class="clue-cat">${current.icon ? current.icon + ' Picture Clue' : current.cat}</div>
+              <div class="clue-text">${current.icon ? current.icon + ' ' : ''}${current.hint}</div>
+            </div>
+          ` : ''}
+
+          <div style="text-align:center; font-weight:800; font-size:0.92rem; color:var(--ink-body);">${msg}</div>
+
+          <div class="wordle-board">
+            ${Array.from({ length: 6 }, (_, r) => {
+              const g = guesses[r];
+              const isDraftRow = !g && r === guesses.length && status === 'playing';
+              return `
+                <div class="wordle-row">
+                  ${Array.from({ length: len }, (__, c) => {
+                    const ch = g ? g.word[c] : (isDraftRow ? (draft[c] || '') : '');
+                    const cls = g ? `st-${g.evals[c]}` : '';
+                    return `<div class="wordle-cell ${cls}">${ch}</div>`;
+                  }).join('')}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${status !== 'playing' ? `
+            <div style="text-align:center;">
+              <button id="wg-again" class="btn btn-gold btn-lg">Play Next Secret Word ▶</button>
+            </div>
+          ` : `
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              ${ROWS_KB.map(row => `
+                <div style="display:flex; gap:5px; justify-content:center; flex-wrap:wrap;">
+                  ${row.map(k => {
+                    const st = keyStates[k];
+                    const bg = st === 'correct' ? 'background:var(--success);color:#fff;'
+                      : st === 'present' ? 'background:var(--gold);color:var(--gold-fg);'
+                      : st === 'absent' ? 'background:hsl(200,14%,62%);color:#fff;opacity:0.65;' : '';
+                    const wide = k.length > 1 ? 'width:auto; padding:0 12px; font-size:0.85rem;' : '';
+                    return `<button class="key-tile wg-key" data-k="${k}" style="${bg}${wide}">${k}</button>`;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `;
+
+        container.querySelector('#wg-4').onclick = () => { window.ArcadeSFX.tap(); tier = 'explorer'; newPuzzle(); };
+        container.querySelector('#wg-5').onclick = () => { window.ArcadeSFX.tap(); tier = 'challenger'; newPuzzle(); };
+        container.querySelector('#wg-clue').onclick = () => { window.ArcadeSFX.tap(); showClue = !showClue; render(); };
+        container.querySelector('#wg-speak').onclick = () => {
+          showClue = true;
+          render();
+          window.ArcadeSFX.speak(`${len} letter word hint: ${current.hint}`);
+        };
+        container.querySelector('#wg-new').onclick = () => { window.ArcadeSFX.tap(); newPuzzle(); };
+        const ag = container.querySelector('#wg-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); newPuzzle(); };
+
+        container.querySelectorAll('.wg-key').forEach(b => {
+          b.onclick = () => pressKey(b.dataset.k);
+        });
+      }
+
+      newPuzzle();
+      return {
+        destroy() {
+          window.removeEventListener('keydown', onKeyDown);
+          window.ArcadeSFX.stopSpeak();
+        }
+      };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 11: Snowball / Starlight Fleet (Battleship — 1P Smart Bot & 2P Privacy Curtain!)
+   ========================================================================== */
+(function () {
+  const SIZE = 6;
+  const SHIPS = [3, 2, 2]; // Total 7 ship cells on a punchy 6x6 sea grid!
+
+  function randomBoard() {
+    const grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
+    SHIPS.forEach((len, sIdx) => {
+      const id = sIdx + 1;
+      let placed = false;
+      while (!placed) {
+        const horiz = Math.random() < 0.5;
+        const r = Math.floor(Math.random() * (horiz ? SIZE : SIZE - len + 1));
+        const c = Math.floor(Math.random() * (horiz ? SIZE - len + 1 : SIZE));
+        let ok = true;
+        for (let k = 0; k < len; k++) {
+          if (grid[r + (horiz ? 0 : k)][c + (horiz ? k : 0)] !== 0) { ok = false; break; }
+        }
+        if (ok) {
+          for (let k = 0; k < len; k++) {
+            grid[r + (horiz ? 0 : k)][c + (horiz ? k : 0)] = id;
+          }
+          placed = true;
+        }
+      }
+    });
+    return grid;
+  }
+
+  function emptyShots() {
+    return Array.from({ length: SIZE }, () => Array(SIZE).fill(0)); // 0 unknown, 1 miss, 2 hit
+  }
+
+  function countHits(shots) {
+    let n = 0;
+    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) if (shots[r][c] === 2) n++;
+    return n;
+  }
+
+  function pickBotShot(shots) {
+    // Hunt adjacent to hits first!
+    const targets = [];
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        if (shots[r][c] === 2) {
+          for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && shots[nr][nc] === 0) {
+              targets.push([nr, nc]);
+            }
+          }
+        }
+      }
+    }
+    if (targets.length) return targets[Math.floor(Math.random() * targets.length)];
+
+    const open = [];
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        if (shots[r][c] === 0) open.push([r, c]);
+      }
+    }
+    return open[Math.floor(Math.random() * open.length)];
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['battleship'] = {
+    id: 'battleship',
+    mount(container, store) {
+      let mode = '1p'; // '1p' | '2p'
+      let phase = 'setup1'; // 'setup1' | 'curtain' | 'setup2' | 'battle' | 'over'
+      let nextAfterCurtain = 'battle';
+      let curtainFor = 2;
+      let turn = 1;
+      let b1 = randomBoard();
+      let b2 = randomBoard();
+      let s1 = emptyShots(); // shots fired BY player 1 onto b2
+      let s2 = emptyShots(); // shots fired BY player 2 onto b1
+      let msg = 'Arrange your fleet or tap Start Battle!';
+      let winner = null;
+      let turnLock = false;
+      let timerId = null;
+
+      function startMatch() {
+        if (timerId) clearTimeout(timerId);
+        b1 = randomBoard();
+        b2 = randomBoard();
+        s1 = emptyShots();
+        s2 = emptyShots();
+        turn = 1;
+        winner = null;
+        turnLock = false;
+        phase = 'setup1';
+        msg = 'Tap Shuffle Fleet until you love your ship positions, then press Ready!';
+        render();
+      }
+
+      function fireAt(r, c) {
+        if (phase !== 'battle' || turnLock || winner) return;
+        const targetBoard = turn === 1 ? b2 : b1;
+        const myShots = turn === 1 ? s1 : s2;
+        if (myShots[r][c] !== 0) return;
+
+        const isHit = targetBoard[r][c] > 0;
+        myShots[r][c] = isHit ? 2 : 1;
+        if (isHit) window.ArcadeSFX.boom();
+        else window.ArcadeSFX.splash();
+
+        if (countHits(myShots) >= 7) {
+          winner = turn;
+          phase = 'over';
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(80);
+          const p1 = store.getActiveProfile();
+          const p2 = store.getSecondProfile();
+          if (mode === '2p' && p2) {
+            store.recordDuelResult(p1.id, p2.id, winner === 1 ? p1.id : p2.id, 'battleship', 150, 50);
+          } else {
+            store.awardPoints(p1.id, winner === 1 ? 145 : 35, { gameId: 'battleship', won: winner === 1 });
+          }
+          render();
+          return;
+        }
+
+        if (isHit) {
+          msg = '💥 DIRECT HIT! Take another bonus shot!';
+          render();
+          return;
+        }
+
+        msg = '💦 Splash—Miss!';
+        turnLock = true;
+        render();
+
+        if (mode === '1p') {
+          timerId = setTimeout(() => {
+            botTurnLoop();
+          }, 550);
+        } else {
+          timerId = setTimeout(() => {
+            turnLock = false;
+            turn = turn === 1 ? 2 : 1;
+            curtainFor = turn;
+            nextAfterCurtain = 'battle';
+            phase = 'curtain';
+            msg = 'Tap an enemy square to launch a snowball!';
+            render();
+          }, 700);
+        }
+      }
+
+      function botTurnLoop() {
+        const pick = pickBotShot(s2);
+        if (!pick) { turnLock = false; render(); return; }
+        const [r, c] = pick;
+        const hit = b1[r][c] > 0;
+        s2[r][c] = hit ? 2 : 1;
+        if (hit) window.ArcadeSFX.boom();
+        else window.ArcadeSFX.splash();
+
+        if (countHits(s2) >= 7) {
+          winner = 2;
+          phase = 'over';
+          turnLock = false;
+          store.awardPoints(store.getActiveProfile().id, 35, { gameId: 'battleship', won: false });
+          render();
+          return;
+        }
+        if (hit) {
+          msg = '🤖 Bot scored a HIT on your fleet and fires again!';
+          render();
+          timerId = setTimeout(botTurnLoop, 550);
+        } else {
+          turnLock = false;
+          turn = 1;
+          msg = '🤖 Bot missed! Your turn to fire!';
+          render();
+        }
+      }
+
+      function renderGrid(board, shots, showShips, interactive) {
+        const shipIcon = store.getSeason() === 'christmas' ? '🛷' : '🚀';
+        return `
+          <div class="sea-grid">
+            ${board.map((row, r) => row.map((cell, c) => {
+              const sh = shots ? shots[r][c] : 0;
+              let cls = '';
+              let txt = '';
+              if (sh === 2) { cls = 'hit'; txt = '💥'; }
+              else if (sh === 1) { cls = 'miss'; txt = '•'; }
+              else if (showShips && cell > 0) { cls = 'ship'; txt = shipIcon; }
+              return `<button class="sea-cell ${cls}" ${interactive && sh === 0 ? `data-fire="${r}_${c}"` : 'disabled'}>${txt}</button>`;
+            }).join('')).join('')}
+          </div>
+        `;
+      }
+
+      function render() {
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+        const curPlayer = turn === 1 ? p1 : (p2 || p1);
+
+        let bodyHtml = '';
+        if (phase === 'curtain') {
+          const targetP = curtainFor === 1 ? p1 : p2;
+          bodyHtml = `
+            <div class="privacy-curtain">
+              <div style="font-size:3rem;">🙈</div>
+              <h2 style="margin:0;">Pass iPad to ${targetP.avatar} ${targetP.name}!</h2>
+              <p style="margin:0; opacity:0.85;">No peeking at secret ship locations!</p>
+              <button id="bs-reveal-turn" class="btn btn-gold btn-lg">I am ${targetP.name} — Show My Radar!</button>
+            </div>
+          `;
+        } else if (phase === 'setup1' || phase === 'setup2') {
+          const who = phase === 'setup1' ? p1 : p2;
+          const myB = phase === 'setup1' ? b1 : b2;
+          bodyHtml = `
+            <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+              <div style="font-weight:900; font-size:1.1rem;">⚓ ${who.avatar} ${who.name}: Position Your 3 Vessels (Lengths 3, 2, 2)</div>
+              ${renderGrid(myB, null, true, false)}
+              <div style="display:flex; gap:10px;">
+                <button id="bs-shuffle" class="btn btn-cream">🎲 Shuffle My Fleet</button>
+                <button id="bs-ready" class="btn btn-gold btn-lg">✓ Fleet Ready!</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const myBoard = turn === 1 ? b1 : b2;
+          const myShots = turn === 1 ? s1 : s2;
+          const oppShots = turn === 1 ? s2 : s1;
+          bodyHtml = `
+            <div class="hud-strip" style="justify-content:center; text-align:center;">
+              <div class="hud-stat">
+                ${phase === 'over'
+                  ? (winner === 1 ? `🏆 ${p1.name} Sinks the Entire Enemy Fleet!` : `🏆 ${mode === '2p' && p2 ? p2.name : 'Admiral Bot'} Wins!`)
+                  : `${curPlayer.avatar} ${curPlayer.name}’s Radar • ${msg}`}
+              </div>
+              ${phase === 'over' ? `<button id="bs-again" class="btn btn-gold btn-sm">New Battle</button>` : ''}
+            </div>
+            <div class="fleet-grids">
+              <div style="text-align:center;">
+                <div style="font-weight:900; margin-bottom:6px;">🎯 Enemy Waters — Tap to Fire! (${countHits(myShots)}/7 Hits)</div>
+                ${renderGrid(turn === 1 ? b2 : b1, myShots, phase === 'over', phase === 'battle' && !turnLock)}
+              </div>
+              <div style="text-align:center;">
+                <div style="font-weight:900; margin-bottom:6px;">🛡️ ${mode === '2p' ? curPlayer.name : p1.name}’s Fleet (${countHits(oppShots)}/7 Hit)</div>
+                ${renderGrid(myBoard, oppShots, true, false)}
+              </div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button id="bs-1p" class="seg-btn ${mode === '1p' ? 'active' : ''}">1P vs Bot</button>
+              <button id="bs-2p" class="seg-btn ${mode === '2p' ? 'active' : ''}" ${!p2 ? 'disabled' : ''}>2P Secret Pass & Play</button>
+            </div>
+            ${mode === '2p' && p2 ? `<button id="bs-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>` : ''}
+            <button id="bs-reset" class="btn btn-secondary btn-sm">Restart</button>
+          </div>
+          ${bodyHtml}
+        `;
+
+        container.querySelector('#bs-1p').onclick = () => { window.ArcadeSFX.tap(); mode = '1p'; startMatch(); };
+        const b2p = container.querySelector('#bs-2p');
+        if (b2p && p2) b2p.onclick = () => { window.ArcadeSFX.tap(); mode = '2p'; startMatch(); };
+        const pickP2 = container.querySelector('#bs-pick-p2');
+        if (pickP2) pickP2.onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => startMatch());
+        container.querySelector('#bs-reset').onclick = () => { window.ArcadeSFX.tap(); startMatch(); };
+
+        const shuf = container.querySelector('#bs-shuffle');
+        if (shuf) {
+          shuf.onclick = () => {
+            window.ArcadeSFX.flip();
+            if (phase === 'setup1') b1 = randomBoard();
+            else b2 = randomBoard();
+            render();
+          };
+        }
+
+        const rdy = container.querySelector('#bs-ready');
+        if (rdy) {
+          rdy.onclick = () => {
+            window.ArcadeSFX.tap();
+            if (mode === '1p') {
+              phase = 'battle';
+              msg = 'Tap any square on Enemy Waters to launch your first shot!';
+            } else if (phase === 'setup1') {
+              curtainFor = 2;
+              nextAfterCurtain = 'setup2';
+              phase = 'curtain';
+            } else {
+              turn = 1;
+              curtainFor = 1;
+              nextAfterCurtain = 'battle';
+              phase = 'curtain';
+            }
+            render();
+          };
+        }
+
+        const rev = container.querySelector('#bs-reveal-turn');
+        if (rev) {
+          rev.onclick = () => {
+            window.ArcadeSFX.tap();
+            phase = nextAfterCurtain;
+            render();
+          };
+        }
+
+        const ag = container.querySelector('#bs-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); startMatch(); };
+
+        container.querySelectorAll('[data-fire]').forEach(btn => {
+          btn.onclick = () => {
+            const [r, c] = btn.dataset.fire.split('_').map(Number);
+            fireAt(r, c);
+          };
+        });
+      }
+
+      startMatch();
+      return {
+        destroy() {
+          if (timerId) clearTimeout(timerId);
+        }
+      };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 12: Multi-Touch Penguin / Starlight Air Hockey (1P Bot & 2P Real-Time iPad!)
+   ========================================================================== */
+(function () {
+  const W = 680;
+  const H = 420;
+  const GOAL_HALF = 76;
+  const PADDLE_R = 28;
+  const PUCK_R = 17;
+  const WIN_GOALS = 7;
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['air-hockey'] = {
+    id: 'air-hockey',
+    mount(container, store) {
+      let mode = store.getSecondProfile() ? '2p' : '1p';
+      let botSpeed = 4.2;
+      let s1 = 0;
+      let s2 = 0;
+      let winner = null;
+      let rafId = null;
+
+      const p1Pad = { x: 95, y: H / 2, vx: 0, vy: 0 };
+      const p2Pad = { x: W - 95, y: H / 2, vx: 0, vy: 0 };
+      const puck = { x: W / 2, y: H / 2, vx: 4.8, vy: 2.6 };
+
+      function resetPuck(dir = 1) {
+        puck.x = W / 2;
+        puck.y = H / 2;
+        puck.vx = dir * (4.4 + Math.random() * 1.2);
+        puck.vy = (Math.random() - 0.5) * 5.2;
+      }
+
+      function restartMatch() {
+        s1 = 0;
+        s2 = 0;
+        winner = null;
+        p1Pad.x = 95; p1Pad.y = H / 2;
+        p2Pad.x = W - 95; p2Pad.y = H / 2;
+        resetPuck(Math.random() < 0.5 ? 1 : -1);
+        render();
+      }
+
+      function collidePaddle(pad) {
+        const dx = puck.x - pad.x;
+        const dy = puck.y - pad.y;
+        const dist = Math.hypot(dx, dy);
+        const minDist = PADDLE_R + PUCK_R;
+        if (dist < minDist && dist > 0.01) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          puck.x = pad.x + nx * (minDist + 1);
+          puck.y = pad.y + ny * (minDist + 1);
+          const speed = Math.min(11.5, Math.max(6.2, Math.hypot(puck.vx, puck.vy) * 1.06 + Math.hypot(pad.vx, pad.vy) * 0.35));
+          puck.vx = nx * speed;
+          puck.vy = ny * speed;
+          window.ArcadeSFX.tap();
+        }
+      }
+
+      function stepPhysics() {
+        if (winner) return;
+
+        // 1P Bot AI on right side
+        if (mode === '1p') {
+          const targetY = puck.vx > 0 ? puck.y : H / 2;
+          const targetX = puck.x > W * 0.55 ? Math.min(W - 55, puck.x + 20) : W - 95;
+          const dy = targetY - p2Pad.y;
+          const dx = targetX - p2Pad.x;
+          p2Pad.vy = Math.sign(dy) * Math.min(Math.abs(dy) * 0.18, botSpeed);
+          p2Pad.vx = Math.sign(dx) * Math.min(Math.abs(dx) * 0.14, botSpeed);
+          p2Pad.y = Math.max(PADDLE_R, Math.min(H - PADDLE_R, p2Pad.y + p2Pad.vy));
+          p2Pad.x = Math.max(W / 2 + PADDLE_R, Math.min(W - PADDLE_R, p2Pad.x + p2Pad.vx));
+        }
+
+        puck.x += puck.vx;
+        puck.y += puck.vy;
+        puck.vx *= 0.997;
+        puck.vy *= 0.997;
+
+        // Top / bottom walls
+        if (puck.y - PUCK_R < 0) { puck.y = PUCK_R; puck.vy = Math.abs(puck.vy); }
+        if (puck.y + PUCK_R > H) { puck.y = H - PUCK_R; puck.vy = -Math.abs(puck.vy); }
+
+        const inGoalMouth = Math.abs(puck.y - H / 2) < GOAL_HALF;
+
+        // Left wall / Goal
+        if (puck.x - PUCK_R <= 0) {
+          if (inGoalMouth) {
+            s2++;
+            window.ArcadeSFX.goal();
+            checkWinner() || resetPuck(-1);
+            updateScoreDom();
+            return;
+          } else {
+            puck.x = PUCK_R;
+            puck.vx = Math.abs(puck.vx);
+          }
+        }
+
+        // Right wall / Goal
+        if (puck.x + PUCK_R >= W) {
+          if (inGoalMouth) {
+            s1++;
+            window.ArcadeSFX.goal();
+            checkWinner() || resetPuck(1);
+            updateScoreDom();
+            return;
+          } else {
+            puck.x = W - PUCK_R;
+            puck.vx = -Math.abs(puck.vx);
+          }
+        }
+
+        collidePaddle(p1Pad);
+        collidePaddle(p2Pad);
+      }
+
+      function checkWinner() {
+        if (s1 < WIN_GOALS && s2 < WIN_GOALS) return false;
+        winner = s1 >= WIN_GOALS ? 1 : 2;
+        window.ArcadeSFX.win();
+        window.ArcadeFX.celebrate(85);
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+        if (mode === '2p' && p2) {
+          store.recordDuelResult(p1.id, p2.id, winner === 1 ? p1.id : p2.id, 'air-hockey', 145, 50);
+        } else {
+          store.awardPoints(p1.id, winner === 1 ? 140 : 40, { gameId: 'air-hockey', won: winner === 1 });
+        }
+        render();
+        return true;
+      }
+
+      function updateScoreDom() {
+        const el = container.querySelector('#ah-score');
+        if (el) el.textContent = `${s1} — ${s2}`;
+      }
+
+      function drawRink(ctx) {
+        const season = store.getSeason();
+        ctx.fillStyle = season === 'christmas' ? '#eaf6ff' : '#0f1c38';
+        ctx.fillRect(0, 0, W, H);
+
+        // Center line & circle
+        ctx.strokeStyle = season === 'christmas' ? 'rgba(210, 45, 65, 0.35)' : 'rgba(255, 212, 59, 0.35)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, 0);
+        ctx.lineTo(W / 2, H);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(W / 2, H / 2, 58, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Goal slots
+        ctx.fillStyle = '#e53935';
+        ctx.fillRect(0, H / 2 - GOAL_HALF, 8, GOAL_HALF * 2);
+        ctx.fillStyle = '#00acc1';
+        ctx.fillRect(W - 8, H / 2 - GOAL_HALF, 8, GOAL_HALF * 2);
+
+        // Paddles
+        const drawPad = (pad, fill, ring) => {
+          ctx.beginPath();
+          ctx.fillStyle = fill;
+          ctx.arc(pad.x, pad.y, PADDLE_R, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = ring;
+          ctx.stroke();
+        };
+        drawPad(p1Pad, '#e53935', '#ffffff');
+        drawPad(p2Pad, '#fbc02d', '#ffffff');
+
+        // Puck
+        ctx.beginPath();
+        ctx.fillStyle = season === 'christmas' ? '#1b4332' : '#18dcff';
+        ctx.arc(puck.x, puck.y, PUCK_R, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+      }
+
+      function bindCanvasControls(canvas) {
+        const movePadFromClient = (clientX, clientY) => {
+          const rect = canvas.getBoundingClientRect();
+          const x = ((clientX - rect.left) / rect.width) * W;
+          const y = ((clientY - rect.top) / rect.height) * H;
+          if (x < W / 2) {
+            p1Pad.vx = x - p1Pad.x;
+            p1Pad.vy = y - p1Pad.y;
+            p1Pad.x = Math.max(PADDLE_R, Math.min(W / 2 - PADDLE_R, x));
+            p1Pad.y = Math.max(PADDLE_R, Math.min(H - PADDLE_R, y));
+          } else if (mode === '2p') {
+            p2Pad.vx = x - p2Pad.x;
+            p2Pad.vy = y - p2Pad.y;
+            p2Pad.x = Math.max(W / 2 + PADDLE_R, Math.min(W - PADDLE_R, x));
+            p2Pad.y = Math.max(PADDLE_R, Math.min(H - PADDLE_R, y));
+          }
+        };
+
+        canvas.addEventListener('touchmove', (e) => {
+          e.preventDefault();
+          for (let i = 0; i < e.touches.length; i++) {
+            movePadFromClient(e.touches[i].clientX, e.touches[i].clientY);
+          }
+        }, { passive: false });
+
+        canvas.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          for (let i = 0; i < e.touches.length; i++) {
+            movePadFromClient(e.touches[i].clientX, e.touches[i].clientY);
+          }
+        }, { passive: false });
+
+        let dragging = false;
+        canvas.addEventListener('mousedown', (e) => { dragging = true; movePadFromClient(e.clientX, e.clientY); });
+        window.addEventListener('mouseup', () => { dragging = false; });
+        canvas.addEventListener('mousemove', (e) => { if (dragging) movePadFromClient(e.clientX, e.clientY); });
+      }
+
+      function render() {
+        if (rafId) cancelAnimationFrame(rafId);
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+        const p2Label = mode === '2p' && p2 ? `${p2.avatar} ${p2.name}` : '🤖 Skater Bot';
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button id="ah-1p" class="seg-btn ${mode === '1p' ? 'active' : ''}">1P vs Bot</button>
+              <button id="ah-2p" class="seg-btn ${mode === '2p' ? 'active' : ''}" ${!p2 ? 'disabled' : ''}>2P Multi-Touch</button>
+            </div>
+            ${mode === '2p' && p2 ? `<button id="ah-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>` : ''}
+            <button id="ah-reset" class="btn btn-secondary btn-sm">Reset Rink</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:space-around;">
+            <div class="hud-stat">🔴 ${p1.avatar} ${p1.name} (Left Side)</div>
+            <div class="hud-badge" id="ah-score" style="font-size:1.25rem;">${s1} — ${s2}</div>
+            <div class="hud-stat">🟡 ${p2Label} (Right Side)</div>
+          </div>
+
+          <div class="hockey-wrap">
+            ${winner ? `
+              <div style="text-align:center; padding:10px;">
+                <h2 style="margin:0 0 8px;">🏆 ${winner === 1 ? p1.name : (mode === '2p' && p2 ? p2.name : 'Skater Bot')} Wins ${s1}–${s2}!</h2>
+                <button id="ah-again" class="btn btn-gold btn-lg">Play Rematch!</button>
+              </div>
+            ` : `
+              <div style="font-size:0.84rem; font-weight:700; color:var(--ink-muted);">
+                First to ${WIN_GOALS} goals wins! Both players can slide their paddles at the same time on iPad!
+              </div>
+            `}
+            <canvas id="hockey-canvas" class="hockey-canvas" width="${W}" height="${H}"></canvas>
+          </div>
+        `;
+
+        container.querySelector('#ah-1p').onclick = () => { window.ArcadeSFX.tap(); mode = '1p'; restartMatch(); };
+        const b2p = container.querySelector('#ah-2p');
+        if (b2p && p2) b2p.onclick = () => { window.ArcadeSFX.tap(); mode = '2p'; restartMatch(); };
+        const pickP2 = container.querySelector('#ah-pick-p2');
+        if (pickP2) pickP2.onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => restartMatch());
+        container.querySelector('#ah-reset').onclick = () => { window.ArcadeSFX.tap(); restartMatch(); };
+        const ag = container.querySelector('#ah-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); restartMatch(); };
+
+        const canvas = container.querySelector('#hockey-canvas');
+        const ctx = canvas.getContext('2d');
+        bindCanvasControls(canvas);
+
+        const loop = () => {
+          stepPhysics();
+          drawRink(ctx);
+          if (!winner) rafId = requestAnimationFrame(loop);
+        };
+        drawRink(ctx);
+        if (!winner) rafId = requestAnimationFrame(loop);
+      }
+
+      render();
+      return {
+        destroy() {
+          if (rafId) cancelAnimationFrame(rafId);
+        }
+      };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 13: Gift-Wrap Dots & Boxes (1P Smart Bot & 2P Sibling Duel)
+   ========================================================================== */
+(function () {
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['dots-boxes'] = {
+    id: 'dots-boxes',
+    mount(container, store) {
+      let mode = '1p';
+      let boxN = 3; // 3x3 = 9 boxes (fast) or 4x4 = 16 boxes
+      let hEdges = []; // (boxN+1) x boxN
+      let vEdges = []; // boxN x (boxN+1)
+      let owners = []; // boxN x boxN (0, 1, 2)
+      let turn = 1;
+      let done = false;
+      let botTimer = null;
+
+      function resetBoard() {
+        if (botTimer) clearTimeout(botTimer);
+        hEdges = Array.from({ length: boxN + 1 }, () => Array(boxN).fill(0));
+        vEdges = Array.from({ length: boxN }, () => Array(boxN + 1).fill(0));
+        owners = Array.from({ length: boxN }, () => Array(boxN).fill(0));
+        turn = 1;
+        done = false;
+        render();
+      }
+
+      function boxSideCount(r, c) {
+        let cnt = 0;
+        if (hEdges[r][c]) cnt++;
+        if (hEdges[r + 1][c]) cnt++;
+        if (vEdges[r][c]) cnt++;
+        if (vEdges[r][c + 1]) cnt++;
+        return cnt;
+      }
+
+      function claimLine(kind, r, c) {
+        if (done) return;
+        if (kind === 'h') {
+          if (hEdges[r][c]) return;
+          hEdges[r][c] = turn;
+        } else {
+          if (vEdges[r][c]) return;
+          vEdges[r][c] = turn;
+        }
+
+        let claimedAny = false;
+        for (let br = 0; br < boxN; br++) {
+          for (let bc = 0; bc < boxN; bc++) {
+            if (!owners[br][bc] && boxSideCount(br, bc) === 4) {
+              owners[br][bc] = turn;
+              claimedAny = true;
+            }
+          }
+        }
+
+        let p1Score = 0, p2Score = 0;
+        for (let br = 0; br < boxN; br++) {
+          for (let bc = 0; bc < boxN; bc++) {
+            if (owners[br][bc] === 1) p1Score++;
+            else if (owners[br][bc] === 2) p2Score++;
+          }
+        }
+
+        if (p1Score + p2Score === boxN * boxN) {
+          done = true;
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(75);
+          const p1 = store.getActiveProfile();
+          const p2 = store.getSecondProfile();
+          if (mode === '2p' && p2) {
+            const winId = p1Score > p2Score ? p1.id : p2Score > p1Score ? p2.id : null;
+            store.recordDuelResult(p1.id, p2.id, winId, 'dots-boxes', 135, 45);
+          } else {
+            store.awardPoints(p1.id, p1Score > p2Score ? 130 : 40, { gameId: 'dots-boxes', won: p1Score > p2Score });
+          }
+          render();
+          return;
+        }
+
+        if (claimedAny) {
+          window.ArcadeSFX.correct(2);
+        } else {
+          window.ArcadeSFX.tap();
+          turn = turn === 1 ? 2 : 1;
+        }
+        render();
+
+        if (!done && mode === '1p' && turn === 2) {
+          botTimer = setTimeout(botPlay, 400);
+        }
+      }
+
+      function botPlay() {
+        if (done || turn !== 2) return;
+        const moves = [];
+        for (let r = 0; r <= boxN; r++) {
+          for (let c = 0; c < boxN; c++) if (!hEdges[r][c]) moves.push(['h', r, c]);
+        }
+        for (let r = 0; r < boxN; r++) {
+          for (let c = 0; c <= boxN; c++) if (!vEdges[r][c]) moves.push(['v', r, c]);
+        }
+        if (!moves.length) return;
+
+        // 1. Complete any 3-side box immediately!
+        for (const [k, r, c] of moves) {
+          if (completesBox(k, r, c)) {
+            claimLine(k, r, c);
+            return;
+          }
+        }
+        // 2. Prefer safe edges that don't create a 3-side box for opponent
+        const safe = moves.filter(([k, r, c]) => !createsThirdSide(k, r, c));
+        const pool = safe.length ? safe : moves;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        claimLine(pick[0], pick[1], pick[2]);
+      }
+
+      function completesBox(kind, r, c) {
+        const adj = kind === 'h' ? [[r - 1, c], [r, c]] : [[r, c - 1], [r, c]];
+        return adj.some(([br, bc]) => br >= 0 && br < boxN && bc >= 0 && bc < boxN && boxSideCount(br, bc) === 3);
+      }
+
+      function createsThirdSide(kind, r, c) {
+        const adj = kind === 'h' ? [[r - 1, c], [r, c]] : [[r, c - 1], [r, c]];
+        return adj.some(([br, bc]) => br >= 0 && br < boxN && bc >= 0 && bc < boxN && boxSideCount(br, bc) === 2);
+      }
+
+      function render() {
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+        const p2Label = mode === '2p' && p2 ? `${p2.avatar} ${p2.name}` : '🤖 Wrapper Bot';
+
+        let s1 = 0, s2 = 0;
+        for (let r = 0; r < boxN; r++) {
+          for (let c = 0; c < boxN; c++) {
+            if (owners[r][c] === 1) s1++;
+            else if (owners[r][c] === 2) s2++;
+          }
+        }
+
+        const step = 76;
+        const pad = 28;
+        const svgSize = pad * 2 + boxN * step;
+
+        let boxesSvg = '';
+        for (let r = 0; r < boxN; r++) {
+          for (let c = 0; c < boxN; c++) {
+            if (owners[r][c]) {
+              const x = pad + c * step + 6;
+              const y = pad + r * step + 6;
+              const fill = owners[r][c] === 1 ? 'hsla(352, 82%, 55%, 0.22)' : 'hsla(42, 96%, 54%, 0.34)';
+              const icon = owners[r][c] === 1 ? p1.avatar : (mode === '2p' && p2 ? p2.avatar : '🤖');
+              boxesSvg += `
+                <rect x="${x}" y="${y}" width="${step - 12}" height="${step - 12}" rx="12" fill="${fill}" />
+                <text x="${pad + c * step + step / 2}" y="${pad + r * step + step / 2 + 8}" text-anchor="middle" font-size="24">${icon}</text>
+              `;
+            }
+          }
+        }
+
+        let linesSvg = '';
+        for (let r = 0; r <= boxN; r++) {
+          for (let c = 0; c < boxN; c++) {
+            const x1 = pad + c * step, y1 = pad + r * step;
+            const x2 = x1 + step, y2 = y1;
+            const val = hEdges[r][c];
+            const stroke = val === 1 ? 'var(--p1-token)' : val === 2 ? 'var(--p2-token)' : 'rgba(0,0,0,0.13)';
+            linesSvg += `
+              <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${val ? 8 : 5}" stroke-linecap="round" />
+              ${!val && !done ? `<line class="db-edge" data-k="h" data-r="${r}" data-c="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="28" style="cursor:pointer" />` : ''}
+            `;
+          }
+        }
+
+        for (let r = 0; r < boxN; r++) {
+          for (let c = 0; c <= boxN; c++) {
+            const x1 = pad + c * step, y1 = pad + r * step;
+            const x2 = x1, y2 = y1 + step;
+            const val = vEdges[r][c];
+            const stroke = val === 1 ? 'var(--p1-token)' : val === 2 ? 'var(--p2-token)' : 'rgba(0,0,0,0.13)';
+            linesSvg += `
+              <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${val ? 8 : 5}" stroke-linecap="round" />
+              ${!val && !done ? `<line class="db-edge" data-k="v" data-r="${r}" data-c="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="28" style="cursor:pointer" />` : ''}
+            `;
+          }
+        }
+
+        let dotsSvg = '';
+        for (let r = 0; r <= boxN; r++) {
+          for (let c = 0; c <= boxN; c++) {
+            dotsSvg += `<circle cx="${pad + c * step}" cy="${pad + r * step}" r="7" fill="var(--ink-strong)" />`;
+          }
+        }
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button id="db-1p" class="seg-btn ${mode === '1p' ? 'active' : ''}">1P vs Bot</button>
+              <button id="db-2p" class="seg-btn ${mode === '2p' ? 'active' : ''}" ${!p2 ? 'disabled' : ''}>2P Duel</button>
+            </div>
+            <div class="seg-group">
+              <button id="db-3" class="seg-btn ${boxN === 3 ? 'active' : ''}">Quick (9 Boxes)</button>
+              <button id="db-4" class="seg-btn ${boxN === 4 ? 'active' : ''}">Big (16 Boxes)</button>
+            </div>
+            ${mode === '2p' && p2 ? `<button id="db-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>` : ''}
+            <button id="db-reset" class="btn btn-secondary btn-sm">New Grid</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:space-around;">
+            <div class="hud-stat" style="${turn === 1 && !done ? 'color:var(--primary);' : ''}">
+              ${turn === 1 && !done ? '▶ ' : ''}${p1.avatar} ${p1.name}: <span class="hud-badge">${s1}</span>
+            </div>
+            <div class="hud-stat" style="font-size:0.86rem;">Close a box = Bonus turn!</div>
+            <div class="hud-stat" style="${turn === 2 && !done ? 'color:var(--primary);' : ''}">
+              ${turn === 2 && !done ? '▶ ' : ''}${p2Label}: <span class="hud-badge">${s2}</span>
+            </div>
+          </div>
+
+          ${done ? `
+            <div style="text-align:center;">
+              <div style="font-weight:900; font-size:1.25rem; margin-bottom:8px;">
+                ${s1 > s2 ? `🏆 ${p1.name} Wraps ${s1} Boxes and Wins!` : s2 > s1 ? `🏆 ${mode === '2p' && p2 ? p2.name : 'Wrapper Bot'} Wins (${s2}–${s1})!` : '🤝 Exact Tie!'}
+              </div>
+              <button id="db-again" class="btn btn-gold">Play Again</button>
+            </div>
+          ` : ''}
+
+          <div class="dots-board-wrap">
+            <svg width="${svgSize}" height="${svgSize}" viewBox="0 0 ${svgSize} ${svgSize}" style="max-width:100%; height:auto; background:#ffffff; border-radius:22px; box-shadow:0 5px 0 var(--surface-cream-shadow);">
+              ${boxesSvg}
+              ${linesSvg}
+              ${dotsSvg}
+            </svg>
+          </div>
+        `;
+
+        container.querySelector('#db-1p').onclick = () => { window.ArcadeSFX.tap(); mode = '1p'; resetBoard(); };
+        const b2p = container.querySelector('#db-2p');
+        if (b2p && p2) b2p.onclick = () => { window.ArcadeSFX.tap(); mode = '2p'; resetBoard(); };
+        container.querySelector('#db-3').onclick = () => { window.ArcadeSFX.tap(); boxN = 3; resetBoard(); };
+        container.querySelector('#db-4').onclick = () => { window.ArcadeSFX.tap(); boxN = 4; resetBoard(); };
+        const pickP2 = container.querySelector('#db-pick-p2');
+        if (pickP2) pickP2.onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => resetBoard());
+        container.querySelector('#db-reset').onclick = () => { window.ArcadeSFX.tap(); resetBoard(); };
+        const ag = container.querySelector('#db-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); resetBoard(); };
+
+        container.querySelectorAll('.db-edge').forEach(line => {
+          line.onclick = () => {
+            if (mode === '1p' && turn === 2) return;
+            claimLine(line.dataset.k, Number(line.dataset.r), Number(line.dataset.c));
+          };
+        });
+      }
+
+      resetBoard();
+      return {
+        destroy() {
+          if (botTimer) clearTimeout(botTimer);
+        }
+      };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 14: Holiday Checkers (8x8 Draughts — Multi-Jumps, Kings, 1P AI & 2P Tabletop!)
+   ========================================================================== */
+(function () {
+  function initBoard() {
+    // 0 empty, 1 P1 man, 2 P2 man, 3 P1 king, 4 P2 king
+    const b = Array.from({ length: 8 }, () => Array(8).fill(0));
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r][c] = 2;
+    }
+    for (let r = 5; r < 8; r++) {
+      for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r][c] = 1;
+    }
+    return b;
+  }
+
+  function ownerOf(v) {
+    if (v === 1 || v === 3) return 1;
+    if (v === 2 || v === 4) return 2;
+    return 0;
+  }
+
+  function isKing(v) {
+    return v === 3 || v === 4;
+  }
+
+  function dirsFor(v) {
+    if (v === 1) return [[-1, -1], [-1, 1]];
+    if (v === 2) return [[1, -1], [1, 1]];
+    return [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+  }
+
+  function movesForPiece(b, r, c, jumpsOnly = false) {
+    const v = b[r][c];
+    const me = ownerOf(v);
+    if (!me) return [];
+    const opp = me === 1 ? 2 : 1;
+    const jumps = [];
+    const steps = [];
+    for (const [dr, dc] of dirsFor(v)) {
+      const r1 = r + dr, c1 = c + dc;
+      if (r1 >= 0 && r1 < 8 && c1 >= 0 && c1 < 8) {
+        if (b[r1][c1] === 0 && !jumpsOnly) {
+          steps.push({ fr: r, fc: c, tr: r1, tc: c1, jr: null, jc: null });
+        } else if (ownerOf(b[r1][c1]) === opp) {
+          const r2 = r + dr * 2, c2 = c + dc * 2;
+          if (r2 >= 0 && r2 < 8 && c2 >= 0 && c2 < 8 && b[r2][c2] === 0) {
+            jumps.push({ fr: r, fc: c, tr: r2, tc: c2, jr: r1, jc: c1 });
+          }
+        }
+      }
+    }
+    return jumpsOnly ? jumps : [...jumps, ...steps];
+  }
+
+  function allLegalMoves(b, player, chainPos = null) {
+    if (chainPos) {
+      return movesForPiece(b, chainPos.r, chainPos.c, true);
+    }
+    const all = [];
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        if (ownerOf(b[r][c]) === player) {
+          all.push(...movesForPiece(b, r, c, false));
+        }
+      }
+    }
+    // Kid-friendly Checkers: allow jumps OR regular moves freely (forced-jump often frustrates younger players!), while AI strongly prioritizes jumps!
+    return all;
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['checkers'] = {
+    id: 'checkers',
+    mount(container, store) {
+      let mode = '1p';
+      let board = initBoard();
+      let turn = 1;
+      let selected = null;
+      let chainPiece = null;
+      let winner = null;
+      let botTimer = null;
+
+      function resetGame() {
+        if (botTimer) clearTimeout(botTimer);
+        board = initBoard();
+        turn = 1;
+        selected = null;
+        chainPiece = null;
+        winner = null;
+        render();
+      }
+
+      function applyMove(mv) {
+        const piece = board[mv.fr][mv.fc];
+        board[mv.fr][mv.fc] = 0;
+        if (mv.jr !== null) {
+          board[mv.jr][mv.jc] = 0;
+          window.ArcadeSFX.correct(2);
+        } else {
+          window.ArcadeSFX.drop();
+        }
+
+        let promoted = false;
+        let finalVal = piece;
+        if (piece === 1 && mv.tr === 0) { finalVal = 3; promoted = true; }
+        if (piece === 2 && mv.tr === 7) { finalVal = 4; promoted = true; }
+        board[mv.tr][mv.tc] = finalVal;
+
+        // Multi-jump check if it was a capture and didn't just crown
+        if (mv.jr !== null && !promoted) {
+          const further = movesForPiece(board, mv.tr, mv.tc, true);
+          if (further.length > 0) {
+            chainPiece = { r: mv.tr, c: mv.tc };
+            selected = { r: mv.tr, c: mv.tc };
+            render();
+            if (mode === '1p' && turn === 2) {
+              botTimer = setTimeout(botStep, 420);
+            }
+            return;
+          }
+        }
+
+        chainPiece = null;
+        selected = null;
+        turn = turn === 1 ? 2 : 1;
+
+        const nextMoves = allLegalMoves(board, turn);
+        if (nextMoves.length === 0) {
+          winner = turn === 1 ? 2 : 1;
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(75);
+          const p1 = store.getActiveProfile();
+          const p2 = store.getSecondProfile();
+          if (mode === '2p' && p2) {
+            store.recordDuelResult(p1.id, p2.id, winner === 1 ? p1.id : p2.id, 'checkers', 150, 50);
+          } else {
+            store.awardPoints(p1.id, winner === 1 ? 155 : 40, { gameId: 'checkers', won: winner === 1 });
+          }
+          render();
+          return;
+        }
+
+        render();
+        if (!winner && mode === '1p' && turn === 2) {
+          botTimer = setTimeout(botStep, 450);
+        }
+      }
+
+      function botStep() {
+        if (winner || turn !== 2) return;
+        const moves = allLegalMoves(board, 2, chainPiece);
+        if (!moves.length) return;
+        // Score moves: jump (+50), promotion (+35), center control (+5)
+        let best = [];
+        let bestSc = -999;
+        for (const m of moves) {
+          let sc = 0;
+          if (m.jr !== null) sc += 50;
+          if (board[m.fr][m.fc] === 2 && m.tr === 7) sc += 35;
+          if (m.tc >= 2 && m.tc <= 5) sc += 4;
+          sc += Math.random() * 6;
+          if (sc > bestSc) { bestSc = sc; best = [m]; }
+        }
+        applyMove(best[0]);
+      }
+
+      function clickSquare(r, c) {
+        if (winner || (mode === '1p' && turn === 2)) return;
+        const val = board[r][c];
+
+        if (selected) {
+          const legal = movesForPiece(board, selected.r, selected.c, !!chainPiece);
+          const found = legal.find(m => m.tr === r && m.tc === c);
+          if (found) {
+            applyMove(found);
+            return;
+          }
+        }
+
+        if (!chainPiece && ownerOf(val) === turn) {
+          window.ArcadeSFX.tap();
+          selected = { r, c };
+          render();
+        }
+      }
+
+      function render() {
+        const season = store.getSeason();
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+        const p2Label = mode === '2p' && p2 ? `${p2.avatar} ${p2.name}` : '🤖 Grandmaster Elf';
+        const kingIcon = season === 'christmas' ? '🎅' : '👑';
+
+        const destMap = new Set();
+        if (selected) {
+          movesForPiece(board, selected.r, selected.c, !!chainPiece).forEach(m => {
+            destMap.add(`${m.tr}_${m.tc}`);
+          });
+        }
+
+        let c1 = 0, c2 = 0;
+        board.forEach(row => row.forEach(v => {
+          if (ownerOf(v) === 1) c1++;
+          if (ownerOf(v) === 2) c2++;
+        }));
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button id="ck-1p" class="seg-btn ${mode === '1p' ? 'active' : ''}">1P vs Bot</button>
+              <button id="ck-2p" class="seg-btn ${mode === '2p' ? 'active' : ''}" ${!p2 ? 'disabled' : ''}>2P Tabletop</button>
+            </div>
+            ${mode === '2p' && p2 ? `
+              <button id="ck-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>
+              <button id="ck-tt" class="btn ${store.data.tabletopMode ? 'btn-gold' : 'btn-cream'} btn-sm">🔄 Tabletop 180°</button>
+            ` : ''}
+            <button id="ck-reset" class="btn btn-secondary btn-sm">New Board</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:space-around;">
+            <div class="hud-stat ${turn === 2 && mode === '2p' && store.data.tabletopMode ? 'tabletop-flipped' : ''}" style="${turn === 2 && !winner ? 'color:var(--primary);' : ''}">
+              ${turn === 2 && !winner ? '▶ ' : ''}${p2Label} (${c2} left)
+            </div>
+            <div class="hud-stat">
+              ${winner ? `🏆 ${winner === 1 ? p1.name : (mode === '2p' && p2 ? p2.name : 'Bot')} Wins!` : (chainPiece ? '⚡ Double Jump Ready!' : 'Tap a piece, then a golden dot!')}
+            </div>
+            <div class="hud-stat" style="${turn === 1 && !winner ? 'color:var(--primary);' : ''}">
+              ${turn === 1 && !winner ? '▶ ' : ''}${p1.avatar} ${p1.name} (${c1} left)
+            </div>
+          </div>
+
+          ${winner ? `<div style="text-align:center;"><button id="ck-again" class="btn btn-gold">Play Again</button></div>` : ''}
+
+          <div class="checkers-board">
+            ${board.map((row, r) => row.map((val, c) => {
+              const dark = (r + c) % 2 === 1;
+              const isDest = destMap.has(`${r}_${c}`);
+              const isSel = selected && selected.r === r && selected.c === c;
+              let pieceHtml = '';
+              if (val) {
+                const own = ownerOf(val);
+                const flipP2 = own === 2 && mode === '2p' && store.data.tabletopMode ? 'tabletop-flipped' : '';
+                pieceHtml = `<div class="chk-piece p${own} ${isSel ? 'selected' : ''} ${flipP2}">${isKing(val) ? kingIcon : ''}</div>`;
+              }
+              return `<div class="chk-sq ${dark ? 'dark' : 'light'} ${isDest ? 'legal-dest' : ''}" data-rc="${r}_${c}">${pieceHtml}</div>`;
+            }).join('')).join('')}
+          </div>
+        `;
+
+        container.querySelector('#ck-1p').onclick = () => { window.ArcadeSFX.tap(); mode = '1p'; resetGame(); };
+        const b2p = container.querySelector('#ck-2p');
+        if (b2p && p2) b2p.onclick = () => { window.ArcadeSFX.tap(); mode = '2p'; resetGame(); };
+        const pickP2 = container.querySelector('#ck-pick-p2');
+        if (pickP2) pickP2.onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => resetGame());
+        const tt = container.querySelector('#ck-tt');
+        if (tt) tt.onclick = () => { window.ArcadeSFX.tap(); store.toggleTabletop(); render(); };
+        container.querySelector('#ck-reset').onclick = () => { window.ArcadeSFX.tap(); resetGame(); };
+        const ag = container.querySelector('#ck-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); resetGame(); };
+
+        container.querySelectorAll('[data-rc]').forEach(sq => {
+          sq.onclick = () => {
+            const [r, c] = sq.dataset.rc.split('_').map(Number);
+            clickSquare(r, c);
+          };
+        });
+      }
+
+      resetGame();
+      return {
+        destroy() {
+          if (botTimer) clearTimeout(botTimer);
+        }
+      };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 15: Sibling Co-Op Boss Raid (Nolan + Abby Team Up Together!)
+   ========================================================================== */
+(function () {
+  function rand(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function makeQuest(tier) {
+    if (tier === 'explorer') {
+      const type = rand(1, 3);
+      let q = '', ans = 0;
+      if (type === 1) { const a = rand(6, 22), b = rand(4, 18); ans = a + b; q = `${a} + ${b}`; }
+      else if (type === 2) { const b = rand(3, 14); ans = rand(4, 18); q = `${ans + b} − ${b}`; }
+      else { const a = [2, 3, 4, 5, 10][rand(0, 4)], b = rand(2, 9); ans = a * b; q = `${a} × ${b}`; }
+      const set = new Set([ans]);
+      while (set.size < 4) {
+        const c = ans + [-5, -3, -2, -1, 1, 2, 3, 5][rand(0, 7)];
+        if (c >= 0) set.add(c);
+      }
+      return { q, ans, opts: Array.from(set).sort(() => Math.random() - 0.5) };
+    } else {
+      const type = rand(1, 3);
+      let q = '', ans = 0;
+      if (type === 1) { const a = rand(5, 12), b = rand(4, 12); ans = a * b; q = `${a} × ${b}`; }
+      else if (type === 2) { const b = rand(3, 12); ans = rand(4, 12); q = `${b * ans} ÷ ${b}`; }
+      else { const a = rand(3, 8), b = rand(3, 7), c = rand(4, 15); ans = a * b + c; q = `(${a} × ${b}) + ${c}`; }
+      const set = new Set([ans]);
+      while (set.size < 4) {
+        const c = ans + [-8, -4, -2, -1, 1, 2, 4, 8][rand(0, 7)];
+        if (c >= 0) set.add(c);
+      }
+      return { q, ans, opts: Array.from(set).sort(() => Math.random() - 0.5) };
+    }
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['coop-boss'] = {
+    id: 'coop-boss',
+    mount(container, store) {
+      let withHelperBot = !store.getSecondProfile();
+      let active = false;
+      let state = 'ready'; // 'ready' | 'fighting' | 'won' | 'lost'
+      let bossHp = 100;
+      let timeLeft = 75;
+      let lastP1Hit = 0;
+      let lastP2Hit = 0;
+      let comboCount = 0;
+      let battleLog = 'Team up! Answer quests on both stations to blast the Boss!';
+      let q1 = null;
+      let q2 = null;
+      let timerId = null;
+
+      function stopAll() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function startRaid() {
+        stopAll();
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile() || p1;
+        bossHp = 100;
+        timeLeft = 75;
+        comboCount = 0;
+        lastP1Hit = 0;
+        lastP2Hit = 0;
+        q1 = makeQuest(p1.ageTier);
+        q2 = makeQuest(p2.ageTier);
+        state = 'fighting';
+        active = true;
+        battleLog = 'Hit within 3.5 seconds of your teammate for a ⚡ HIGH-FIVE DOUBLE BLAST!';
+
+        timerId = setInterval(() => {
+          timeLeft--;
+          // If playing solo with Helper Elf, Elf chips in every ~6 seconds!
+          if (withHelperBot && timeLeft % 6 === 0 && bossHp > 0) {
+            bossHp = Math.max(0, bossHp - 6);
+            battleLog = '🧝 Partner Elf fires a helping snowball (-6 HP)!';
+            if (bossHp <= 0) {
+              winRaid();
+              return;
+            }
+            render();
+          }
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            loseRaid();
+          } else {
+            const tEl = container.querySelector('#boss-timer');
+            if (tEl) tEl.textContent = `${timeLeft}s`;
+          }
+        }, 1000);
+        render();
+      }
+
+      function winRaid() {
+        stopAll();
+        active = false;
+        state = 'won';
+        window.ArcadeSFX.win();
+        window.ArcadeFX.celebrate(95);
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+        if (!withHelperBot && p2) {
+          store.recordCoopVictory(p1.id, p2.id, 155);
+        } else {
+          store.awardPoints(p1.id, 145, { gameId: 'coop-boss', won: true });
+        }
+        render();
+      }
+
+      function loseRaid() {
+        stopAll();
+        active = false;
+        state = 'lost';
+        window.ArcadeSFX.wrong();
+        const p1 = store.getActiveProfile();
+        store.awardPoints(p1.id, 45, { gameId: 'coop-boss', won: false });
+        render();
+      }
+
+      function submitHit(playerNum, val) {
+        if (!active || state !== 'fighting') return;
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile() || p1;
+        const now = Date.now();
+
+        if (playerNum === 1) {
+          if (val === q1.ans) {
+            lastP1Hit = now;
+            const synergy = now - lastP2Hit <= 3500;
+            const dmg = synergy ? 14 : 8;
+            if (synergy) comboCount++;
+            bossHp = Math.max(0, bossHp - dmg);
+            window.ArcadeSFX.correct(synergy ? 5 : 2);
+            battleLog = synergy
+              ? `⚡ SIBLING HIGH-FIVE COMBO! ${p1.name} + ${p2.name} deal -${dmg} MEGA DAMAGE!`
+              : `💥 ${p1.name} blasts the Boss for -${dmg} HP!`;
+            q1 = makeQuest(p1.ageTier);
+          } else {
+            window.ArcadeSFX.wrong();
+            q1 = makeQuest(p1.ageTier);
+          }
+        } else {
+          if (val === q2.ans) {
+            lastP2Hit = now;
+            const synergy = now - lastP1Hit <= 3500;
+            const dmg = synergy ? 14 : 8;
+            if (synergy) comboCount++;
+            bossHp = Math.max(0, bossHp - dmg);
+            window.ArcadeSFX.correct(synergy ? 5 : 2);
+            battleLog = synergy
+              ? `⚡ SIBLING HIGH-FIVE COMBO! ${p1.name} + ${p2.name} deal -${dmg} MEGA DAMAGE!`
+              : `💥 ${p2.name} blasts the Boss for -${dmg} HP!`;
+            q2 = makeQuest(p2.ageTier);
+          } else {
+            window.ArcadeSFX.wrong();
+            q2 = makeQuest(p2.ageTier);
+          }
+        }
+
+        if (bossHp <= 0) {
+          winRaid();
+          return;
+        }
+        render();
+      }
+
+      function render() {
+        const season = store.getSeason();
+        const bossName = season === 'christmas' ? '👹 Frosthorn the Blizzard Grump' : '👾 Chronos the Midnight Glitch';
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button id="cb-2p" class="seg-btn ${!withHelperBot ? 'active' : ''}" ${!p2 ? 'disabled' : ''}>🤝 2P Sibling Team</button>
+              <button id="cb-1p" class="seg-btn ${withHelperBot ? 'active' : ''}">🧝 1P + Partner Elf</button>
+            </div>
+            ${!withHelperBot && p2 ? `
+              <button id="cb-pick-p2" class="btn btn-cream btn-sm">Teammate: ${p2.name}</button>
+              <button id="cb-tt" class="btn ${store.data.tabletopMode ? 'btn-gold' : 'btn-cream'} btn-sm">🔄 Tabletop 180°</button>
+            ` : ''}
+          </div>
+
+          <div class="boss-arena-banner">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="font-size:1.15rem; font-weight:900;">${bossName}</span>
+              <span>⏱️ <strong id="boss-timer">${timeLeft}s</strong> • ❤️ Boss HP: <strong>${bossHp}%</strong></span>
+            </div>
+            <div class="boss-hp-outer">
+              <div class="boss-hp-inner" style="width:${bossHp}%"></div>
+            </div>
+            <div style="font-size:0.86rem; text-align:center; opacity:0.92;">${battleLog}</div>
+          </div>
+
+          ${state === 'ready' ? `
+            <div style="text-align:center; padding:18px;">
+              <h2 style="margin:0 0 8px;">Team Up! No Rivals—Just High-Fives!</h2>
+              <p style="max-width:520px; margin:0 auto 16px; color:var(--ink-body);">
+                ${!withHelperBot && p2
+                  ? `${p1.avatar} ${p1.name} and ${p2.avatar} ${p2.name} combine their answers to defeat ${bossName} before time runs out—and BOTH earn full victory points & coins!`
+                  : `Team up with Partner Elf to defeat ${bossName} before the 75-second timer runs out!`}
+              </p>
+              <button id="cb-start" class="btn btn-gold btn-lg">🚀 Launch Co-Op Boss Raid!</button>
+            </div>
+          ` : state === 'won' ? `
+            <div style="text-align:center; padding:18px;">
+              <div style="font-size:3rem;">🏆🤝🏆</div>
+              <h2 style="margin:6px 0;">VICTORY! Boss Defeated with ${timeLeft}s Left!</h2>
+              <p style="font-weight:800;">High-Five Synergy Combos Triggered: ${comboCount}</p>
+              <button id="cb-again" class="btn btn-gold btn-lg">Raid Again!</button>
+            </div>
+          ` : state === 'lost' ? `
+            <div style="text-align:center; padding:18px;">
+              <h2 style="margin:6px 0;">So Close! Boss had only ${bossHp}% HP left!</h2>
+              <button id="cb-again" class="btn btn-primary btn-lg">Try Raid Again!</button>
+            </div>
+          ` : `
+            <div class="${!withHelperBot && store.data.tabletopMode ? 'tabletop-stack' : 'tug-duel-grid'}">
+              ${!withHelperBot && p2 && store.data.tabletopMode ? `
+                <div class="tug-panel tabletop-flipped">
+                  <div style="font-weight:900;">${p2.avatar} ${p2.name}’s Cannon</div>
+                  <div class="tug-eq">${q2.q} = ?</div>
+                  <div class="tug-choices">
+                    ${q2.opts.map(o => `<button class="btn btn-gold cb-p2" data-v="${o}">${o}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="tug-panel">
+                  <div style="font-weight:900;">${p1.avatar} ${p1.name}’s Cannon</div>
+                  <div class="tug-eq">${q1.q} = ?</div>
+                  <div class="tug-choices">
+                    ${q1.opts.map(o => `<button class="btn btn-primary cb-p1" data-v="${o}">${o}</button>`).join('')}
+                  </div>
+                </div>
+              ` : `
+                <div class="tug-panel">
+                  <div style="font-weight:900;">${p1.avatar} ${p1.name}’s Cannon</div>
+                  <div class="tug-eq">${q1.q} = ?</div>
+                  <div class="tug-choices">
+                    ${q1.opts.map(o => `<button class="btn btn-primary cb-p1" data-v="${o}">${o}</button>`).join('')}
+                  </div>
+                </div>
+                ${!withHelperBot && p2 ? `
+                  <div class="tug-panel">
+                    <div style="font-weight:900;">${p2.avatar} ${p2.name}’s Cannon</div>
+                    <div class="tug-eq">${q2.q} = ?</div>
+                    <div class="tug-choices">
+                      ${q2.opts.map(o => `<button class="btn btn-gold cb-p2" data-v="${o}">${o}</button>`).join('')}
+                    </div>
+                  </div>
+                ` : `
+                  <div class="tug-panel" style="justify-content:center; text-align:center;">
+                    <div style="font-size:2.6rem;">🧝❄️</div>
+                    <div style="font-weight:900;">Partner Elf Auto-Turret</div>
+                    <div style="font-size:0.85rem; color:var(--ink-body);">Blasts the Boss every 6 seconds while you fire away!</div>
+                  </div>
+                `}
+              `}
+            </div>
+          `}
+        `;
+
+        const b2p = container.querySelector('#cb-2p');
+        if (b2p && p2) b2p.onclick = () => { window.ArcadeSFX.tap(); stopAll(); withHelperBot = false; state = 'ready'; render(); };
+        container.querySelector('#cb-1p').onclick = () => { window.ArcadeSFX.tap(); stopAll(); withHelperBot = true; state = 'ready'; render(); };
+        const pickP2 = container.querySelector('#cb-pick-p2');
+        if (pickP2) pickP2.onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => { stopAll(); state = 'ready'; render(); });
+        const tt = container.querySelector('#cb-tt');
+        if (tt) tt.onclick = () => { window.ArcadeSFX.tap(); store.toggleTabletop(); render(); };
+
+        const st = container.querySelector('#cb-start');
+        if (st) st.onclick = () => { window.ArcadeSFX.tap(); startRaid(); };
+        const ag = container.querySelector('#cb-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); startRaid(); };
+
+        container.querySelectorAll('.cb-p1').forEach(b => { b.onclick = () => submitHit(1, Number(b.dataset.v)); });
+        container.querySelectorAll('.cb-p2').forEach(b => { b.onclick = () => submitHit(2, Number(b.dataset.v)); });
+      }
+
+      render();
+      return {
+        destroy() {
+          stopAll();
+        }
+      };
+    }
+  };
+})();
+
+/* ==========================================================================
    Main Application Shell — Lobby, Profiles, Leaderboard, Trophies & iPad Guide
    ========================================================================== */
 (function () {
   const GAME_META = [
+    {
+      id: 'coop-boss',
+      cats: ['2p', 'math', 'simple'],
+      complex: false,
+      twoP: true,
+      coop: true,
+      bg: '#d84315',
+      xmas: { icon: '🤝', title: 'Nolan + Abby Co-Op Raid', desc: 'Team up together! Blast Frosthorn the Blizzard Grump with age-matched cannons and High-Five Synergy Combos!' },
+      ny: { icon: '🚀', title: 'Sibling Co-Op Boss Raid', desc: 'Team up! Combine Nolan & Abby’s cannons to defeat Chronos the Midnight Glitch before countdown hits zero!' }
+    },
     {
       id: 'connect4',
       cats: ['classics', '2p', 'complex'],
       complex: true,
       twoP: true,
       bg: '#e53935',
-      xmas: { icon: '🔴', title: 'Festive Four', desc: 'Drop peppermint & golden ornament discs to connect four in a row! Outsmart 3 bot levels or duel a sibling!' },
+      xmas: { icon: '🔴', title: 'Festive Four', desc: 'Drop peppermint, diamond, or royal crown discs to connect four! Outsmart 3 AI levels or duel a sibling!' },
       ny: { icon: '🌟', title: 'Starlight Four', desc: 'Drop golden & cyan starburst discs in a 7×6 showdown against smart AI or a 2-player sibling rival!' }
     },
     {
@@ -5134,8 +8155,44 @@ html, body {
       complex: false,
       twoP: true,
       bg: '#1e88e5',
-      xmas: { icon: '🃏', title: 'Holiday War', desc: 'Flip North Pole cards from Sugar Cookie (2) to Santa Ace! Ties trigger high-stakes W-A-R + tactical +2 Boosts!' },
-      ny: { icon: '🎆', title: 'Countdown War', desc: 'Battle with Gala cards up to the Midnight Crown Ace! Use +2 Boost charges wisely and conquer W-A-R ties!' }
+      xmas: { icon: '🃏', title: 'Holiday War', desc: 'Flip North Pole cards up to Santa Ace! Includes 180° Tabletop Mode, high-stakes W-A-R, and +2 Boosts!' },
+      ny: { icon: '🎆', title: 'Countdown War', desc: 'Battle with Gala cards up to the Midnight Crown Ace! Flip 180° across the iPad and conquer W-A-R ties!' }
+    },
+    {
+      id: 'air-hockey',
+      cats: ['classics', '2p', 'simple'],
+      complex: false,
+      twoP: true,
+      bg: '#00838f',
+      xmas: { icon: '🏒', title: 'Penguin Air Hockey', desc: 'Real-time 60fps multi-touch iPad Air Hockey! Slide paddles simultaneously at opposite ends—first to 7 goals!' },
+      ny: { icon: '⚡', title: 'Starlight Air Hockey', desc: 'Fast 60fps multi-touch iPad Air Hockey! Challenge Skater Bot or play simultaneous 2-player rink duels!' }
+    },
+    {
+      id: 'battleship',
+      cats: ['classics', '2p', 'complex'],
+      complex: true,
+      twoP: true,
+      bg: '#1565c0',
+      xmas: { icon: '🚢', title: 'Snowball Fleet', desc: 'Tactical 6×6 Battleship! Outfox Admiral Bot or play 2P Pass & Play with a no-peeking Privacy Curtain!' },
+      ny: { icon: '🛰️', title: 'Starlight Fleet', desc: '6×6 Space Radar Battleship! Hunt enemy cruisers vs smart AI or 2-player secret Pass & Play!' }
+    },
+    {
+      id: 'dots-boxes',
+      cats: ['classics', '2p', 'simple'],
+      complex: false,
+      twoP: true,
+      bg: '#00695c',
+      xmas: { icon: '🎀', title: 'Gift-Wrap Dots & Boxes', desc: 'Connect dots to wrap gift boxes! Closing a square stamps your avatar inside and grants a bonus turn!' },
+      ny: { icon: '🎁', title: 'Gala Dots & Boxes', desc: 'Draw lines between dots to claim party boxes! Chain combos together vs Wrapper Bot or a sibling!' }
+    },
+    {
+      id: 'checkers',
+      cats: ['classics', '2p', 'complex'],
+      complex: true,
+      twoP: true,
+      bg: '#4e342e',
+      xmas: { icon: '💂', title: 'North Pole Checkers', desc: 'Classic 8×8 Checkers with multi-jump chains, Santa Kings, smart AI, and 180° face-to-face Tabletop play!' },
+      ny: { icon: '👑', title: 'Crown Gala Checkers', desc: '8×8 Checkers with double-jumps, Crowned Kings, Grandmaster Bot, and 180° Tabletop mode!' }
     },
     {
       id: 'math-blitz',
@@ -5143,8 +8200,8 @@ html, body {
       complex: false,
       twoP: true,
       bg: '#2e7d32',
-      xmas: { icon: '🛷', title: 'Sleigh Math & Tug', desc: '60-second Sleigh Fuel combo rush OR 2-player split-screen Math Tug-of-War with fair age-matched equations!' },
-      ny: { icon: '🚀', title: 'Rocket Math & Tug', desc: '60-second Rocket Launch math rush OR 2-player split-screen Math Tug-of-War tuned to each kid\'s age!' }
+      xmas: { icon: '🛷', title: 'Sleigh Math & Tug', desc: '60s Sleigh Fuel combo rush OR 2P Math Tug-of-War (with 180° Tabletop mode & fair age-matched equations)!' },
+      ny: { icon: '🚀', title: 'Rocket Math & Tug', desc: '60s Rocket Launch rush OR 2P Math Tug-of-War tuned simultaneously to Nolan (7) & Abby (11)!' }
     },
     {
       id: 'number-alchemy',
@@ -5153,7 +8210,16 @@ html, body {
       twoP: false,
       bg: '#f57c00',
       xmas: { icon: '🧮', title: 'Workshop Target 24', desc: 'Brainy math alchemy! Merge all 4 number tiles with +, −, ×, ÷ to forge the exact Target Number!' },
-      ny: { icon: '⚡', title: 'Clockwork Target 24', desc: 'Combine 4 number gears using +, −, ×, ÷ until one tile equals 12, 15, 24, or 36!' }
+      ny: { icon: '🔢', title: 'Clockwork Target 24', desc: 'Combine 4 number gears using +, −, ×, ÷ until one tile equals 12, 15, 24, or 36!' }
+    },
+    {
+      id: 'word-guess',
+      cats: ['reading', 'simple'],
+      complex: false,
+      twoP: false,
+      bg: '#2e7d32',
+      xmas: { icon: '🟩', title: 'Holiday Code Word', desc: 'Festive Wordle! 4-letter words with picture & Siri voice hints for Nolan, or 5-letter words for Abby!' },
+      ny: { icon: '🟨', title: 'Starlight Code Word', desc: 'Crack the secret 4-letter or 5-letter word in 6 tries using Green & Gold tile clues + Read-Aloud hints!' }
     },
     {
       id: 'word-mystery',
@@ -5161,8 +8227,8 @@ html, body {
       complex: false,
       twoP: false,
       bg: '#00897b',
-      xmas: { icon: '⛄', title: 'Snowglobe Word Mystery', desc: 'Read the holiday riddle clue and guess letters before all 7 snowmen melt into snow puffs!' },
-      ny: { icon: '🌠', title: 'Starlight Word Mystery', desc: 'Crack the celebration riddle and spell the secret vocabulary word before your 7 rockets launch!' }
+      xmas: { icon: '⛄', title: 'Snowglobe Word Mystery', desc: 'Listen to or read the holiday riddle clue and spell the word before all 7 snowmen puff away!' },
+      ny: { icon: '🌠', title: 'Starlight Word Mystery', desc: 'Crack the celebration riddle (with Siri Read-Aloud!) before all 7 rockets launch!' }
     },
     {
       id: 'reading-detective',
@@ -5170,8 +8236,8 @@ html, body {
       complex: true,
       twoP: false,
       bg: '#5d4037',
-      xmas: { icon: '🕵️', title: 'Mystery Tales: Detective', desc: 'Read hilarious North Pole whodunit stories, highlight hidden clues, and solve 3 detective questions!' },
-      ny: { icon: '🔍', title: 'Midnight Gala Detective', desc: 'Investigate Starlight Tower & Comet Watch mysteries, highlight text evidence, and crack the case!' }
+      xmas: { icon: '🕵️', title: 'Mystery Tales: Detective', desc: 'Read or listen aloud to hilarious North Pole whodunits, highlight clues, and solve 3 detective questions!' },
+      ny: { icon: '🔍', title: 'Midnight Gala Detective', desc: 'Investigate Starlight Tower mysteries with Read-to-Me narration, clue highlighting, and 3 questions!' }
     },
     {
       id: 'word-hunt',
@@ -5203,12 +8269,12 @@ html, body {
   ];
 
   const FILTERS = [
-    { id: 'all', label: '🌟 All 9 Games' },
+    { id: 'all', label: '🌟 All 15 Games' },
+    { id: '2p', label: '🤝 2-Player & Co-Op' },
     { id: 'simple', label: '🎈 Simple & Quick' },
     { id: 'complex', label: '🧠 Brainy & Complex' },
     { id: 'math', label: '🔢 Math' },
-    { id: 'reading', label: '📖 Reading & Words' },
-    { id: '2p', label: '⚔️ 2-Player Duels' }
+    { id: 'reading', label: '📖 Reading & Words' }
   ];
 
   const store = window.ArcadeStore;
@@ -5240,8 +8306,8 @@ html, body {
     if (shell) shell.setAttribute('data-season', season);
     if (window.ArcadeFX) window.ArcadeFX.setSeason(season);
     document.title = season === 'christmas'
-      ? 'Holiday Wonder Arcade — Christmas Edition'
-      : 'Holiday Wonder Arcade — New Year Sparkle Edition';
+      ? 'Holiday Wonder Arcade — Nolan & Abby Christmas Edition'
+      : 'Holiday Wonder Arcade — Nolan & Abby New Year Edition';
   }
 
   function renderHeader() {
@@ -5265,14 +8331,20 @@ html, body {
           <span class="avatar-circle" style="background:${p1.color}">${p1.avatar}</span>
           <span>${escapeHtml(p1.name)} <small style="opacity:0.7;">(${rank.icon})</small></span>
           <span class="pill-pts">⭐ ${p1.points}</span>
+          <span class="pill-coins">🪙 ${p1.coins || 0}</span>
         </button>
 
-        <button id="btn-open-leaderboard" class="btn btn-gold btn-sm">🏆 Scoreboard</button>
-        <button id="btn-open-trophies" class="btn btn-subtle btn-sm">🏅 Badges (${p1.badges.length})</button>
-        <button id="btn-ipad-guide" class="btn btn-subtle btn-sm" title="How to add to iPad Home Screen">📱 iPad App</button>
+        <button id="btn-open-advent" class="btn btn-subtle btn-sm">${season === 'christmas' ? '📅 Advent' : '🎆 Vault'}</button>
+        <button id="btn-open-globe" class="btn btn-subtle btn-sm">🔮 Globe</button>
+        <button id="btn-open-coupons" class="btn btn-subtle btn-sm">🎟️ Rewards</button>
+        <button id="btn-open-leaderboard" class="btn btn-gold btn-sm">🏆 Standings</button>
+        <button id="btn-open-trophies" class="btn btn-subtle btn-sm">🏅 ${p1.badges.length}</button>
+        <button id="btn-ipad-guide" class="btn btn-subtle btn-sm" title="How to add to iPad Home Screen">📱</button>
         <button id="btn-mute" class="btn btn-subtle btn-sm" aria-label="Toggle Sound">${store.data.muted ? '🔇' : '🔊'}</button>
       </div>
     `;
+
+    const refreshAll = () => { renderHeader(); if (!currentGameId) renderStage(); };
 
     hdr.querySelector('#nav-home-logo').onclick = () => {
       if (currentGameId) {
@@ -5283,6 +8355,18 @@ html, body {
     hdr.querySelector('#btn-open-profiles').onclick = () => {
       window.ArcadeSFX.tap();
       openProfilesModal('manage');
+    };
+    hdr.querySelector('#btn-open-advent').onclick = () => {
+      window.ArcadeSFX.tap();
+      window.ArcadeFeatures.openAdventModal(store, refreshAll);
+    };
+    hdr.querySelector('#btn-open-globe').onclick = () => {
+      window.ArcadeSFX.tap();
+      window.ArcadeFeatures.openSnowglobeShopModal(store, refreshAll);
+    };
+    hdr.querySelector('#btn-open-coupons').onclick = () => {
+      window.ArcadeSFX.tap();
+      window.ArcadeFeatures.openCouponsModal(store, refreshAll);
     };
     hdr.querySelector('#btn-open-leaderboard').onclick = () => {
       window.ArcadeSFX.tap();
@@ -5345,15 +8429,17 @@ html, body {
     const p1 = store.getActiveProfile();
     const sortedProfiles = [...store.getProfiles()].sort((a, b) => b.points - a.points);
     const visibleGames = GAME_META.filter(g => currentFilter === 'all' || g.cats.includes(currentFilter));
+    const openedDoors = ((p1.adventOpened && p1.adventOpened[season]) || []).length;
+    const totalDoors = season === 'christmas' ? 25 : 12;
 
     main.innerHTML = `
       <section class="hero-strip">
         <div class="hero-copy">
-          <h1>${season === 'christmas' ? 'Welcome to Santa’s Game Workshop!' : 'Welcome to the New Year Sparkle Gala!'}</h1>
+          <h1>${season === 'christmas' ? 'Welcome to Nolan & Abby’s Holiday Workshop!' : 'Welcome to Nolan & Abby’s Starlight Gala!'}</h1>
           <p>
             ${season === 'christmas'
-              ? '9 tactile games for ages 7–11! Earn stars, unlock badges, and compete with siblings—automatically transforms into a New Year celebration on January 1!'
-              : 'Happy New Year! Enjoy 9 starlight math, reading, card, and strategy games—earn points, unlock trophies, and challenge the whole family!'}
+              ? '15 games, Co-Op Boss Raids, 180° Tabletop Duels, Daily Advent Doors, Snowglobe Shop, and Golden Family Rewards—flips to New Year’s on January 1!'
+              : 'Happy New Year! Enjoy 15 starlight games, Co-Op Raids, 2P Air Hockey, Starlight Vault Doors, Snowglobe Shop, and Golden Reward Tickets!'}
           </p>
           <div class="season-banner-controls">
             <span style="font-size:0.8rem; font-weight:800; opacity:0.85;">Theme:</span>
@@ -5380,12 +8466,41 @@ html, body {
                     <span>${p.avatar} ${escapeHtml(p.name)}</span>
                     <small style="opacity:0.65;">(${p.age ? 'Age ' + p.age : (p.ageTier === 'explorer' ? '7–8' : '9–11')})</small>
                   </div>
-                  <span class="pill-pts">${p.points} pts</span>
+                  <div style="display:flex; gap:5px; align-items:center;">
+                    <span class="pill-coins">🪙 ${p.coins || 0}</span>
+                    <span class="pill-pts">${p.points} pts</span>
+                  </div>
                 </div>
               `;
             }).join('')}
           </div>
         </div>
+      </section>
+
+      <section class="feature-hub-row" aria-label="Special Holiday Activities">
+        <button id="hub-advent" class="hub-banner-btn">
+          <div class="hub-banner-icon">${season === 'christmas' ? '📅' : '🎆'}</div>
+          <div>
+            <div style="font-weight:900; font-size:0.98rem;">${season === 'christmas' ? 'December Advent Calendar' : 'New Year Starlight Vault'}</div>
+            <div style="font-size:0.8rem; opacity:0.8;">${escapeHtml(p1.name)}: ${openedDoors}/${totalDoors} Doors • ${(p1.stickers || []).length} Stickers</div>
+          </div>
+        </button>
+
+        <button id="hub-globe" class="hub-banner-btn">
+          <div class="hub-banner-icon">🔮</div>
+          <div>
+            <div style="font-weight:900; font-size:0.98rem;">Snowglobe & Coin Shop</div>
+            <div style="font-size:0.8rem; opacity:0.8;">Customize Pets & Skies • 🪙 ${p1.coins || 0} Coins</div>
+          </div>
+        </button>
+
+        <button id="hub-coupons" class="hub-banner-btn">
+          <div class="hub-banner-icon">🎟️</div>
+          <div>
+            <div style="font-weight:900; font-size:0.98rem;">Family Reward Tickets</div>
+            <div style="font-size:0.8rem; opacity:0.8;">Real-Life Milestones & Parent PIN</div>
+          </div>
+        </button>
       </section>
 
       <nav class="filter-bar" aria-label="Game Categories">
@@ -5404,7 +8519,7 @@ html, body {
                 <div class="game-card-top">
                   <div class="game-icon-tile" style="background:${g.bg}; color:#fff;">${info.icon}</div>
                   <div class="game-badges">
-                    ${g.twoP ? `<span class="tag-badge two-p">1P / 2P Duel</span>` : `<span class="tag-badge">Solo Quest</span>`}
+                    ${g.coop ? `<span class="tag-badge two-p">🤝 Co-Op Team</span>` : g.twoP ? `<span class="tag-badge two-p">1P / 2P Duel</span>` : `<span class="tag-badge">Solo Quest</span>`}
                     <span class="tag-badge ${g.complex ? 'complex' : ''}">${g.complex ? 'Complex' : 'Simple'}</span>
                   </div>
                 </div>
@@ -5420,6 +8535,12 @@ html, body {
         }).join('')}
       </section>
     `;
+
+    const refreshLobby = () => { renderHeader(); renderStage(); };
+
+    main.querySelector('#hub-advent').onclick = () => { window.ArcadeSFX.tap(); window.ArcadeFeatures.openAdventModal(store, refreshLobby); };
+    main.querySelector('#hub-globe').onclick = () => { window.ArcadeSFX.tap(); window.ArcadeFeatures.openSnowglobeShopModal(store, refreshLobby); };
+    main.querySelector('#hub-coupons').onclick = () => { window.ArcadeSFX.tap(); window.ArcadeFeatures.openCouponsModal(store, refreshLobby); };
 
     main.querySelectorAll('.season-seg button').forEach(b => {
       b.onclick = () => {

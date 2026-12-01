@@ -225,7 +225,10 @@
               <button id="war-half" class="seg-btn ${halfDeck ? 'active' : ''}">Quick (26 Cards)</button>
               <button id="war-full" class="seg-btn ${!halfDeck ? 'active' : ''}">Full (52 Cards)</button>
             </div>
-            ${mode === '2p' && p2 ? `<button id="war-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>` : ''}
+            ${mode === '2p' && p2 ? `
+              <button id="war-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>
+              <button id="war-tabletop" class="btn ${store.data.tabletopMode ? 'btn-gold' : 'btn-cream'} btn-sm">🔄 Tabletop 180°</button>
+            ` : ''}
             <button id="war-new" class="btn btn-secondary btn-sm">New Deck</button>
           </div>
 
@@ -257,7 +260,7 @@
               `}
             </div>
 
-            <div class="war-side">
+            <div class="war-side ${mode === '2p' && store.data.tabletopMode ? 'tabletop-flipped' : ''}">
               <div style="font-weight:900; font-size:1.05rem;">${p2Title} • <span class="pill-pts">${d2.length} cards</span></div>
               ${renderCard(c2, theme)}
               ${mode === '2p' ? `
@@ -278,6 +281,8 @@
 
         const pickP2 = container.querySelector('#war-pick-p2');
         if (pickP2) pickP2.onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => startNewMatch());
+        const ttBtn = container.querySelector('#war-tabletop');
+        if (ttBtn) ttBtn.onclick = () => { window.ArcadeSFX.tap(); store.toggleTabletop(); render(); };
 
         const b1Btn = container.querySelector('#war-b1');
         if (b1Btn) b1Btn.onclick = () => { window.ArcadeSFX.tap(); p1BoostArmed = !p1BoostArmed; render(); };

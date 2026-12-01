@@ -428,12 +428,141 @@
     { name: 'Grandmaster Glacier', par: 9, sol: 'DLULDRURU', rows: ['.#..#.G', '###....', '**##.#.', '...#...', '..#...*', '..S.#..', '#.....#'] }
   ];
 
+  const SHOP_ITEMS = [
+    // Centerpieces
+    { id: 'c_cabin', slot: 'center', cat: 'Centerpiece', icon: '🏡', name: 'Cozy Pine Cabin', cost: 0 },
+    { id: 'c_tree', slot: 'center', cat: 'Centerpiece', icon: '🎄', name: 'Grand Holiday Tree', cost: 65 },
+    { id: 'c_castle', slot: 'center', cat: 'Centerpiece', icon: '🏰', name: 'Ice Palace', cost: 110 },
+    { id: 'c_sleigh', slot: 'center', cat: 'Centerpiece', icon: '🛷', name: 'Golden Sleigh', cost: 130 },
+    { id: 'c_rocket', slot: 'center', cat: 'Centerpiece', icon: '🚀', name: 'Starlight Launchpad', cost: 150 },
+
+    // Snowglobe Pets
+    { id: 'p_penguin', slot: 'pet', cat: 'Pet Friend', icon: '🐧', name: 'Pip the Penguin', cost: 0 },
+    { id: 'p_reindeer', slot: 'pet', cat: 'Pet Friend', icon: '🦌', name: 'Dash the Fawn', cost: 60 },
+    { id: 'p_fox', slot: 'pet', cat: 'Pet Friend', icon: '🦊', name: 'Blaze Arctic Fox', cost: 90 },
+    { id: 'p_polar', slot: 'pet', cat: 'Pet Friend', icon: '🐻‍❄️', name: 'Snowball Bear', cost: 115 },
+    { id: 'p_unicorn', slot: 'pet', cat: 'Pet Friend', icon: '🦄', name: 'Aurora Unicorn', cost: 145 },
+    { id: 'p_dragon', slot: 'pet', cat: 'Pet Friend', icon: '🐉', name: 'Starlight Dragon', cost: 180 },
+
+    // Sky Magic
+    { id: 's_snow', slot: 'sky', cat: 'Sky Magic', icon: '❄️', cls: 'sky-snow', name: 'Starry Snowfall', cost: 0 },
+    { id: 's_aurora', slot: 'sky', cat: 'Sky Magic', icon: '🌌', cls: 'sky-aurora', name: 'Northern Lights', cost: 85 },
+    { id: 's_candy', slot: 'sky', cat: 'Sky Magic', icon: '🍬', cls: 'sky-candy', name: 'Peppermint Glow', cost: 95 },
+    { id: 's_fireworks', slot: 'sky', cat: 'Sky Magic', icon: '🎆', cls: 'sky-fireworks', name: 'Midnight Gala Sky', cost: 120 },
+
+    // Game Token Flair & Victory Fanfare
+    { id: 't_classic', slot: 'token', cat: 'Game Flair', icon: '🍬', name: 'Classic Holiday Discs', cost: 0 },
+    { id: 't_gem', slot: 'token', cat: 'Game Flair', icon: '💎', name: 'Crystal Diamond Discs', cost: 95 },
+    { id: 't_crown', slot: 'token', cat: 'Game Flair', icon: '👑', name: 'Royal Crown Discs', cost: 125 },
+    { id: 'f_classic', slot: 'fanfare', cat: 'Fanfare', icon: '🔔', val: 'classic', name: 'Sleigh Bell Chime', cost: 0 },
+    { id: 'f_royal', slot: 'fanfare', cat: 'Fanfare', icon: '🎺', val: 'royal', name: 'Royal Brass Fanfare', cost: 80 },
+    { id: 'f_laser', slot: 'fanfare', cat: 'Fanfare', icon: '⚡', val: 'starlaser', name: 'Hyper Star Synth', cost: 110 }
+  ];
+
+  const ADVENT_DOORS = {
+    christmas: [
+      { day: 1, sticker: '🕯️', q: 'Welcome to December! How many days until Christmas Eve (Dec 24) from Dec 1?', opts: ['20 days', '23 days', '25 days'], ans: 1 },
+      { day: 2, sticker: '🦌', q: 'Which reindeer is famous for having a glowing red nose?', opts: ['Comet', 'Rudolph', 'Blitzen'], ans: 1 },
+      { day: 3, sticker: '🍪', q: 'If Nolan bakes 6 cookies and Abby bakes 8 cookies, how many cookies in all?', opts: ['12', '14', '16'], ans: 1 },
+      { day: 4, sticker: '⛄', q: 'How many sides (points) does every real snow crystal have?', opts: ['5', '6', '8'], ans: 1 },
+      { day: 5, sticker: '🧦', q: 'Where do families traditionally hang holiday stockings?', opts: ['By the fireplace', 'Inside the fridge', 'On the mailbox'], ans: 0 },
+      { day: 6, sticker: '🔔', q: 'Unscramble this festive sound: G L E J I N', opts: ['GLIDER', 'JINGLE', 'JUNGLE'], ans: 1 },
+      { day: 7, sticker: '🐧', q: 'Where do wild Emperor Penguins live?', opts: ['The North Pole', 'Antarctica (South)', 'Hawaii'], ans: 1 },
+      { day: 8, sticker: '🎁', q: 'A square gift box needs 4 ribbons of 7 inches each. Total ribbon needed?', opts: ['21 in', '28 in', '32 in'], ans: 1 },
+      { day: 9, sticker: '🌲', q: 'What kind of tree keeps its green needles all winter long?', opts: ['Evergreen', 'Maple', 'Apple'], ans: 0 },
+      { day: 10, sticker: '☕', q: 'Which fluffy white treat melts on top of hot cocoa?', opts: ['Popcorn', 'Marshmallows', 'Pretzels'], ans: 1 },
+      { day: 11, sticker: '🛷', q: 'Santa’s 8 reindeer + Rudolph = how many reindeer altogether?', opts: ['8', '9', '10'], ans: 1 },
+      { day: 12, sticker: '❄️', q: 'At what temperature (Fahrenheit) does liquid water freeze into ice?', opts: ['32°F', '50°F', '10°F'], ans: 0 },
+      { day: 13, sticker: '🧝', q: 'If 3 elves wrap 5 presents each, how many presents are wrapped?', opts: ['8', '15', '18'], ans: 1 },
+      { day: 14, sticker: '🍬', q: 'Red-and-white striped candy canes usually taste like which cool herb?', opts: ['Peppermint', 'Cinnamon', 'Lemon'], ans: 0 },
+      { day: 15, sticker: '🦉', q: 'Snowy Owls have white feathers in winter mainly for...', opts: ['Camouflage in snow', 'Staying awake', 'Diving underwater'], ans: 0 },
+      { day: 16, sticker: '💂', q: 'Which famous holiday ballet features a wooden toy soldier and the Mouse King?', opts: ['Swan Lake', 'The Nutcracker', 'Sleeping Beauty'], ans: 1 },
+      { day: 17, sticker: '🌟', q: 'Which bright star sits almost directly above Earth’s North Pole?', opts: ['Polaris (North Star)', 'Sirius', 'Mars'], ans: 0 },
+      { day: 18, sticker: '🏠', q: 'What sweet spice gives gingerbread houses their warm brown color?', opts: ['Ginger & Molasses', 'Vanilla', 'Salt'], ans: 0 },
+      { day: 19, sticker: '🐻‍❄️', q: 'Surprise science fact! Underneath white fur, what color is a polar bear’s skin?', opts: ['Bright pink', 'Black (absorbs sun!)', 'Light blue'], ans: 1 },
+      { day: 20, sticker: '🎶', q: 'In "Jingle Bells," what pulls the open sleigh?', opts: ['One horse', 'Four ponies', 'Two moose'], ans: 0 },
+      { day: 21, sticker: '🌙', q: 'Around December 21 is the Winter Solstice—what makes that day special?', opts: ['Shortest daylight of the year', 'Hottest day of the year', 'Full eclipse'], ans: 0 },
+      { day: 22, sticker: '🧤', q: 'You have 6 pairs of mittens in a basket. How many individual mittens is that?', opts: ['6', '12', '18'], ans: 1 },
+      { day: 23, sticker: '🧭', q: 'Sleigh fuel check! What is (9 × 4) − 6?', opts: ['28', '30', '34'], ans: 1 },
+      { day: 24, sticker: '🎅', q: 'Christmas Eve! Which treat is famously left out on a plate for Santa?', opts: ['Cookies & milk', 'Broccoli soup', 'Tacos'], ans: 0 },
+      { day: 25, sticker: '🎄', q: 'Merry Christmas! What is the best holiday superpower to share all year?', opts: ['Kindness & generosity', 'Invisibility', 'Loud snoring'], ans: 0 }
+    ],
+    newyear: [
+      { day: 1, sticker: '🎆', q: 'Happy January 1! How many months are in a brand-new calendar year?', opts: ['10', '12', '14'], ans: 1 },
+      { day: 2, sticker: '🕰️', q: 'How many seconds are in the final 1-minute countdown to midnight?', opts: ['30', '60', '100'], ans: 1 },
+      { day: 3, sticker: '🚀', q: 'What do we call a personal goal or good habit chosen for the New Year?', opts: ['A Resolution', 'A hibernation', 'Adetour'], ans: 0 },
+      { day: 4, sticker: '🎊', q: 'Tiny colorful bits of paper tossed at a celebration are called...', opts: ['Spaghetti', 'Confetti', 'Origami'], ans: 1 },
+      { day: 5, sticker: '🌍', q: 'One year is the time it takes Earth to travel all the way around...', opts: ['The Moon', 'The Sun', 'Jupiter'], ans: 1 },
+      { day: 6, sticker: '🪩', q: 'If 4 rockets each burst into 9 golden stars, how many stars light the sky?', opts: ['32', '36', '40'], ans: 1 },
+      { day: 7, sticker: '📅', q: 'How many days are in a regular (non-leap) year?', opts: ['360', '365', '400'], ans: 1 },
+      { day: 8, sticker: '🌠', q: 'A "shooting star" streaking across the night sky is actually a tiny...', opts: ['Meteor', 'Cloud', 'Satellite dish'], ans: 0 },
+      { day: 9, sticker: '🎺', q: 'Unscramble this joyful New Year word: H E R E C', opts: ['CHEER', 'CHESS', 'CREEK'], ans: 0 },
+      { day: 10, sticker: '🏮', q: 'Why do sky lanterns float gently upward when lit?', opts: ['Warm air inside is lighter than cool air', 'Tiny propellers', 'Magnets'], ans: 0 },
+      { day: 11, sticker: '⚡', q: 'Why do you SEE a firework flash before you HEAR its boom?', opts: ['Light travels much faster than sound', 'Ears blink first', 'Wind blocks light'], ans: 0 },
+      { day: 12, sticker: '👑', q: 'Starlight Finale! 12 months × 3 weeks of practice = how many weeks?', opts: ['24', '36', '48'], ans: 1 }
+    ]
+  };
+
+  const WORDLE_4 = [
+    { word: 'SLED', icon: '🛷', hint: 'Rides fast down snowy hills!' },
+    { word: 'SNOW', icon: '❄️', hint: 'Cold white flakes falling from winter clouds' },
+    { word: 'STAR', icon: '🌟', hint: 'Shines right on top of the holiday tree' },
+    { word: 'BELL', icon: '🔔', hint: 'Rings with a bright jingle sound' },
+    { word: 'GIFT', icon: '🎁', hint: 'Wrapped up with paper and a bow' },
+    { word: 'TREE', icon: '🎄', hint: 'Green pine decorated with lights' },
+    { word: 'PINE', icon: '🌲', hint: 'Forest tree with fragrant green needles' },
+    { word: 'COZY', icon: '🧣', hint: 'Snug, warm, and comfortable indoors' },
+    { word: 'DEER', icon: '🦌', hint: 'Woodland animal with antlers' },
+    { word: 'BEAR', icon: '🐻‍❄️', hint: 'Big furry arctic swimmer' },
+    { word: 'CAKE', icon: '🎂', hint: 'Sweet baked dessert for a party' },
+    { word: 'WISH', icon: '🌠', hint: 'Something hopeful you make on a shooting star' },
+    { word: 'GLOW', icon: '🕯️', hint: 'Shine softly with warm light' },
+    { word: 'YEAR', icon: '📅', hint: 'Twelve months from January to December' },
+    { word: 'ZERO', icon: '0️⃣', hint: 'Three, two, one... blastoff!' },
+    { word: 'GOLD', icon: '🪙', hint: 'Shiny yellow treasure color' },
+    { word: 'HORN', icon: '🎺', hint: 'Toot this noisemaker at midnight!' },
+    { word: 'BALL', icon: '🪩', hint: 'Sparkling sphere dropped in Times Square' },
+    { word: 'COLD', icon: '🥶', hint: 'Chilly winter weather—put on a coat!' },
+    { word: 'MITT', icon: '🧤', hint: 'Keeps your hand warm in a snowball fight' }
+  ];
+
+  const WORDLE_5 = [
+    { word: 'FROST', cat: 'Winter Weather', hint: 'Sparkling ice crystals on a cold window' },
+    { word: 'SLEET', cat: 'Winter Weather', hint: 'Icy mix of rain and snow' },
+    { word: 'JOLLY', cat: 'Holiday Mood', hint: 'Cheerful, merry, and full of laughs' },
+    { word: 'CAROL', cat: 'Music', hint: 'A festive song sung during December' },
+    { word: 'ELVES', cat: 'North Pole', hint: 'Pointy-eared toy makers in the workshop' },
+    { word: 'FEAST', cat: 'Celebration', hint: 'A grand holiday dinner with family' },
+    { word: 'TREAT', cat: 'Bakery', hint: 'A special cookie, candy, or sweet snack' },
+    { word: 'NORTH', cat: 'Compass', hint: 'Direction pointing straight to Santa’s workshop' },
+    { word: 'SCARF', cat: 'Cozy Gear', hint: 'knitted wool wrapped warmly around your neck' },
+    { word: 'COCOA', cat: 'Warm Drink', hint: 'Hot chocolate served in a mug' },
+    { word: 'ANGEL', cat: 'Tree Topper', hint: 'Winged figure often placed atop a tree' },
+    { word: 'HOLLY', cat: 'Winter Plant', hint: 'Prickly green leaves with bright red berries' },
+    { word: 'SPARK', cat: 'New Year', hint: 'A tiny bright flash of fire or light' },
+    { word: 'SHINE', cat: 'Starlight', hint: 'Give off bright, gleaming light' },
+    { word: 'CLOCK', cat: 'Midnight', hint: 'Its hands strike twelve on New Year’s Eve' },
+    { word: 'PARTY', cat: 'Gala', hint: 'Friends gathering with music, games, and snacks' },
+    { word: 'CHEER', cat: 'Celebration', hint: 'Shout hooray with joy and excitement' },
+    { word: 'CROWN', cat: 'Royalty', hint: 'Golden headpiece worn by a king or queen' },
+    { word: 'PRIZE', cat: 'Competition', hint: 'Trophy or reward won by a champion' },
+    { word: 'MAGIC', cat: 'Wonder', hint: 'Enchanting, mysterious holiday power' },
+    { word: 'SMILE', cat: 'Happiness', hint: 'Happy expression when unwrapping a surprise' },
+    { word: 'SKATE', cat: 'Ice Rink', hint: 'Glide smoothly across a frozen pond' },
+    { word: 'SNOWY', cat: 'Forecast', hint: 'Covered in fresh white powder' },
+    { word: 'CANDY', cat: 'Sweet Shop', hint: 'Peppermints, gumdrops, and chocolates' }
+  ];
+
   window.ArcadeContent = {
     WORD_MYSTERIES,
     DETECTIVE_STORIES,
     ALCHEMY_PUZZLES,
     WORD_HUNT_BOARDS,
     COMMON_WORDS,
-    ICE_LEVELS
+    ICE_LEVELS,
+    SHOP_ITEMS,
+    ADVENT_DOORS,
+    WORDLE_4,
+    WORDLE_5
   };
 })();

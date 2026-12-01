@@ -91,6 +91,7 @@
               <button id="wm-exp" class="seg-btn ${tier === 'explorer' ? 'active' : ''}">Explorer (7–8)</button>
               <button id="wm-cha" class="seg-btn ${tier === 'challenger' ? 'active' : ''}">Challenger (9–11)</button>
             </div>
+            <button id="wm-speak" class="btn btn-cream btn-sm">🔊 Read Clue</button>
             <button id="wm-reveal" class="btn btn-cream btn-sm" ${state !== 'playing' ? 'disabled' : ''}>✨ Reveal 1 Letter</button>
             <button id="wm-skip" class="btn btn-secondary btn-sm">New Word</button>
           </div>
@@ -134,6 +135,9 @@
 
         container.querySelector('#wm-exp').onclick = () => { window.ArcadeSFX.tap(); tier = 'explorer'; pickWord(); };
         container.querySelector('#wm-cha').onclick = () => { window.ArcadeSFX.tap(); tier = 'challenger'; pickWord(); };
+        container.querySelector('#wm-speak').onclick = () => {
+          window.ArcadeSFX.speak(`${current.cat}. ${current.word.length} letters. ${current.clue}`);
+        };
         container.querySelector('#wm-reveal').onclick = () => { window.ArcadeSFX.tap(); revealOneLetter(); };
         container.querySelector('#wm-skip').onclick = () => { window.ArcadeSFX.tap(); pickWord(); };
         const nxt = container.querySelector('#wm-next');
@@ -148,6 +152,7 @@
       return {
         destroy() {
           window.removeEventListener('keydown', onKeyDown);
+          window.ArcadeSFX.stopSpeak();
         }
       };
     }

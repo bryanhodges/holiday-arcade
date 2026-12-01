@@ -4,12 +4,22 @@
 (function () {
   const GAME_META = [
     {
+      id: 'coop-boss',
+      cats: ['2p', 'math', 'simple'],
+      complex: false,
+      twoP: true,
+      coop: true,
+      bg: '#d84315',
+      xmas: { icon: '🤝', title: 'Nolan + Abby Co-Op Raid', desc: 'Team up together! Blast Frosthorn the Blizzard Grump with age-matched cannons and High-Five Synergy Combos!' },
+      ny: { icon: '🚀', title: 'Sibling Co-Op Boss Raid', desc: 'Team up! Combine Nolan & Abby’s cannons to defeat Chronos the Midnight Glitch before countdown hits zero!' }
+    },
+    {
       id: 'connect4',
       cats: ['classics', '2p', 'complex'],
       complex: true,
       twoP: true,
       bg: '#e53935',
-      xmas: { icon: '🔴', title: 'Festive Four', desc: 'Drop peppermint & golden ornament discs to connect four in a row! Outsmart 3 bot levels or duel a sibling!' },
+      xmas: { icon: '🔴', title: 'Festive Four', desc: 'Drop peppermint, diamond, or royal crown discs to connect four! Outsmart 3 AI levels or duel a sibling!' },
       ny: { icon: '🌟', title: 'Starlight Four', desc: 'Drop golden & cyan starburst discs in a 7×6 showdown against smart AI or a 2-player sibling rival!' }
     },
     {
@@ -18,8 +28,44 @@
       complex: false,
       twoP: true,
       bg: '#1e88e5',
-      xmas: { icon: '🃏', title: 'Holiday War', desc: 'Flip North Pole cards from Sugar Cookie (2) to Santa Ace! Ties trigger high-stakes W-A-R + tactical +2 Boosts!' },
-      ny: { icon: '🎆', title: 'Countdown War', desc: 'Battle with Gala cards up to the Midnight Crown Ace! Use +2 Boost charges wisely and conquer W-A-R ties!' }
+      xmas: { icon: '🃏', title: 'Holiday War', desc: 'Flip North Pole cards up to Santa Ace! Includes 180° Tabletop Mode, high-stakes W-A-R, and +2 Boosts!' },
+      ny: { icon: '🎆', title: 'Countdown War', desc: 'Battle with Gala cards up to the Midnight Crown Ace! Flip 180° across the iPad and conquer W-A-R ties!' }
+    },
+    {
+      id: 'air-hockey',
+      cats: ['classics', '2p', 'simple'],
+      complex: false,
+      twoP: true,
+      bg: '#00838f',
+      xmas: { icon: '🏒', title: 'Penguin Air Hockey', desc: 'Real-time 60fps multi-touch iPad Air Hockey! Slide paddles simultaneously at opposite ends—first to 7 goals!' },
+      ny: { icon: '⚡', title: 'Starlight Air Hockey', desc: 'Fast 60fps multi-touch iPad Air Hockey! Challenge Skater Bot or play simultaneous 2-player rink duels!' }
+    },
+    {
+      id: 'battleship',
+      cats: ['classics', '2p', 'complex'],
+      complex: true,
+      twoP: true,
+      bg: '#1565c0',
+      xmas: { icon: '🚢', title: 'Snowball Fleet', desc: 'Tactical 6×6 Battleship! Outfox Admiral Bot or play 2P Pass & Play with a no-peeking Privacy Curtain!' },
+      ny: { icon: '🛰️', title: 'Starlight Fleet', desc: '6×6 Space Radar Battleship! Hunt enemy cruisers vs smart AI or 2-player secret Pass & Play!' }
+    },
+    {
+      id: 'dots-boxes',
+      cats: ['classics', '2p', 'simple'],
+      complex: false,
+      twoP: true,
+      bg: '#00695c',
+      xmas: { icon: '🎀', title: 'Gift-Wrap Dots & Boxes', desc: 'Connect dots to wrap gift boxes! Closing a square stamps your avatar inside and grants a bonus turn!' },
+      ny: { icon: '🎁', title: 'Gala Dots & Boxes', desc: 'Draw lines between dots to claim party boxes! Chain combos together vs Wrapper Bot or a sibling!' }
+    },
+    {
+      id: 'checkers',
+      cats: ['classics', '2p', 'complex'],
+      complex: true,
+      twoP: true,
+      bg: '#4e342e',
+      xmas: { icon: '💂', title: 'North Pole Checkers', desc: 'Classic 8×8 Checkers with multi-jump chains, Santa Kings, smart AI, and 180° face-to-face Tabletop play!' },
+      ny: { icon: '👑', title: 'Crown Gala Checkers', desc: '8×8 Checkers with double-jumps, Crowned Kings, Grandmaster Bot, and 180° Tabletop mode!' }
     },
     {
       id: 'math-blitz',
@@ -27,8 +73,8 @@
       complex: false,
       twoP: true,
       bg: '#2e7d32',
-      xmas: { icon: '🛷', title: 'Sleigh Math & Tug', desc: '60-second Sleigh Fuel combo rush OR 2-player split-screen Math Tug-of-War with fair age-matched equations!' },
-      ny: { icon: '🚀', title: 'Rocket Math & Tug', desc: '60-second Rocket Launch math rush OR 2-player split-screen Math Tug-of-War tuned to each kid\'s age!' }
+      xmas: { icon: '🛷', title: 'Sleigh Math & Tug', desc: '60s Sleigh Fuel combo rush OR 2P Math Tug-of-War (with 180° Tabletop mode & fair age-matched equations)!' },
+      ny: { icon: '🚀', title: 'Rocket Math & Tug', desc: '60s Rocket Launch rush OR 2P Math Tug-of-War tuned simultaneously to Nolan (7) & Abby (11)!' }
     },
     {
       id: 'number-alchemy',
@@ -37,7 +83,16 @@
       twoP: false,
       bg: '#f57c00',
       xmas: { icon: '🧮', title: 'Workshop Target 24', desc: 'Brainy math alchemy! Merge all 4 number tiles with +, −, ×, ÷ to forge the exact Target Number!' },
-      ny: { icon: '⚡', title: 'Clockwork Target 24', desc: 'Combine 4 number gears using +, −, ×, ÷ until one tile equals 12, 15, 24, or 36!' }
+      ny: { icon: '🔢', title: 'Clockwork Target 24', desc: 'Combine 4 number gears using +, −, ×, ÷ until one tile equals 12, 15, 24, or 36!' }
+    },
+    {
+      id: 'word-guess',
+      cats: ['reading', 'simple'],
+      complex: false,
+      twoP: false,
+      bg: '#2e7d32',
+      xmas: { icon: '🟩', title: 'Holiday Code Word', desc: 'Festive Wordle! 4-letter words with picture & Siri voice hints for Nolan, or 5-letter words for Abby!' },
+      ny: { icon: '🟨', title: 'Starlight Code Word', desc: 'Crack the secret 4-letter or 5-letter word in 6 tries using Green & Gold tile clues + Read-Aloud hints!' }
     },
     {
       id: 'word-mystery',
@@ -45,8 +100,8 @@
       complex: false,
       twoP: false,
       bg: '#00897b',
-      xmas: { icon: '⛄', title: 'Snowglobe Word Mystery', desc: 'Read the holiday riddle clue and guess letters before all 7 snowmen melt into snow puffs!' },
-      ny: { icon: '🌠', title: 'Starlight Word Mystery', desc: 'Crack the celebration riddle and spell the secret vocabulary word before your 7 rockets launch!' }
+      xmas: { icon: '⛄', title: 'Snowglobe Word Mystery', desc: 'Listen to or read the holiday riddle clue and spell the word before all 7 snowmen puff away!' },
+      ny: { icon: '🌠', title: 'Starlight Word Mystery', desc: 'Crack the celebration riddle (with Siri Read-Aloud!) before all 7 rockets launch!' }
     },
     {
       id: 'reading-detective',
@@ -54,8 +109,8 @@
       complex: true,
       twoP: false,
       bg: '#5d4037',
-      xmas: { icon: '🕵️', title: 'Mystery Tales: Detective', desc: 'Read hilarious North Pole whodunit stories, highlight hidden clues, and solve 3 detective questions!' },
-      ny: { icon: '🔍', title: 'Midnight Gala Detective', desc: 'Investigate Starlight Tower & Comet Watch mysteries, highlight text evidence, and crack the case!' }
+      xmas: { icon: '🕵️', title: 'Mystery Tales: Detective', desc: 'Read or listen aloud to hilarious North Pole whodunits, highlight clues, and solve 3 detective questions!' },
+      ny: { icon: '🔍', title: 'Midnight Gala Detective', desc: 'Investigate Starlight Tower mysteries with Read-to-Me narration, clue highlighting, and 3 questions!' }
     },
     {
       id: 'word-hunt',
@@ -87,12 +142,12 @@
   ];
 
   const FILTERS = [
-    { id: 'all', label: '🌟 All 9 Games' },
+    { id: 'all', label: '🌟 All 15 Games' },
+    { id: '2p', label: '🤝 2-Player & Co-Op' },
     { id: 'simple', label: '🎈 Simple & Quick' },
     { id: 'complex', label: '🧠 Brainy & Complex' },
     { id: 'math', label: '🔢 Math' },
-    { id: 'reading', label: '📖 Reading & Words' },
-    { id: '2p', label: '⚔️ 2-Player Duels' }
+    { id: 'reading', label: '📖 Reading & Words' }
   ];
 
   const store = window.ArcadeStore;
@@ -124,8 +179,8 @@
     if (shell) shell.setAttribute('data-season', season);
     if (window.ArcadeFX) window.ArcadeFX.setSeason(season);
     document.title = season === 'christmas'
-      ? 'Holiday Wonder Arcade — Christmas Edition'
-      : 'Holiday Wonder Arcade — New Year Sparkle Edition';
+      ? 'Holiday Wonder Arcade — Nolan & Abby Christmas Edition'
+      : 'Holiday Wonder Arcade — Nolan & Abby New Year Edition';
   }
 
   function renderHeader() {
@@ -149,14 +204,20 @@
           <span class="avatar-circle" style="background:${p1.color}">${p1.avatar}</span>
           <span>${escapeHtml(p1.name)} <small style="opacity:0.7;">(${rank.icon})</small></span>
           <span class="pill-pts">⭐ ${p1.points}</span>
+          <span class="pill-coins">🪙 ${p1.coins || 0}</span>
         </button>
 
-        <button id="btn-open-leaderboard" class="btn btn-gold btn-sm">🏆 Scoreboard</button>
-        <button id="btn-open-trophies" class="btn btn-subtle btn-sm">🏅 Badges (${p1.badges.length})</button>
-        <button id="btn-ipad-guide" class="btn btn-subtle btn-sm" title="How to add to iPad Home Screen">📱 iPad App</button>
+        <button id="btn-open-advent" class="btn btn-subtle btn-sm">${season === 'christmas' ? '📅 Advent' : '🎆 Vault'}</button>
+        <button id="btn-open-globe" class="btn btn-subtle btn-sm">🔮 Globe</button>
+        <button id="btn-open-coupons" class="btn btn-subtle btn-sm">🎟️ Rewards</button>
+        <button id="btn-open-leaderboard" class="btn btn-gold btn-sm">🏆 Standings</button>
+        <button id="btn-open-trophies" class="btn btn-subtle btn-sm">🏅 ${p1.badges.length}</button>
+        <button id="btn-ipad-guide" class="btn btn-subtle btn-sm" title="How to add to iPad Home Screen">📱</button>
         <button id="btn-mute" class="btn btn-subtle btn-sm" aria-label="Toggle Sound">${store.data.muted ? '🔇' : '🔊'}</button>
       </div>
     `;
+
+    const refreshAll = () => { renderHeader(); if (!currentGameId) renderStage(); };
 
     hdr.querySelector('#nav-home-logo').onclick = () => {
       if (currentGameId) {
@@ -167,6 +228,18 @@
     hdr.querySelector('#btn-open-profiles').onclick = () => {
       window.ArcadeSFX.tap();
       openProfilesModal('manage');
+    };
+    hdr.querySelector('#btn-open-advent').onclick = () => {
+      window.ArcadeSFX.tap();
+      window.ArcadeFeatures.openAdventModal(store, refreshAll);
+    };
+    hdr.querySelector('#btn-open-globe').onclick = () => {
+      window.ArcadeSFX.tap();
+      window.ArcadeFeatures.openSnowglobeShopModal(store, refreshAll);
+    };
+    hdr.querySelector('#btn-open-coupons').onclick = () => {
+      window.ArcadeSFX.tap();
+      window.ArcadeFeatures.openCouponsModal(store, refreshAll);
     };
     hdr.querySelector('#btn-open-leaderboard').onclick = () => {
       window.ArcadeSFX.tap();
@@ -229,15 +302,17 @@
     const p1 = store.getActiveProfile();
     const sortedProfiles = [...store.getProfiles()].sort((a, b) => b.points - a.points);
     const visibleGames = GAME_META.filter(g => currentFilter === 'all' || g.cats.includes(currentFilter));
+    const openedDoors = ((p1.adventOpened && p1.adventOpened[season]) || []).length;
+    const totalDoors = season === 'christmas' ? 25 : 12;
 
     main.innerHTML = `
       <section class="hero-strip">
         <div class="hero-copy">
-          <h1>${season === 'christmas' ? 'Welcome to Santa’s Game Workshop!' : 'Welcome to the New Year Sparkle Gala!'}</h1>
+          <h1>${season === 'christmas' ? 'Welcome to Nolan & Abby’s Holiday Workshop!' : 'Welcome to Nolan & Abby’s Starlight Gala!'}</h1>
           <p>
             ${season === 'christmas'
-              ? '9 tactile games for ages 7–11! Earn stars, unlock badges, and compete with siblings—automatically transforms into a New Year celebration on January 1!'
-              : 'Happy New Year! Enjoy 9 starlight math, reading, card, and strategy games—earn points, unlock trophies, and challenge the whole family!'}
+              ? '15 games, Co-Op Boss Raids, 180° Tabletop Duels, Daily Advent Doors, Snowglobe Shop, and Golden Family Rewards—flips to New Year’s on January 1!'
+              : 'Happy New Year! Enjoy 15 starlight games, Co-Op Raids, 2P Air Hockey, Starlight Vault Doors, Snowglobe Shop, and Golden Reward Tickets!'}
           </p>
           <div class="season-banner-controls">
             <span style="font-size:0.8rem; font-weight:800; opacity:0.85;">Theme:</span>
@@ -264,12 +339,41 @@
                     <span>${p.avatar} ${escapeHtml(p.name)}</span>
                     <small style="opacity:0.65;">(${p.age ? 'Age ' + p.age : (p.ageTier === 'explorer' ? '7–8' : '9–11')})</small>
                   </div>
-                  <span class="pill-pts">${p.points} pts</span>
+                  <div style="display:flex; gap:5px; align-items:center;">
+                    <span class="pill-coins">🪙 ${p.coins || 0}</span>
+                    <span class="pill-pts">${p.points} pts</span>
+                  </div>
                 </div>
               `;
             }).join('')}
           </div>
         </div>
+      </section>
+
+      <section class="feature-hub-row" aria-label="Special Holiday Activities">
+        <button id="hub-advent" class="hub-banner-btn">
+          <div class="hub-banner-icon">${season === 'christmas' ? '📅' : '🎆'}</div>
+          <div>
+            <div style="font-weight:900; font-size:0.98rem;">${season === 'christmas' ? 'December Advent Calendar' : 'New Year Starlight Vault'}</div>
+            <div style="font-size:0.8rem; opacity:0.8;">${escapeHtml(p1.name)}: ${openedDoors}/${totalDoors} Doors • ${(p1.stickers || []).length} Stickers</div>
+          </div>
+        </button>
+
+        <button id="hub-globe" class="hub-banner-btn">
+          <div class="hub-banner-icon">🔮</div>
+          <div>
+            <div style="font-weight:900; font-size:0.98rem;">Snowglobe & Coin Shop</div>
+            <div style="font-size:0.8rem; opacity:0.8;">Customize Pets & Skies • 🪙 ${p1.coins || 0} Coins</div>
+          </div>
+        </button>
+
+        <button id="hub-coupons" class="hub-banner-btn">
+          <div class="hub-banner-icon">🎟️</div>
+          <div>
+            <div style="font-weight:900; font-size:0.98rem;">Family Reward Tickets</div>
+            <div style="font-size:0.8rem; opacity:0.8;">Real-Life Milestones & Parent PIN</div>
+          </div>
+        </button>
       </section>
 
       <nav class="filter-bar" aria-label="Game Categories">
@@ -288,7 +392,7 @@
                 <div class="game-card-top">
                   <div class="game-icon-tile" style="background:${g.bg}; color:#fff;">${info.icon}</div>
                   <div class="game-badges">
-                    ${g.twoP ? `<span class="tag-badge two-p">1P / 2P Duel</span>` : `<span class="tag-badge">Solo Quest</span>`}
+                    ${g.coop ? `<span class="tag-badge two-p">🤝 Co-Op Team</span>` : g.twoP ? `<span class="tag-badge two-p">1P / 2P Duel</span>` : `<span class="tag-badge">Solo Quest</span>`}
                     <span class="tag-badge ${g.complex ? 'complex' : ''}">${g.complex ? 'Complex' : 'Simple'}</span>
                   </div>
                 </div>
@@ -304,6 +408,12 @@
         }).join('')}
       </section>
     `;
+
+    const refreshLobby = () => { renderHeader(); renderStage(); };
+
+    main.querySelector('#hub-advent').onclick = () => { window.ArcadeSFX.tap(); window.ArcadeFeatures.openAdventModal(store, refreshLobby); };
+    main.querySelector('#hub-globe').onclick = () => { window.ArcadeSFX.tap(); window.ArcadeFeatures.openSnowglobeShopModal(store, refreshLobby); };
+    main.querySelector('#hub-coupons').onclick = () => { window.ArcadeSFX.tap(); window.ArcadeFeatures.openCouponsModal(store, refreshLobby); };
 
     main.querySelectorAll('.season-seg button').forEach(b => {
       b.onclick = () => {

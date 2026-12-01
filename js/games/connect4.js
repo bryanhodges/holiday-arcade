@@ -232,8 +232,10 @@
         const season = store.getSeason();
         const curP1 = store.getActiveProfile();
         const curP2 = store.getSecondProfile();
-        const p1Icon = season === 'christmas' ? '🍬' : '🌟';
-        const p2Icon = season === 'christmas' ? '🔔' : '💠';
+        const p1Tok = curP1.equipped && curP1.equipped.token;
+        const p2Tok = curP2 && curP2.equipped && curP2.equipped.token;
+        const p1Icon = p1Tok === 't_gem' ? '💎' : p1Tok === 't_crown' ? '👑' : (season === 'christmas' ? '🍬' : '🌟');
+        const p2Icon = mode === '2p' && p2Tok === 't_gem' ? '💠' : mode === '2p' && p2Tok === 't_crown' ? '👑' : (season === 'christmas' ? '🔔' : '💠');
         const botNames = season === 'christmas'
           ? { easy: 'Pip the Elf', medium: 'Comet Bot', hard: 'Frostbyte AI' }
           : { easy: 'Spark Bot', medium: 'Nova Bot', hard: 'Chrono AI' };

@@ -1776,3 +1776,431 @@ html, body {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* ==========================================================================
+   V2 EXPANSION: Tabletop 180°, Advent Vault, Snowglobe Shop, Rewards,
+   Wordle, Battleship, Air Hockey, Dots & Boxes, Checkers, Co-Op Boss Raid!
+   ========================================================================== */
+
+/* 180° Face-to-Face Tabletop Mode */
+.tabletop-flipped {
+  transform: rotate(180deg);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tabletop-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pill-coins {
+  background: hsla(44, 98%, 54%, 0.22);
+  color: hsl(34, 90%, 26%);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+/* Quick Feature Hub Strip in Lobby */
+.feature-hub-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.hub-banner-btn {
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-panel-border);
+  color: var(--on-dark);
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.14s ease, background-color 0.15s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.hub-banner-btn:hover {
+  transform: translateY(-2px);
+  background: hsla(0, 0%, 100%, 0.13);
+}
+.hub-banner-btn:active {
+  transform: translateY(2px);
+}
+.hub-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  background: var(--gold);
+  color: var(--gold-fg);
+  box-shadow: 0 3px 0 var(--gold-lip);
+}
+
+/* Advent Calendar & Jan 1 Countdown Vault */
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.advent-door {
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  border: none;
+  font-family: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  transition: transform 0.15s ease;
+}
+
+.advent-door.ready {
+  background: var(--primary);
+  color: var(--primary-fg);
+  box-shadow: 0 4px 0 var(--primary-lip);
+}
+.advent-door.ready:hover { transform: scale(1.04); }
+
+.advent-door.opened {
+  background: #ffffff;
+  color: var(--ink-strong);
+  box-shadow: inset 0 0 0 2px var(--gold), 0 3px 0 var(--surface-cream-shadow);
+}
+
+.advent-door.locked {
+  background: var(--surface-cream-2);
+  color: var(--ink-muted);
+  opacity: 0.62;
+}
+
+.advent-door .d-num {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.advent-door .d-sub {
+  font-size: 1.25rem;
+}
+
+/* Interactive Personal Snowglobe & Workshop Shop */
+.snowglobe-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.snowglobe-dome {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 28px;
+  border: 6px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 12px 28px rgba(255, 255, 255, 0.42), 0 14px 30px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.snowglobe-dome.sky-snow { background: radial-gradient(circle at 50% 30%, #2c5364, #0f2027); }
+.snowglobe-dome.sky-aurora { background: linear-gradient(160deg, #0b486b 0%, #16a085 52%, #0f2027 100%); }
+.snowglobe-dome.sky-candy { background: radial-gradient(circle at 50% 25%, #c0392b, #5b1414); }
+.snowglobe-dome.sky-fireworks { background: radial-gradient(circle at 50% 22%, #1e3c72, #09152b); }
+
+.snowglobe-dome.shaking {
+  animation: globeShake 0.55s ease;
+}
+
+@keyframes globeShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-9deg) translateY(-4px); }
+  40% { transform: rotate(9deg) translateY(-4px); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(6deg); }
+}
+
+.snowglobe-floor {
+  position: absolute;
+  bottom: -14px;
+  left: -10%;
+  width: 120%;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #dce8f2);
+}
+
+.snowglobe-scene-icons {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.snowglobe-pedestal {
+  width: 168px;
+  height: 36px;
+  margin-top: -16px;
+  z-index: 4;
+  border-radius: 12px 12px 18px 18px;
+  background: linear-gradient(180deg, #795548, #4e342e);
+  color: #ffe082;
+  font-weight: 900;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 0 #3e2723;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.shop-item-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 3px 0 var(--surface-cream-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Golden Family Reward Coupons */
+.coupon-ticket {
+  background: linear-gradient(135deg, #fffdf5 0%, #fff3cd 100%);
+  border: 2px dashed hsl(38, 88%, 44%);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.coupon-ticket.claimed {
+  background: linear-gradient(135deg, #ffe57f 0%, #ffd54f 100%);
+  border-style: solid;
+  box-shadow: 0 4px 0 hsl(36, 86%, 38%);
+}
+
+/* GAME 10: Holiday Wordle (Secret Code Word) */
+.wordle-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.wordle-row {
+  display: flex;
+  gap: 8px;
+}
+
+.wordle-cell {
+  width: clamp(46px, 9vw, 58px);
+  height: clamp(48px, 9.5vw, 60px);
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid var(--surface-cream-shadow);
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--ink-strong);
+}
+
+.wordle-cell.st-correct {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+.wordle-cell.st-present {
+  background: var(--gold);
+  border-color: var(--gold-lip);
+  color: var(--gold-fg);
+}
+.wordle-cell.st-absent {
+  background: hsl(200, 14%, 56%);
+  border-color: hsl(200, 14%, 46%);
+  color: #ffffff;
+}
+
+/* GAME 11: Snowball / Starlight Fleet (Battleship + Privacy Curtain) */
+.fleet-grids {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  justify-items: center;
+}
+
+.sea-grid {
+  display: grid;
+  grid-template-columns: repeat(6, clamp(38px, 7.5vw, 48px));
+  grid-template-rows: repeat(6, clamp(38px, 7.5vw, 48px));
+  gap: 5px;
+  background: hsl(204, 68%, 28%);
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 hsl(208, 74%, 18%);
+}
+
+.sea-cell {
+  border: none;
+  border-radius: 8px;
+  background: hsl(200, 74%, 78%);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.sea-cell.ship { background: hsl(200, 48%, 62%); }
+.sea-cell.hit { background: hsl(10, 82%, 56%); color: #ffffff; }
+.sea-cell.miss { background: hsl(204, 52%, 44%); color: #ffffff; opacity: 0.78; }
+
+.privacy-curtain {
+  background: var(--bg-deep);
+  color: var(--on-dark);
+  border-radius: 22px;
+  padding: 36px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* GAME 12: Multi-Touch Penguin / Starlight Air Hockey */
+.hockey-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hockey-canvas {
+  width: min(100%, 680px);
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  background: #e8f6ff;
+  box-shadow: 0 8px 0 var(--board-frame-lip), 0 16px 32px rgba(0, 0, 0, 0.25);
+  touch-action: none;
+}
+
+/* GAME 13: Gift-Wrap Dots & Boxes */
+.dots-board-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* GAME 14: Holiday Checkers */
+.checkers-board {
+  display: grid;
+  grid-template-columns: repeat(8, clamp(34px, 7.6vw, 54px));
+  grid-template-rows: repeat(8, clamp(34px, 7.6vw, 54px));
+  border: 8px solid var(--board-frame);
+  border-radius: 16px;
+  box-shadow: 0 7px 0 var(--board-frame-lip);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.chk-sq {
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+}
+.chk-sq.light { background: hsl(39, 58%, 90%); }
+.chk-sq.dark { background: hsl(156, 36%, 28%); }
+.arcade-shell[data-season="newyear"] .chk-sq.dark { background: hsl(218, 42%, 28%); }
+
+.chk-sq.legal-dest::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: hsla(44, 98%, 56%, 0.88);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+.chk-piece {
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(14px, 2.8vw, 22px);
+  transition: transform 0.14s ease;
+}
+.chk-piece.p1 {
+  background: radial-gradient(circle at 35% 30%, var(--p1-token-inner), var(--p1-token));
+  box-shadow: 0 3px 0 var(--p1-token-lip);
+}
+.chk-piece.p2 {
+  background: radial-gradient(circle at 35% 30%, var(--p2-token-inner), var(--p2-token));
+  box-shadow: 0 3px 0 var(--p2-token-lip);
+}
+.chk-piece.selected {
+  outline: 3px solid #ffffff;
+  transform: scale(1.1);
+}
+
+/* GAME 15: Sibling Co-Op Boss Raid */
+.boss-arena-banner {
+  background: var(--bg-deep);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.boss-hp-outer {
+  height: 24px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.boss-hp-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #ff5252, #ffca28);
+  transition: width 0.25s ease;
+}
+
+@media (max-width: 720px) {
+  .feature-hub-row {
+    grid-template-columns: 1fr;
+  }
+  .advent-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+}

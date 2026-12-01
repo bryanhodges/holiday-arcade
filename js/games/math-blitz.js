@@ -236,6 +236,7 @@
                 <button id="mb-2p" class="seg-btn active">2P Tug-of-War</button>
               </div>
               <button id="mb-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>
+              <button id="mb-tabletop" class="btn ${store.data.tabletopMode ? 'btn-gold' : 'btn-cream'} btn-sm">🔄 Tabletop 180°</button>
               <button id="mb-tug-reset" class="btn btn-secondary btn-sm">Restart Tug</button>
             </div>
 
@@ -259,21 +260,38 @@
                 <button id="mb-tug-again" class="btn btn-gold btn-lg">Rematch Tug-of-War!</button>
               </div>
             ` : `
-              <div class="tug-duel-grid">
-                <div class="tug-panel">
-                  <div style="font-weight:900;">${p1.avatar} ${p1.name} ${p1Frozen ? '❄️ Frozen 1s!' : ''}</div>
-                  <div class="tug-eq">${p1Prob.text}</div>
-                  <div class="tug-choices">
-                    ${p1Prob.choices.map(c => `<button class="btn btn-primary p1-ans" data-val="${c}" ${p1Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+              <div class="${store.data.tabletopMode ? 'tabletop-stack' : 'tug-duel-grid'}">
+                ${store.data.tabletopMode ? `
+                  <div class="tug-panel tabletop-flipped">
+                    <div style="font-weight:900;">${p2.avatar} ${p2.name} ${p2Frozen ? '❄️ Frozen 1s!' : ''}</div>
+                    <div class="tug-eq">${p2Prob.text}</div>
+                    <div class="tug-choices">
+                      ${p2Prob.choices.map(c => `<button class="btn btn-gold p2-ans" data-val="${c}" ${p2Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                    </div>
                   </div>
-                </div>
-                <div class="tug-panel">
-                  <div style="font-weight:900;">${p2.avatar} ${p2.name} ${p2Frozen ? '❄️ Frozen 1s!' : ''}</div>
-                  <div class="tug-eq">${p2Prob.text}</div>
-                  <div class="tug-choices">
-                    ${p2Prob.choices.map(c => `<button class="btn btn-gold p2-ans" data-val="${c}" ${p2Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                  <div class="tug-panel">
+                    <div style="font-weight:900;">${p1.avatar} ${p1.name} ${p1Frozen ? '❄️ Frozen 1s!' : ''}</div>
+                    <div class="tug-eq">${p1Prob.text}</div>
+                    <div class="tug-choices">
+                      ${p1Prob.choices.map(c => `<button class="btn btn-primary p1-ans" data-val="${c}" ${p1Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                    </div>
                   </div>
-                </div>
+                ` : `
+                  <div class="tug-panel">
+                    <div style="font-weight:900;">${p1.avatar} ${p1.name} ${p1Frozen ? '❄️ Frozen 1s!' : ''}</div>
+                    <div class="tug-eq">${p1Prob.text}</div>
+                    <div class="tug-choices">
+                      ${p1Prob.choices.map(c => `<button class="btn btn-primary p1-ans" data-val="${c}" ${p1Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div class="tug-panel">
+                    <div style="font-weight:900;">${p2.avatar} ${p2.name} ${p2Frozen ? '❄️ Frozen 1s!' : ''}</div>
+                    <div class="tug-eq">${p2Prob.text}</div>
+                    <div class="tug-choices">
+                      ${p2Prob.choices.map(c => `<button class="btn btn-gold p2-ans" data-val="${c}" ${p2Frozen ? 'disabled' : ''}>${c}</button>`).join('')}
+                    </div>
+                  </div>
+                `}
               </div>
             `}
           `;
@@ -281,6 +299,7 @@
           container.querySelector('#mb-1p').onclick = () => { window.ArcadeSFX.tap(); mode = '1p'; render(); };
           container.querySelector('#mb-tug-reset').onclick = () => { window.ArcadeSFX.tap(); startTug(); };
           container.querySelector('#mb-pick-p2').onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => startTug());
+          container.querySelector('#mb-tabletop').onclick = () => { window.ArcadeSFX.tap(); store.toggleTabletop(); render(); };
           const ag = container.querySelector('#mb-tug-again');
           if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); startTug(); };
 

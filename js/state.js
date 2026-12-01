@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Arcade State, Seasonal Date Engine, Profiles, Ranks & Trophy System
+   Arcade State, Seasonal Date Engine, Profiles, Coins, Shop, Advent & Coupons
    ========================================================================== */
 (function () {
   const STORAGE_KEY = 'holiday_wonder_arcade_v2';
@@ -28,10 +28,14 @@
     { id: 'streak_6', icon: '⚡', name: 'Unstoppable', desc: 'Reach a 6-game streak!' },
     { id: 'c4_champ', icon: '🔴', name: 'Four-in-a-Row Pro', desc: 'Win a game of Festive Four.' },
     { id: 'war_hero', icon: '🃏', name: 'Card Commander', desc: 'Win a game of Holiday War.' },
-    { id: 'math_whiz', icon: '🧮', name: 'Number Ninja', desc: 'Score 150+ in a Math game.' },
-    { id: 'word_wizard', icon: '📚', name: 'Word & Story Detective', desc: 'Win a Reading or Word game.' },
+    { id: 'math_whiz', icon: '🧮', name: 'Number Ninja', desc: 'Score 140+ in a Math game.' },
+    { id: 'word_wizard', icon: '📚', name: 'Word & Story Detective', desc: 'Win a Reading, Wordle, or Word game.' },
     { id: 'ice_master', icon: '🧊', name: 'Ice Rink Architect', desc: 'Clear 3+ Penguin/Skater Ice Mazes.' },
-    { id: 'all_rounder', icon: '🌈', name: 'Grand Explorer', desc: 'Play at least 5 different games!' }
+    { id: 'coop_hero', icon: '🤝', name: 'Sibling Raid Heroes', desc: 'Defeat the Boss in Co-Op Raid!' },
+    { id: 'fleet_admiral', icon: '🚢', name: 'Snowball Admiral', desc: 'Win a match of Snowball/Starlight Fleet.' },
+    { id: 'advent_explorer', icon: '📅', name: 'Calendar Quester', desc: 'Complete 3+ Advent or New Year Doors.' },
+    { id: 'globe_stylist', icon: '🔮', name: 'Snowglobe Designer', desc: 'Unlock a new item in the Workshop Shop!' },
+    { id: 'all_rounder', icon: '🌈', name: 'Grand Explorer', desc: 'Play at least 6 different games!' }
   ];
 
   const RANKS = {
@@ -52,6 +56,14 @@
       { min: 3500, title: 'New Year Legend', icon: '👑' }
     ]
   };
+
+  const DEFAULT_COUPONS = [
+    { id: 'cp_cocoa', icon: '☕', title: 'Extra Marshmallows in Hot Cocoa', costPts: 400 },
+    { id: 'cp_game', icon: '🎲', title: 'Pick the Next Family Game', costPts: 850 },
+    { id: 'cp_movie', icon: '🎬', title: 'Choose Friday Night Family Movie', costPts: 1400 },
+    { id: 'cp_bedtime', icon: '🌙', title: 'Stay Up 20 Minutes Past Bedtime', costPts: 2100 },
+    { id: 'cp_breakfast', icon: '🥞', title: 'Pick Special Weekend Breakfast', costPts: 3000 }
+  ];
 
   class SafeStore {
     constructor() {
@@ -76,58 +88,91 @@
   const store = new SafeStore();
 
   function detectSeasonByDate(d = new Date()) {
-    const month = d.getMonth(); // 0 = Jan ... 10 = Nov, 11 = Dec
-    // Nov & Dec = Christmas theme; flips on Jan 1 (month 0+) to New Year's theme!
-    if (month === 10 || month === 11) {
-      return 'christmas';
-    }
+    const month = d.getMonth();
+    if (month === 10 || month === 11) return 'christmas';
     return 'newyear';
   }
 
-  function createProfileObj(name, avatarIdx, ageTier, age = null) {
-    const av = AVATARS[avatarIdx % AVATARS.length];
-    return {
-      id: 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-      name: name.trim().slice(0, 16) || 'Player',
-      age: age,
-      avatar: av.icon,
-      color: av.bg,
-      ageTier: ageTier === 'challenger' ? 'challenger' : 'explorer', // explorer: 7-8, challenger: 9-11
-      points: 0,
-      wins: 0,
-      played: 0,
-      streak: 0,
-      bestStreak: 0,
+  function normalizeProfile(p) {
+    const defaults = {
+      coins: 120,
+      adventOpened: { christmas: [], newyear: [] },
+      stickers: [],
+      ownedItems: ['c_cabin', 'p_penguin', 's_snow', 't_classic', 'f_classic'],
+      equipped: {
+        center: 'c_cabin',
+        pet: 'p_penguin',
+        sky: 's_snow',
+        token: 't_classic',
+        fanfare: 'f_classic'
+      },
+      claimedCoupons: [],
+      redeemedCoupons: [],
       iceCleared: 0,
       gamesPlayed: [],
       bestScores: {},
       badges: []
     };
+    const merged = Object.assign({}, defaults, p);
+    merged.adventOpened = Object.assign({ christmas: [], newyear: [] }, p.adventOpened || {});
+    merged.equipped = Object.assign({}, defaults.equipped, p.equipped || {});
+    if (!Array.isArray(merged.ownedItems)) merged.ownedItems = [...defaults.ownedItems];
+    if (!Array.isArray(merged.stickers)) merged.stickers = [];
+    if (!Array.isArray(merged.claimedCoupons)) merged.claimedCoupons = [];
+    if (!Array.isArray(merged.redeemedCoupons)) merged.redeemedCoupons = [];
+    return merged;
+  }
+
+  function createProfileObj(name, avatarIdx, ageTier, age = null) {
+    const av = AVATARS[avatarIdx % AVATARS.length];
+    return normalizeProfile({
+      id: 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+      name: name.trim().slice(0, 16) || 'Player',
+      age: age,
+      avatar: av.icon,
+      color: av.bg,
+      ageTier: ageTier === 'challenger' ? 'challenger' : 'explorer',
+      points: 0,
+      coins: 120,
+      wins: 0,
+      played: 0,
+      streak: 0,
+      bestStreak: 0
+    });
   }
 
   function getDefaultState() {
     const p1 = createProfileObj('Nolan', 1, 'explorer', 7);
     const p2 = createProfileObj('Abby', 10, 'challenger', 11);
     return {
-      seasonMode: 'auto', // 'auto' | 'christmas' | 'newyear'
+      seasonMode: 'auto',
       muted: false,
+      tabletopMode: false,
+      adventUnlockAll: false,
+      parentPin: '1225',
       activeProfileId: p1.id,
       secondProfileId: p2.id,
       profiles: [p1, p2],
-      rivalries: {} // key: sorted "id1__id2" -> { [id1]: wins, [id2]: wins, ties: 0 }
+      rivalries: {},
+      rewardCoupons: DEFAULT_COUPONS.map(c => Object.assign({}, c))
     };
   }
 
   class ArcadeState {
     constructor() {
       const saved = store.get(STORAGE_KEY);
-      this.data = saved && Array.isArray(saved.profiles) && saved.profiles.length > 0
-        ? Object.assign(getDefaultState(), saved)
-        : getDefaultState();
+      if (saved && Array.isArray(saved.profiles) && saved.profiles.length > 0) {
+        this.data = Object.assign(getDefaultState(), saved);
+        this.data.profiles = this.data.profiles.map(normalizeProfile);
+        if (!Array.isArray(this.data.rewardCoupons) || !this.data.rewardCoupons.length) {
+          this.data.rewardCoupons = DEFAULT_COUPONS.map(c => Object.assign({}, c));
+        }
+      } else {
+        this.data = getDefaultState();
+      }
       this.listeners = [];
       this.lastResolvedSeason = this.getSeason();
 
-      // Watch for live midnight Jan 1 rollover!
       setInterval(() => {
         const current = this.getSeason();
         if (current !== this.lastResolvedSeason) {
@@ -172,6 +217,18 @@
       this.save();
     }
 
+    toggleTabletop() {
+      this.data.tabletopMode = !this.data.tabletopMode;
+      this.save();
+      return this.data.tabletopMode;
+    }
+
+    toggleAdventUnlockAll() {
+      this.data.adventUnlockAll = !this.data.adventUnlockAll;
+      this.save();
+      return this.data.adventUnlockAll;
+    }
+
     getSeasonCountdownText() {
       const now = new Date();
       const season = this.getSeason();
@@ -197,7 +254,10 @@
 
     toggleMute() {
       this.data.muted = !this.data.muted;
-      if (window.ArcadeSFX) window.ArcadeSFX.setMuted(this.data.muted);
+      if (window.ArcadeSFX) {
+        window.ArcadeSFX.setMuted(this.data.muted);
+        if (this.data.muted) window.ArcadeSFX.stopSpeak();
+      }
       this.save();
       return this.data.muted;
     }
@@ -236,8 +296,8 @@
       }
     }
 
-    addProfile(name, avatarIdx, ageTier) {
-      const p = createProfileObj(name, avatarIdx, ageTier);
+    addProfile(name, avatarIdx, ageTier, age = null) {
+      const p = createProfileObj(name, avatarIdx, ageTier, age);
       this.data.profiles.push(p);
       this.data.activeProfileId = p.id;
       this.save();
@@ -251,6 +311,7 @@
       if (updates.avatar) p.avatar = updates.avatar;
       if (updates.color) p.color = updates.color;
       if (updates.ageTier) p.ageTier = updates.ageTier;
+      if (updates.age !== undefined) p.age = updates.age;
       this.save();
     }
 
@@ -271,6 +332,7 @@
     resetAllScores() {
       for (const p of this.data.profiles) {
         p.points = 0;
+        p.coins = 120;
         p.wins = 0;
         p.played = 0;
         p.streak = 0;
@@ -279,6 +341,8 @@
         p.gamesPlayed = [];
         p.bestScores = {};
         p.badges = [];
+        p.claimedCoupons = [];
+        p.redeemedCoupons = [];
       }
       this.data.rivalries = {};
       this.save();
@@ -299,7 +363,7 @@
 
     awardPoints(profileId, basePoints, opts = {}) {
       const p = this.data.profiles.find(x => x.id === profileId);
-      if (!p) return { added: 0, newBadges: [] };
+      if (!p) return { added: 0, coinsAdded: 0, newBadges: [] };
 
       const { gameId = null, won = true, isIceClear = false } = opts;
       p.played += 1;
@@ -324,7 +388,9 @@
       }
 
       const added = Math.max(10, Math.round(basePoints + streakBonus));
+      const coinsAdded = Math.max(8, Math.round(added * 0.45));
       p.points += added;
+      p.coins = (p.coins || 0) + coinsAdded;
 
       if (gameId) {
         const prevBest = p.bestScores[gameId] || 0;
@@ -335,24 +401,24 @@
       this.save();
 
       if (window.ArcadeUI && window.ArcadeUI.toast) {
-        const streakTxt = streakBonus > 0 ? ` (+${streakBonus} Streak!)` : '';
-        window.ArcadeUI.toast(`${p.avatar} ${p.name}: +${added} pts${streakTxt}`);
+        const streakTxt = streakBonus > 0 ? ` (+${streakBonus}🔥)` : '';
+        window.ArcadeUI.toast(`${p.avatar} ${p.name}: +${added} pts${streakTxt} • +${coinsAdded} 🪙`);
         for (const b of newBadges) {
           window.ArcadeUI.toast(`🏅 Unlocked Trophy: ${b.icon} ${b.name}!`);
         }
       }
-      return { added, streakBonus, newBadges };
+      return { added, coinsAdded, streakBonus, newBadges };
     }
 
-    recordDuelResult(p1Id, p2Id, winnerId, gameId, winnerPts = 130, runnerUpPts = 40) {
+    recordDuelResult(p1Id, p2Id, winnerId, gameId, winnerPts = 135, runnerUpPts = 45) {
       const key = [p1Id, p2Id].sort().join('__');
       if (!this.data.rivalries[key]) {
         this.data.rivalries[key] = { [p1Id]: 0, [p2Id]: 0, ties: 0 };
       }
       if (!winnerId) {
         this.data.rivalries[key].ties = (this.data.rivalries[key].ties || 0) + 1;
-        this.awardPoints(p1Id, 75, { gameId, won: true });
-        this.awardPoints(p2Id, 75, { gameId, won: true });
+        this.awardPoints(p1Id, 80, { gameId, won: true });
+        this.awardPoints(p2Id, 80, { gameId, won: true });
       } else {
         this.data.rivalries[key][winnerId] = (this.data.rivalries[key][winnerId] || 0) + 1;
         const loserId = winnerId === p1Id ? p2Id : p1Id;
@@ -360,6 +426,13 @@
         this.awardPoints(loserId, runnerUpPts, { gameId, won: false });
       }
       this.save();
+    }
+
+    recordCoopVictory(p1Id, p2Id, ptsEach = 145) {
+      this.awardPoints(p1Id, ptsEach, { gameId: 'coop-boss', won: true });
+      if (p2Id && p2Id !== p1Id) {
+        this.awardPoints(p2Id, ptsEach, { gameId: 'coop-boss', won: true });
+      }
     }
 
     getRivalryRecord(p1Id, p2Id) {
@@ -371,6 +444,117 @@
         p2Wins: rec[p2Id] || 0,
         ties: rec.ties || 0
       };
+    }
+
+    // Advent & New Year Vault Door completion
+    completeAdventDoor(profileId, season, dayNum, stickerIcon) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      if (!p) return false;
+      if (!p.adventOpened[season]) p.adventOpened[season] = [];
+      if (p.adventOpened[season].includes(dayNum)) return false;
+
+      p.adventOpened[season].push(dayNum);
+      if (stickerIcon && !p.stickers.includes(stickerIcon)) {
+        p.stickers.push(stickerIcon);
+      }
+      p.points += 60;
+      p.coins = (p.coins || 0) + 45;
+      const newBadges = this.evaluateBadges(p, 'advent', true, 60);
+      this.save();
+      if (window.ArcadeUI && window.ArcadeUI.toast) {
+        window.ArcadeUI.toast(`${p.avatar} ${p.name} opened Door #${dayNum}! +60 pts • +45 🪙 • Sticker ${stickerIcon}`);
+        for (const b of newBadges) {
+          window.ArcadeUI.toast(`🏅 Unlocked Trophy: ${b.icon} ${b.name}!`);
+        }
+      }
+      return true;
+    }
+
+    // Workshop Shop & Snowglobe Equip
+    buyOrEquipItem(profileId, item) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      if (!p) return { ok: false, reason: 'No profile' };
+      if (!p.ownedItems.includes(item.id)) {
+        if ((p.coins || 0) < item.cost) {
+          return { ok: false, reason: 'Need more coins!' };
+        }
+        p.coins -= item.cost;
+        p.ownedItems.push(item.id);
+        p.equipped[item.slot] = item.id;
+        const newBadges = this.evaluateBadges(p, 'shop', false, 0);
+        this.save();
+        if (window.ArcadeUI && window.ArcadeUI.toast) {
+          window.ArcadeUI.toast(`🛍️ Unlocked & Equipped ${item.icon} ${item.name}!`);
+          for (const b of newBadges) {
+            window.ArcadeUI.toast(`🏅 Unlocked Trophy: ${b.icon} ${b.name}!`);
+          }
+        }
+        return { ok: true, bought: true };
+      } else {
+        p.equipped[item.slot] = item.id;
+        this.save();
+        return { ok: true, bought: false };
+      }
+    }
+
+    // Real-Life Family Reward Coupons + Parent PIN Controls
+    claimCoupon(profileId, couponId) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      const cp = this.data.rewardCoupons.find(c => c.id === couponId);
+      if (!p || !cp) return false;
+      if (p.points < cp.costPts) return false;
+      if (!p.claimedCoupons.includes(couponId)) {
+        p.claimedCoupons.push(couponId);
+        this.save();
+        return true;
+      }
+      return false;
+    }
+
+    toggleRedeemCoupon(profileId, couponId) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      if (!p) return;
+      if (p.redeemedCoupons.includes(couponId)) {
+        p.redeemedCoupons = p.redeemedCoupons.filter(x => x !== couponId);
+      } else {
+        if (!p.claimedCoupons.includes(couponId)) p.claimedCoupons.push(couponId);
+        p.redeemedCoupons.push(couponId);
+      }
+      this.save();
+    }
+
+    addRewardCoupon(icon, title, costPts) {
+      this.data.rewardCoupons.push({
+        id: 'cp_' + Date.now().toString(36),
+        icon: icon || '🎟️',
+        title: title.trim().slice(0, 48) || 'Special Family Reward',
+        costPts: Math.max(50, Number(costPts) || 500)
+      });
+      this.save();
+    }
+
+    deleteRewardCoupon(couponId) {
+      this.data.rewardCoupons = this.data.rewardCoupons.filter(c => c.id !== couponId);
+      this.save();
+    }
+
+    grantParentBonus(profileId, bonusPts, bonusCoins) {
+      const p = this.data.profiles.find(x => x.id === profileId);
+      if (!p) return;
+      p.points += Math.max(0, Number(bonusPts) || 0);
+      p.coins = (p.coins || 0) + Math.max(0, Number(bonusCoins) || 0);
+      this.evaluateBadges(p, 'bonus', false, 0);
+      this.save();
+    }
+
+    setParentPin(newPin) {
+      const clean = String(newPin || '').trim();
+      if (clean.length >= 3 && clean.length <= 8) {
+        this.data.parentPin = clean;
+        this.save();
+        return true;
+      }
+      return false;
     }
 
     evaluateBadges(p, gameId, won, earnedPts) {
@@ -392,14 +576,20 @@
       if (won && gameId === 'connect4') grant('c4_champ');
       if (won && gameId === 'war') grant('war_hero');
       if ((gameId === 'math-blitz' || gameId === 'number-alchemy') && earnedPts >= 140) grant('math_whiz');
-      if (won && (gameId === 'word-mystery' || gameId === 'reading-detective' || gameId === 'word-hunt')) grant('word_wizard');
+      if (won && (gameId === 'word-mystery' || gameId === 'reading-detective' || gameId === 'word-hunt' || gameId === 'word-guess')) grant('word_wizard');
       if ((p.iceCleared || 0) >= 3) grant('ice_master');
-      if (p.gamesPlayed.length >= 5) grant('all_rounder');
+      if (won && gameId === 'coop-boss') grant('coop_hero');
+      if (won && gameId === 'battleship') grant('fleet_admiral');
+      const totalDoors = ((p.adventOpened && p.adventOpened.christmas ? p.adventOpened.christmas.length : 0) +
+                          (p.adventOpened && p.adventOpened.newyear ? p.adventOpened.newyear.length : 0));
+      if (totalDoors >= 3) grant('advent_explorer');
+      if ((p.ownedItems || []).length > 5) grant('globe_stylist');
+      if (p.gamesPlayed.length >= 6) grant('all_rounder');
 
       return unlocked;
     }
   }
 
-  window.ArcadeCatalog = { AVATARS, BADGE_DEFS, RANKS };
+  window.ArcadeCatalog = { AVATARS, BADGE_DEFS, RANKS, DEFAULT_COUPONS };
   window.ArcadeStore = new ArcadeState();
 })();

@@ -78,6 +78,8 @@
             <button id="rd-next" class="btn btn-cream btn-sm">Next Case ▶</button>
             <button id="rd-font" class="btn ${largeText ? 'btn-gold' : 'btn-cream'} btn-sm">Aa Reader Size</button>
             <button id="rd-clues" class="btn ${showClues ? 'btn-gold' : 'btn-cream'} btn-sm">🔍 Highlight Clues</button>
+            <button id="rd-speak" class="btn btn-primary btn-sm">🔊 Read to Me</button>
+            <button id="rd-stop" class="btn btn-cream btn-sm">⏹</button>
           </div>
 
           <div class="detective-layout">
@@ -116,21 +118,30 @@
           </div>
         `;
 
-        container.querySelector('#rd-prev').onclick = () => { window.ArcadeSFX.tap(); loadCase(storyIdx - 1); };
-        container.querySelector('#rd-next').onclick = () => { window.ArcadeSFX.tap(); loadCase(storyIdx + 1); };
+        container.querySelector('#rd-prev').onclick = () => { window.ArcadeSFX.stopSpeak(); window.ArcadeSFX.tap(); loadCase(storyIdx - 1); };
+        container.querySelector('#rd-next').onclick = () => { window.ArcadeSFX.stopSpeak(); window.ArcadeSFX.tap(); loadCase(storyIdx + 1); };
         container.querySelector('#rd-font').onclick = () => { window.ArcadeSFX.tap(); largeText = !largeText; render(); };
         container.querySelector('#rd-clues').onclick = () => { window.ArcadeSFX.tap(); showClues = !showClues; render(); };
+        container.querySelector('#rd-speak').onclick = () => {
+          const cleanStory = st.story.map(s => s.replace(/[{}]/g, '')).join(' ');
+          window.ArcadeSFX.speak(`${st.title}. ${cleanStory}`);
+        };
+        container.querySelector('#rd-stop').onclick = () => window.ArcadeSFX.stopSpeak();
 
         container.querySelectorAll('.q-option').forEach(b => {
           b.onclick = () => pickAnswer(Number(b.dataset.q), Number(b.dataset.o));
         });
 
         const nc = container.querySelector('#rd-next-case');
-        if (nc) nc.onclick = () => { window.ArcadeSFX.tap(); loadCase(storyIdx + 1); };
+        if (nc) nc.onclick = () => { window.ArcadeSFX.stopSpeak(); window.ArcadeSFX.tap(); loadCase(storyIdx + 1); };
       }
 
       render();
-      return { destroy() {} };
+      return {
+        destroy() {
+          window.ArcadeSFX.stopSpeak();
+        }
+      };
     }
   };
 })();
