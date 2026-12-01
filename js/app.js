@@ -132,20 +132,101 @@
     },
     {
       id: 'ice-slide',
-      cats: ['classics', 'complex'],
+      cats: ['classics', 'complex', 'brain'],
       complex: true,
       twoP: false,
       bg: '#0277bd',
       xmas: { icon: '🐧', title: 'Penguin Ice Maze', desc: 'Slide frictionlessly across 12 icy rinks! Bounce off snowbanks, grab every star, and stop on the tree!' },
       ny: { icon: '⛸️', title: 'Star Skater Ice Maze', desc: 'Ricochet across 12 frozen rinks in par slides! Includes swipe controls, Undo, and smart Hints!' }
+    },
+    {
+      id: 'sleigh-jam',
+      cats: ['brain', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#d32f2f',
+      xmas: { icon: '🚗', title: 'Sleigh Jam (Rush Hour)', desc: 'Unblock Santa’s trapped sleigh across 10 gridlocked 6×6 parking jams! Slide toy trucks along their lanes!' },
+      ny: { icon: '🚀', title: 'Rocket Jam (Rush Hour)', desc: 'Free the trapped Midnight Rocket from 10 gridlocked 6×6 traffic jams—up to 20-slide Grandmaster puzzles!' }
+    },
+    {
+      id: 'logic-grid',
+      cats: ['brain', 'reading', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#455a64',
+      xmas: { icon: '🧩', title: 'North Pole Logic Grids', desc: 'Einstein’s Riddle deduction mysteries! Cross-reference clues with ✓ and ✕ to solve who wrapped what!' },
+      ny: { icon: '🧠', title: 'Starlight Logic Grids', desc: 'Pure deductive matrix puzzles (3×3 Junior & 4×4 Challenger) with Auto-✕ helper and Read-Aloud clues!' }
+    },
+    {
+      id: 'nonograms',
+      cats: ['brain', 'math', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#1565c0',
+      xmas: { icon: '🖼️', title: 'Holiday Nonograms', desc: 'Picross number-clue pixel logic! Deduce filled & empty cells from row/column runs to reveal festive art!' },
+      ny: { icon: '🎇', title: 'Starlight Nonograms', desc: 'Solve 5×5 to 8×8 Picross number-clue logic grids to uncover hidden winter & celebration pixel art!' }
+    },
+    {
+      id: 'codebreaker',
+      cats: ['brain', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#ef6c00',
+      xmas: { icon: '🔐', title: 'Ornament Codebreaker', desc: 'Mastermind logic! Crack secret 4-peg or 5-peg ornament vaults in 8 tries using Exact & Misplaced peg clues!' },
+      ny: { icon: '💎', title: 'Vault Codebreaker', desc: '3 tiers of Mastermind deduction—from Junior 4-peg (no dupes) up to 5-peg Grandmaster vaults!' }
+    },
+    {
+      id: 'sudoku',
+      cats: ['brain', 'math', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#2e7d32',
+      xmas: { icon: '🔢', title: 'Holiday Sudoku', desc: '4×4 Festive Icons for Nolan, 6×6 Bridge grids, and full 9×9 Classic Sudoku with Pencil Notes for Abby!' },
+      ny: { icon: '📋', title: 'Starlight Sudoku', desc: 'Infinite fresh 4×4 Icon, 6×6, and 9×9 Classic Sudoku boards with ✏️ Pencil Notes & conflict checks!' }
+    },
+    {
+      id: 'reversi',
+      cats: ['brain', 'classics', '2p', 'complex'],
+      complex: true,
+      twoP: true,
+      bg: '#1b5e20',
+      xmas: { icon: '⚪', title: 'Peppermint Reversi', desc: 'Classic 8×8 Othello! Outflank rows of discs to flip them—battle Expert Corner AI or play 2P Sibling Duel!' },
+      ny: { icon: '🪩', title: 'Starlight Reversi', desc: 'Deep 8×8 Othello strategy! Control the corners to flip whole rows against smart AI or a sibling!' }
+    },
+    {
+      id: 'lights-out',
+      cats: ['brain', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#f9a825',
+      xmas: { icon: '💡', title: 'Fairy Lights Out', desc: 'Every tap flips a bulb AND its 4 neighbors! Light up the entire 3×3, 4×4, or 5×5 holiday grid!' },
+      ny: { icon: '🌟', title: 'Starlight Cascade', desc: 'Deceptively tricky cascade toggle puzzle across 3×3, 4×4, and 5×5 grids—with exact Spark Hints!' }
+    },
+    {
+      id: 'tower-hanoi',
+      cats: ['brain', 'math', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#bf360c',
+      xmas: { icon: '🗼', title: 'Tower of Tinsel', desc: 'Classic Tower of Hanoi from 3 rings (Par 7) up to 7 rings (Par 127)! Never stack wide on narrow!' },
+      ny: { icon: '⚡', title: 'Tower of Starlight', desc: 'Spatial recursion challenge (3 to 7 rings) with Undo, optimal 2ⁿ−1 par tracking, and smart hints!' }
+    },
+    {
+      id: 'laser-maze',
+      cats: ['brain', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#00838f',
+      xmas: { icon: '🔦', title: 'Ice Mirror Laser Maze', desc: 'Rotate / and \\ ice mirrors across 8 optics puzzles to bounce the golden beam through every 💎 prism!' },
+      ny: { icon: '☄️', title: 'Starbeam Mirror Maze', desc: 'Align 6×6 ice mirrors in real time to ricochet the starbeam through every prism into the firework!' }
     }
   ];
 
   const FILTERS = [
-    { id: 'all', label: '🌟 All 15 Games' },
+    { id: 'all', label: '🌟 All 24 Games' },
+    { id: 'brain', label: '🧩 Brain Teasers' },
     { id: '2p', label: '🤝 2-Player & Co-Op' },
     { id: 'simple', label: '🎈 Simple & Quick' },
-    { id: 'complex', label: '🧠 Brainy & Complex' },
     { id: 'math', label: '🔢 Math' },
     { id: 'reading', label: '📖 Reading & Words' }
   ];
@@ -311,8 +392,8 @@
           <h1>${season === 'christmas' ? 'Welcome to Nolan & Abby’s Holiday Workshop!' : 'Welcome to Nolan & Abby’s Starlight Gala!'}</h1>
           <p>
             ${season === 'christmas'
-              ? '15 games, Co-Op Boss Raids, 180° Tabletop Duels, Daily Advent Doors, Snowglobe Shop, and Golden Family Rewards—flips to New Year’s on January 1!'
-              : 'Happy New Year! Enjoy 15 starlight games, Co-Op Raids, 2P Air Hockey, Starlight Vault Doors, Snowglobe Shop, and Golden Reward Tickets!'}
+              ? '24 games—including the Brain Teaser & Mastermind Wing, Co-Op Boss Raids, 180° Tabletop Duels, Advent Doors, Snowglobe Shop, and Family Rewards!'
+              : 'Happy New Year! Enjoy 24 starlight games—including Mastermind Brain Teasers, Co-Op Raids, 2P Air Hockey, Starlight Vault, and Family Rewards!'}
           </p>
           <div class="season-banner-controls">
             <span style="font-size:0.8rem; font-weight:800; opacity:0.85;">Theme:</span>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Holiday Wonder Arcade — Nolan & Abby Deluxe Edition</title>
-  <meta name="description" content="15 festive Christmas & New Year games, Advent Calendar, Snowglobe Shop, Co-Op Raids, 180 Tabletop Mode, and Golden Family Rewards for Nolan (7) & Abby (11)!" />
+  <title>Holiday Wonder Arcade — 24-Game Mastermind Edition</title>
+  <meta name="description" content="24 Christmas & New Year games & brain teasers for Nolan (7) & Abby (11)!" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2217,6 +2217,430 @@ html, body {
   .advent-grid {
     grid-template-columns: repeat(5, 1fr);
     gap: 6px;
+  }
+}
+
+/* ==========================================================================
+   V3 BRAIN TEASER & MASTERMIND WING (Games 16–24)
+   ========================================================================== */
+
+/* GAME 16: Sleigh Jam (Rush Hour 6x6 Sliding Block Puzzle) */
+.jam-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.jam-lot-frame {
+  position: relative;
+  background: var(--board-frame);
+  padding: 12px;
+  border-radius: 22px;
+  box-shadow: 0 8px 0 var(--board-frame-lip), 0 16px 30px rgba(0, 0, 0, 0.25);
+}
+
+.jam-exit-sign {
+  position: absolute;
+  right: -14px;
+  top: calc(12px + 2 * var(--jam-cell, 54px) + 10px);
+  background: var(--gold);
+  color: var(--gold-fg);
+  font-weight: 900;
+  font-size: 0.72rem;
+  padding: 6px 5px;
+  border-radius: 0 10px 10px 0;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.06em;
+  box-shadow: 0 3px 0 var(--gold-lip);
+}
+
+.jam-grid {
+  --jam-cell: clamp(44px, 9.2vw, 60px);
+  position: relative;
+  width: calc(var(--jam-cell) * 6 + 5 * 5px);
+  height: calc(var(--jam-cell) * 6 + 5 * 5px);
+  background: rgba(0, 0, 0, 0.26);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(6, var(--jam-cell));
+  grid-template-rows: repeat(6, var(--jam-cell));
+  gap: 5px;
+}
+
+.jam-bg-cell {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+}
+
+.jam-car {
+  position: absolute;
+  border: none;
+  border-radius: 13px;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 rgba(0, 0, 0, 0.32);
+  transition: left 0.18s ease, top 0.18s ease, outline 0.12s ease;
+  touch-action: none;
+}
+
+.jam-car.selected {
+  outline: 3px solid #ffffff;
+  z-index: 5;
+}
+
+/* GAME 17: Logic Grid Mysteries (Einstein's Riddle) */
+.logic-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: start;
+}
+
+.logic-table {
+  border-collapse: separate;
+  border-spacing: 5px;
+  background: var(--surface-cream-2);
+  padding: 10px;
+  border-radius: 18px;
+}
+
+.logic-table th {
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 6px 8px;
+  color: var(--ink-strong);
+}
+
+.logic-cell-btn {
+  width: 56px;
+  height: 52px;
+  border-radius: 12px;
+  border: none;
+  background: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--surface-cream-shadow);
+}
+.logic-cell-btn.st-yes {
+  background: var(--success);
+  color: #ffffff;
+}
+.logic-cell-btn.st-no {
+  background: hsla(354, 70%, 50%, 0.13);
+  color: var(--danger);
+}
+
+/* GAME 18: Starlight Nonograms (Picross) */
+.nono-table {
+  border-collapse: separate;
+  border-spacing: 4px;
+  margin: 0 auto;
+  background: var(--surface-cream-2);
+  padding: 10px;
+  border-radius: 18px;
+}
+
+.nono-clue {
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 4px 7px;
+  text-align: right;
+  color: var(--ink-strong);
+  border-radius: 7px;
+}
+.nono-clue.col {
+  text-align: center;
+  vertical-align: bottom;
+  line-height: 1.15;
+}
+.nono-clue.done {
+  background: hsla(146, 65%, 42%, 0.2);
+  color: hsl(146, 72%, 22%);
+}
+
+.nono-cell {
+  width: clamp(32px, 6.5vw, 44px);
+  height: clamp(32px, 6.5vw, 44px);
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 0 var(--surface-cream-shadow);
+}
+.nono-cell.filled {
+  background: var(--ink-strong);
+  color: #ffffff;
+}
+.nono-cell.crossed {
+  background: var(--surface-cream);
+  color: var(--ink-muted);
+}
+
+/* GAME 19: Ornament Codebreaker (Mastermind) */
+.cb-decoder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.cb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-cream-2);
+  padding: 7px 14px;
+  border-radius: 16px;
+}
+.cb-row.active-row {
+  background: #ffffff;
+  outline: 2px solid var(--primary);
+}
+
+.cb-peg {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+  background: var(--surface-cream);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.cb-pegs-feedback {
+  display: flex;
+  gap: 4px;
+  min-width: 96px;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+/* GAME 20: Holiday Sudoku (4x4, 6x6, 9x9 + Pencil Notes) */
+.sudoku-grid {
+  display: grid;
+  margin: 0 auto;
+  border: 4px solid var(--ink-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink-strong);
+  gap: 1px;
+}
+
+.sdk-cell {
+  width: clamp(34px, 7.6vw, 52px);
+  height: clamp(34px, 7.6vw, 52px);
+  background: #ffffff;
+  border: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-family: inherit;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 900;
+  color: var(--primary);
+  cursor: pointer;
+  position: relative;
+}
+.sdk-cell.given {
+  background: var(--surface-cream);
+  color: var(--ink-strong);
+  cursor: default;
+}
+.sdk-cell.selected {
+  background: hsla(44, 98%, 58%, 0.36);
+}
+.sdk-cell.conflict {
+  background: hsla(354, 80%, 54%, 0.22);
+  color: var(--danger);
+}
+.sdk-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  font-size: 0.56rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  place-items: center;
+}
+
+/* GAME 21: Peppermint / Starlight Reversi (Othello) */
+.reversi-board {
+  display: grid;
+  grid-template-columns: repeat(8, clamp(34px, 7.6vw, 52px));
+  grid-template-rows: repeat(8, clamp(34px, 7.6vw, 52px));
+  gap: 3px;
+  background: hsl(158, 48%, 16%);
+  padding: 8px;
+  border-radius: 18px;
+  box-shadow: 0 7px 0 var(--board-frame-lip);
+  margin: 0 auto;
+  width: max-content;
+}
+
+.rev-sq {
+  background: hsl(154, 46%, 29%);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+}
+.arcade-shell[data-season="newyear"] .rev-sq {
+  background: hsl(218, 44%, 25%);
+}
+.rev-sq.legal::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsla(44, 98%, 62%, 0.72);
+}
+
+/* GAME 22: Lights Out (Fairy Light Cascade) */
+.lights-grid {
+  display: grid;
+  gap: 10px;
+  margin: 0 auto;
+  background: var(--bg-deep);
+  padding: 16px;
+  border-radius: 22px;
+  width: max-content;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.35);
+}
+
+.bulb-btn {
+  width: clamp(54px, 11vw, 72px);
+  height: clamp(54px, 11vw, 72px);
+  border-radius: 18px;
+  border: none;
+  font-size: 1.9rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.bulb-btn.lit {
+  background: radial-gradient(circle at 40% 35%, #fff9c4, #fbc02d);
+  box-shadow: 0 0 18px hsla(45, 98%, 58%, 0.75), 0 4px 0 #c49000;
+}
+.bulb-btn.dim {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+  opacity: 0.65;
+}
+.bulb-btn.hint-ring {
+  outline: 3px dashed #ffffff;
+}
+
+/* GAME 23: Tower of Tinsel (Tower of Hanoi) */
+.hanoi-stage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 680px;
+  width: 100%;
+  margin: 10px auto;
+}
+
+.hanoi-peg-zone {
+  background: var(--surface-cream-2);
+  border-radius: 20px;
+  padding: 18px 8px 12px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+.hanoi-peg-zone.selected {
+  border-color: var(--primary);
+  background: #ffffff;
+}
+.hanoi-rod {
+  position: absolute;
+  bottom: 12px;
+  width: 10px;
+  height: 165px;
+  background: var(--board-frame);
+  border-radius: 8px;
+  z-index: 1;
+}
+.hanoi-disc {
+  position: relative;
+  z-index: 2;
+  height: 24px;
+  border-radius: 999px;
+  margin-top: 3px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 3px 0 rgba(0, 0, 0, 0.22);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+/* GAME 24: Ice Mirror Laser Maze */
+.laser-wrap {
+  position: relative;
+  width: max-content;
+  margin: 0 auto;
+  background: var(--bg-deep);
+  padding: 12px;
+  border-radius: 22px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+}
+
+.laser-grid {
+  display: grid;
+  gap: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.laser-cell {
+  width: clamp(42px, 8.5vw, 58px);
+  height: clamp(42px, 8.5vw, 58px);
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: default;
+}
+.laser-cell.mirror-btn {
+  background: hsla(195, 88%, 62%, 0.24);
+  border: 2px solid hsla(195, 92%, 72%, 0.65);
+  cursor: pointer;
+}
+.laser-svg-overlay {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@media (max-width: 820px) {
+  .logic-layout {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -8126,6 +8550,2235 @@ html, body {
 })();
 
 /* ==========================================================================
+   GAME 16: Sleigh Jam (Rush Hour 6x6 Sliding Block Puzzle — 10 Verified Jams!)
+   ========================================================================== */
+(function () {
+  // Format per car: [id, len, dir ('H'|'V'), fixedCoord, startVarCoord, color]
+  const LEVELS = [
+    {
+      name: 'Snowplow Lane',
+      par: 5,
+      cars: [['X',2,'H',2,1,'#e53935'],['A',3,'V',4,2,'#1e88e5'],['B',2,'V',3,0,'#43a047'],['C',2,'H',5,4,'#fb8c00'],['D',2,'V',4,0,'#00acc1'],['E',2,'V',5,1,'#8d6e63'],['F',2,'H',4,1,'#f4511e'],['G',2,'H',1,0,'#00897b'],['H',3,'H',3,0,'#7cb342'],['I',2,'V',3,2,'#ffb300']]
+    },
+    {
+      name: 'Elf Cart Crossing',
+      par: 6,
+      cars: [['X',2,'H',2,0,'#e53935'],['A',3,'V',2,0,'#1e88e5'],['B',2,'H',5,2,'#43a047'],['C',2,'H',4,1,'#fb8c00'],['D',3,'H',4,3,'#00acc1'],['E',2,'H',3,1,'#8d6e63'],['F',2,'H',5,4,'#f4511e'],['G',2,'V',5,1,'#00897b']]
+    },
+    {
+      name: 'Candy Cane Bottleneck',
+      par: 7,
+      cars: [['X',2,'H',2,0,'#e53935'],['A',2,'V',4,4,'#1e88e5'],['B',2,'H',1,1,'#43a047'],['C',3,'H',1,3,'#fb8c00'],['D',3,'H',5,0,'#00acc1'],['E',2,'H',4,0,'#8d6e63'],['F',2,'H',3,3,'#f4511e'],['G',3,'V',2,2,'#00897b']]
+    },
+    {
+      name: 'Toy Truck Tangle',
+      par: 8,
+      cars: [['X',2,'H',2,1,'#e53935'],['A',3,'V',1,3,'#1e88e5'],['B',2,'H',1,4,'#43a047'],['C',2,'V',4,3,'#fb8c00'],['D',3,'V',0,0,'#00acc1'],['E',2,'H',4,2,'#8d6e63'],['F',2,'V',3,0,'#f4511e'],['G',2,'H',0,1,'#00897b'],['H',2,'V',3,2,'#7cb342']]
+    },
+    {
+      name: 'Loading Dock Gridlock',
+      par: 9,
+      cars: [['X',2,'H',2,1,'#e53935'],['A',2,'H',3,4,'#1e88e5'],['B',2,'H',5,3,'#43a047'],['C',2,'V',2,0,'#fb8c00'],['D',2,'H',3,2,'#00acc1'],['E',2,'H',5,0,'#8d6e63'],['F',2,'H',0,4,'#f4511e'],['G',3,'V',3,0,'#00897b'],['H',2,'V',5,4,'#7cb342']]
+    },
+    {
+      name: 'Reindeer Barn Rush',
+      par: 10,
+      cars: [['X',2,'H',2,1,'#e53935'],['A',2,'V',1,4,'#1e88e5'],['B',2,'V',5,4,'#43a047'],['C',2,'V',3,1,'#fb8c00'],['D',2,'H',3,4,'#00acc1'],['E',2,'V',4,4,'#8d6e63'],['F',2,'H',4,2,'#f4511e'],['G',3,'H',0,2,'#00897b'],['H',2,'V',1,0,'#7cb342']]
+    },
+    {
+      name: 'Tinsel Courtyard',
+      par: 11,
+      cars: [['X',2,'H',2,1,'#e53935'],['A',2,'H',1,4,'#1e88e5'],['B',2,'H',5,4,'#43a047'],['C',2,'V',4,3,'#fb8c00'],['D',2,'H',5,2,'#00acc1'],['E',2,'V',1,3,'#8d6e63'],['F',2,'V',0,1,'#f4511e'],['G',3,'V',3,0,'#00897b'],['H',2,'H',3,2,'#7cb342']]
+    },
+    {
+      name: 'Blizzard Express Jam',
+      par: 13,
+      cars: [['X',2,'H',2,0,'#e53935'],['A',2,'H',5,4,'#1e88e5'],['B',2,'H',0,2,'#43a047'],['C',2,'V',1,0,'#fb8c00'],['D',2,'H',5,1,'#00acc1'],['E',2,'V',5,2,'#8d6e63'],['F',2,'V',2,1,'#f4511e'],['G',3,'H',4,1,'#00897b'],['H',2,'V',5,0,'#7cb342'],['I',2,'V',4,0,'#ffb300'],['J',2,'V',4,2,'#546e7a']]
+    },
+    {
+      name: 'Midnight Plaza Lockup',
+      par: 14,
+      cars: [['X',2,'H',2,0,'#e53935'],['A',2,'V',5,2,'#1e88e5'],['B',3,'H',4,3,'#43a047'],['C',2,'V',3,2,'#fb8c00'],['D',2,'V',4,2,'#00acc1'],['E',3,'H',1,2,'#8d6e63'],['F',2,'H',5,4,'#f4511e'],['G',2,'V',2,2,'#00897b'],['H',3,'H',5,0,'#7cb342'],['I',2,'V',0,3,'#ffb300'],['J',2,'H',4,1,'#546e7a']]
+    },
+    {
+      name: 'Grandmaster North Pole Jam!',
+      par: 20,
+      cars: [['X',2,'H',2,0,'#e53935'],['A',2,'H',5,4,'#1e88e5'],['B',2,'V',1,0,'#43a047'],['C',2,'V',2,2,'#fb8c00'],['D',3,'H',4,1,'#00acc1'],['E',2,'H',1,3,'#8d6e63'],['F',2,'V',5,1,'#f4511e'],['G',2,'H',0,3,'#00897b'],['H',2,'V',2,0,'#7cb342'],['I',2,'V',4,3,'#ffb300'],['J',2,'H',3,0,'#546e63'],['K',2,'V',5,3,'#1e88e5']]
+    }
+  ];
+
+  function buildGrid(meta, coords) {
+    const g = Array.from({ length: 6 }, () => Array(6).fill(-1));
+    meta.forEach((m, idx) => {
+      const v = coords[idx];
+      for (let k = 0; k < m.len; k++) {
+        const r = m.dir === 'H' ? m.fixed : v + k;
+        const c = m.dir === 'H' ? v + k : m.fixed;
+        g[r][c] = idx;
+      }
+    });
+    return g;
+  }
+
+  function findNextBestSlide(meta, startCoords) {
+    const startKey = startCoords.join(',');
+    const queue = [{ coords: startCoords, firstMove: null }];
+    const seen = new Set([startKey]);
+
+    while (queue.length && seen.size < 3500) {
+      const cur = queue.shift();
+      if (cur.coords[0] === 4) return cur.firstMove;
+      const g = buildGrid(meta, cur.coords);
+
+      for (let idx = 0; idx < meta.length; idx++) {
+        const m = meta[idx];
+        const v = cur.coords[idx];
+
+        let s = 1;
+        while (v - s >= 0) {
+          const r = m.dir === 'H' ? m.fixed : v - s;
+          const c = m.dir === 'H' ? v - s : m.fixed;
+          if (g[r][c] !== -1) break;
+          const nxt = [...cur.coords];
+          nxt[idx] = v - s;
+          const k = nxt.join(',');
+          if (!seen.has(k)) {
+            seen.add(k);
+            queue.push({ coords: nxt, firstMove: cur.firstMove || { idx, to: v - s, delta: -s } });
+          }
+          s++;
+        }
+
+        s = 1;
+        while (v + m.len - 1 + s < 6) {
+          const r = m.dir === 'H' ? m.fixed : v + m.len - 1 + s;
+          const c = m.dir === 'H' ? v + m.len - 1 + s : m.fixed;
+          if (g[r][c] !== -1) break;
+          const nxt = [...cur.coords];
+          nxt[idx] = v + s;
+          const k = nxt.join(',');
+          if (!seen.has(k)) {
+            seen.add(k);
+            queue.push({ coords: nxt, firstMove: cur.firstMove || { idx, to: v + s, delta: s } });
+          }
+          s++;
+        }
+      }
+    }
+    return null;
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['sleigh-jam'] = {
+    id: 'sleigh-jam',
+    mount(container, store) {
+      let lvlIdx = store.getActiveProfile().ageTier === 'challenger' ? 4 : 0;
+      let meta = [];
+      let coords = [];
+      let history = [];
+      let selIdx = 0;
+      let moves = 0;
+      let won = false;
+      let hintMsg = '';
+
+      function loadLevel(i) {
+        lvlIdx = ((i % LEVELS.length) + LEVELS.length) % LEVELS.length;
+        const lv = LEVELS[lvlIdx];
+        meta = lv.cars.map(([id, len, dir, fixed, startV, color]) => ({ id, len, dir, fixed, color }));
+        coords = lv.cars.map(c => c[4]);
+        history = [];
+        selIdx = 0;
+        moves = 0;
+        won = false;
+        hintMsg = 'Tap or swipe any vehicle along its lane to clear the EXIT path on Row 3!';
+        render();
+      }
+
+      function canSlideTo(idx, targetVar) {
+        const m = meta[idx];
+        if (targetVar < 0 || targetVar + m.len > 6) return false;
+        const curV = coords[idx];
+        if (targetVar === curV) return false;
+        const g = buildGrid(meta, coords);
+        const step = targetVar > curV ? 1 : -1;
+        for (let v = curV + step; step > 0 ? v <= targetVar : v >= targetVar; v += step) {
+          const checkPos = step > 0 ? v + m.len - 1 : v;
+          const r = m.dir === 'H' ? m.fixed : checkPos;
+          const c = m.dir === 'H' ? checkPos : m.fixed;
+          if (g[r][c] !== -1 && g[r][c] !== idx) return false;
+        }
+        return true;
+      }
+
+      function slideCar(idx, targetVar) {
+        if (won || !canSlideTo(idx, targetVar)) {
+          if (!won) window.ArcadeSFX.wrong();
+          return;
+        }
+        history.push([...coords]);
+        coords[idx] = targetVar;
+        selIdx = idx;
+        moves++;
+        hintMsg = '';
+        window.ArcadeSFX.flip();
+
+        if (coords[0] === 4) {
+          won = true;
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(85);
+          const lv = LEVELS[lvlIdx];
+          const parBonus = moves <= lv.par ? 45 : 15;
+          store.awardPoints(store.getActiveProfile().id, 95 + lvlIdx * 10 + parBonus, { gameId: 'sleigh-jam', won: true });
+        }
+        render();
+      }
+
+      function render() {
+        const lv = LEVELS[lvlIdx];
+        const season = store.getSeason();
+        const heroIcon = season === 'christmas' ? '🛷' : '🚀';
+        const selM = meta[selIdx];
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <button id="sj-prev" class="btn btn-cream btn-sm">◀ Prev</button>
+            <span class="hud-badge">Jam ${lvlIdx + 1}/${LEVELS.length}: ${lv.name} (Par ${lv.par})</span>
+            <button id="sj-next" class="btn btn-cream btn-sm">Next ▶</button>
+            <button id="sj-undo" class="btn btn-cream btn-sm" ${!history.length || won ? 'disabled' : ''}>↩️ Undo</button>
+            <button id="sj-hint" class="btn btn-cream btn-sm" ${won ? 'disabled' : ''}>💡 Hint</button>
+            <button id="sj-reset" class="btn btn-secondary btn-sm">Restart</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:space-around;">
+            <div class="hud-stat">🛷 Selected: <span class="hud-badge">${selM.id === 'X' ? heroIcon + ' Hero' : 'Truck ' + selM.id}</span></div>
+            <div class="hud-stat">👆 Slides: <span class="hud-badge">${moves} (Par ${lv.par})</span></div>
+          </div>
+
+          ${hintMsg ? `<div style="text-align:center; font-size:0.88rem; font-weight:800; color:var(--ink-body);">${hintMsg}</div>` : ''}
+
+          <div class="jam-stage">
+            ${won ? `
+              <div style="text-align:center;">
+                <div style="font-weight:900; font-size:1.25rem; margin-bottom:8px;">🎉 PATH CLEARED in ${moves} slides!</div>
+                <button id="sj-adv" class="btn btn-gold btn-lg">Next Traffic Jam ▶</button>
+              </div>
+            ` : `
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span style="font-size:0.84rem; font-weight:800;">Nudge ${selM.id === 'X' ? heroIcon : selM.id}:</span>
+                <button id="sj-back" class="btn btn-primary btn-sm" ${!canSlideTo(selIdx, coords[selIdx] - 1) ? 'disabled' : ''}>
+                  ${selM.dir === 'H' ? '◀ Left' : '▲ Up'}
+                </button>
+                <button id="sj-fwd" class="btn btn-primary btn-sm" ${!canSlideTo(selIdx, coords[selIdx] + 1) ? 'disabled' : ''}>
+                  ${selM.dir === 'H' ? 'Right ▶' : 'Down ▼'}
+                </button>
+              </div>
+            `}
+
+            <div class="jam-lot-frame">
+              <div class="jam-exit-sign">EXIT ▶</div>
+              <div class="jam-grid" id="jam-grid">
+                ${Array.from({ length: 36 }, (_, k) => {
+                  const r = Math.floor(k / 6), c = k % 6;
+                  return `<div class="jam-bg-cell" data-cell="${r}_${c}"></div>`;
+                }).join('')}
+
+                ${meta.map((m, idx) => {
+                  const v = coords[idx];
+                  const r = m.dir === 'H' ? m.fixed : v;
+                  const c = m.dir === 'H' ? v : m.fixed;
+                  const wExpr = m.dir === 'H'
+                    ? `calc(var(--jam-cell) * ${m.len} + ${(m.len - 1) * 5}px)`
+                    : `var(--jam-cell)`;
+                  const hExpr = m.dir === 'V'
+                    ? `calc(var(--jam-cell) * ${m.len} + ${(m.len - 1) * 5}px)`
+                    : `var(--jam-cell)`;
+                  const leftExpr = `calc((var(--jam-cell) + 5px) * ${c})`;
+                  const topExpr = `calc((var(--jam-cell) + 5px) * ${r})`;
+                  const label = m.id === 'X' ? `${heroIcon}▶` : m.id;
+                  return `
+                    <button class="jam-car ${selIdx === idx ? 'selected' : ''}" data-car="${idx}"
+                      style="left:${leftExpr}; top:${topExpr}; width:${wExpr}; height:${hExpr}; background:${m.color};">
+                      ${label}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.querySelector('#sj-prev').onclick = () => { window.ArcadeSFX.tap(); loadLevel(lvlIdx - 1); };
+        container.querySelector('#sj-next').onclick = () => { window.ArcadeSFX.tap(); loadLevel(lvlIdx + 1); };
+        container.querySelector('#sj-reset').onclick = () => { window.ArcadeSFX.tap(); loadLevel(lvlIdx); };
+        container.querySelector('#sj-undo').onclick = () => {
+          if (!history.length) return;
+          window.ArcadeSFX.tap();
+          coords = history.pop();
+          moves = Math.max(0, moves - 1);
+          render();
+        };
+        container.querySelector('#sj-hint').onclick = () => {
+          const mv = findNextBestSlide(meta, coords);
+          if (mv) {
+            window.ArcadeSFX.tap();
+            selIdx = mv.idx;
+            const m = meta[mv.idx];
+            const dirWord = m.dir === 'H' ? (mv.delta > 0 ? 'RIGHT ▶' : 'LEFT ◀') : (mv.delta > 0 ? 'DOWN ▼' : 'UP ▲');
+            hintMsg = `💡 Smart Jam Hint: Slide ${m.id === 'X' ? heroIcon + ' Hero' : 'Vehicle ' + m.id} ${Math.abs(mv.delta)} space${Math.abs(mv.delta) > 1 ? 's' : ''} ${dirWord}!`;
+            render();
+          }
+        };
+        const adv = container.querySelector('#sj-adv');
+        if (adv) adv.onclick = () => { window.ArcadeSFX.tap(); loadLevel(lvlIdx + 1); };
+
+        const bk = container.querySelector('#sj-back');
+        if (bk) bk.onclick = () => slideCar(selIdx, coords[selIdx] - 1);
+        const fw = container.querySelector('#sj-fwd');
+        if (fw) fw.onclick = () => slideCar(selIdx, coords[selIdx] + 1);
+
+        // Tap background square along selected vehicle's lane to slide straight there!
+        container.querySelectorAll('.jam-bg-cell').forEach(cell => {
+          cell.onclick = () => {
+            const [r, c] = cell.dataset.cell.split('_').map(Number);
+            const m = meta[selIdx];
+            if (m.dir === 'H' && r === m.fixed) {
+              const targetV = c > coords[selIdx] ? c - m.len + 1 : c;
+              slideCar(selIdx, targetV);
+            } else if (m.dir === 'V' && c === m.fixed) {
+              const targetV = r > coords[selIdx] ? r - m.len + 1 : r;
+              slideCar(selIdx, targetV);
+            }
+          };
+        });
+
+        // Tap or swipe directly on any vehicle!
+        container.querySelectorAll('.jam-car').forEach(carBtn => {
+          const idx = Number(carBtn.dataset.car);
+          let sx = 0, sy = 0;
+          carBtn.onclick = () => {
+            window.ArcadeSFX.tap();
+            selIdx = idx;
+            render();
+          };
+          carBtn.addEventListener('touchstart', (e) => {
+            if (!e.touches.length) return;
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+          }, { passive: true });
+          carBtn.addEventListener('touchend', (e) => {
+            if (!e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - sx;
+            const dy = e.changedTouches[0].clientY - sy;
+            const m = meta[idx];
+            if (m.dir === 'H' && Math.abs(dx) > 22) {
+              const steps = Math.max(1, Math.round(Math.abs(dx) / 52));
+              const sign = dx > 0 ? 1 : -1;
+              for (let s = steps; s >= 1; s--) {
+                if (canSlideTo(idx, coords[idx] + sign * s)) {
+                  slideCar(idx, coords[idx] + sign * s);
+                  break;
+                }
+              }
+            } else if (m.dir === 'V' && Math.abs(dy) > 22) {
+              const steps = Math.max(1, Math.round(Math.abs(dy) / 52));
+              const sign = dy > 0 ? 1 : -1;
+              for (let s = steps; s >= 1; s--) {
+                if (canSlideTo(idx, coords[idx] + sign * s)) {
+                  slideCar(idx, coords[idx] + sign * s);
+                  break;
+                }
+              }
+            }
+          }, { passive: true });
+        });
+      }
+
+      loadLevel(lvlIdx);
+      return { destroy() {} };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 17: North Pole / Starlight Logic Grids (Einstein's Riddle Deduction!)
+   ========================================================================== */
+(function () {
+  const PUZZLES = [
+    {
+      tier: 'explorer',
+      title: 'The Three Elf Wrappers',
+      rows: ['🧝 Pip', '🧝‍♀️ Fizz', '🧝‍♂️ Tock'],
+      cols: ['🚂 Train', '🔭 Scope', '⛸️ Skates'],
+      solution: [1, 2, 0], // Pip->Scope(1), Fizz->Skates(2), Tock->Train(0)
+      clues: [
+        'Tock loves locomotives, so he wrapped the Wooden Train!',
+        'Pip did NOT wrap the Ice Skates.',
+        'Each elf wrapped a completely different gift.'
+      ]
+    },
+    {
+      tier: 'explorer',
+      title: 'Reindeer Snack Time',
+      rows: ['🦌 Dasher', '🦌 Comet', '🦌 Vixen'],
+      cols: ['🥕 Carrots', '🍎 Apples', '🌾 Oats'],
+      solution: [2, 0, 1], // Dasher->Oats, Comet->Carrots, Vixen->Apples
+      clues: [
+        'Neither Dasher nor Vixen ate the Carrots.',
+        'Vixen loves crisp red fruit—she picked the Apples!',
+        'The remaining snack belongs to Dasher.'
+      ]
+    },
+    {
+      tier: 'explorer',
+      title: 'Midnight Party Hats',
+      rows: ['🐧 Nolan', '🦄 Abby', '🦊 Leo'],
+      cols: ['👑 Gold Crown', '🎩 Top Hat', '🌟 Star Band'],
+      solution: [1, 2, 0], // Nolan->Top Hat, Abby->Star Band, Leo->Gold Crown
+      clues: [
+        'Abby chose the glowing Star Band for midnight.',
+        'Nolan did NOT wear the Gold Crown.',
+        'Everyone wore a different party hat!'
+      ]
+    },
+    {
+      tier: 'challenger',
+      title: 'Four Workshop Inventors',
+      rows: ['🧝 Pippa', '🧝 Milo', '🧝 Zara', '🧝 Bram'],
+      cols: ['🤖 Robot', '🛷 Jet-Sled', '🔮 Globe', '🪗 Music Box'],
+      solution: [2, 3, 1, 0], // Pippa->Globe(2), Milo->Music Box(3), Zara->Jet-Sled(1), Bram->Robot(0)
+      clues: [
+        'Zara tests fast outdoor vehicles, so she built the Jet-Sled.',
+        'Neither Pippa nor Milo built the walking Robot.',
+        'Milo tuned brass chimes all morning for his Music Box.',
+        'Each inventor created exactly one marvel!'
+      ]
+    },
+    {
+      tier: 'challenger',
+      title: 'Starlight Gala Fireworks',
+      rows: ['🚀 Tube A', '🚀 Tube B', '🚀 Tube C', '🚀 Tube D'],
+      cols: ['🥇 Gold', '🩵 Cyan', '🪸 Coral', '🤍 Silver'],
+      solution: [3, 0, 2, 1], // A->Silver(3), B->Gold(0), C->Coral(2), D->Cyan(1)
+      clues: [
+        'Tube B launches the bright Gold burst.',
+        'Tube A launches neither Cyan nor Coral.',
+        'Tube D was loaded with copper-barium Cyan stars!',
+        'Every launch tube holds a distinct color.'
+      ]
+    },
+    {
+      tier: 'challenger',
+      title: 'The Great Hot Cocoa Mystery',
+      rows: ['🐻‍❄️ Barnaby', '🦉 Clara', '🦊 Astrid', '🐶 Dash'],
+      cols: ['🍬 Peppermint', '🍂 Cinnamon', '🧡 Caramel', '🍫 Double Choc'],
+      solution: [1, 0, 3, 2], // Barnaby->Cinnamon(1), Clara->Peppermint(0), Astrid->Double Choc(3), Dash->Caramel(2)
+      clues: [
+        'Astrid ordered the richest mug: Double Chocolate!',
+        'Neither Barnaby nor Dash likes cool Peppermint in their cocoa.',
+        'Barnaby stirred a fragrant Cinnamon stick into his mug.',
+        'Each friend drank a different cocoa flavor.'
+      ]
+    }
+  ];
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['logic-grid'] = {
+    id: 'logic-grid',
+    mount(container, store) {
+      let idx = store.getActiveProfile().ageTier === 'challenger' ? 3 : 0;
+      let autoX = true;
+      let grid = []; // 0 empty, 1 no (X), 2 yes (✓)
+      let won = false;
+      let feedback = '';
+
+      function loadPuzzle(i) {
+        idx = ((i % PUZZLES.length) + PUZZLES.length) % PUZZLES.length;
+        const n = PUZZLES[idx].rows.length;
+        grid = Array.from({ length: n }, () => Array(n).fill(0));
+        won = false;
+        feedback = 'Tap a box once for ✕ (No), twice for ✓ (Yes!), three times to clear.';
+        render();
+      }
+
+      function toggleCell(r, c) {
+        if (won) return;
+        const puz = PUZZLES[idx];
+        const n = puz.rows.length;
+        window.ArcadeSFX.tap();
+        const nextVal = (grid[r][c] + 1) % 3;
+        grid[r][c] = nextVal;
+
+        if (nextVal === 2 && autoX) {
+          for (let k = 0; k < n; k++) {
+            if (k !== c && grid[r][k] === 0) grid[r][k] = 1;
+            if (k !== r && grid[k][c] === 0) grid[k][c] = 1;
+          }
+        }
+        checkSolved();
+        render();
+      }
+
+      function checkSolved() {
+        const puz = PUZZLES[idx];
+        const n = puz.rows.length;
+        for (let r = 0; r < n; r++) {
+          const yesCols = [];
+          for (let c = 0; c < n; c++) if (grid[r][c] === 2) yesCols.push(c);
+          if (yesCols.length !== 1 || yesCols[0] !== puz.solution[r]) return;
+        }
+        won = true;
+        window.ArcadeSFX.win();
+        window.ArcadeFX.celebrate(80);
+        const pts = puz.tier === 'challenger' ? 155 : 110;
+        store.awardPoints(store.getActiveProfile().id, pts, { gameId: 'logic-grid', won: true });
+        feedback = '🏆 Elementary, my dear Detective! Every single match is 100% deduced!';
+      }
+
+      function giveHint() {
+        if (won) return;
+        const puz = PUZZLES[idx];
+        const n = puz.rows.length;
+        for (let r = 0; r < n; r++) {
+          const ansC = puz.solution[r];
+          if (grid[r][ansC] !== 2) {
+            window.ArcadeSFX.correct(2);
+            grid[r][ansC] = 2;
+            if (autoX) {
+              for (let k = 0; k < n; k++) {
+                if (k !== ansC) grid[r][k] = 1;
+                if (k !== r) grid[k][ansC] = 1;
+              }
+            }
+            feedback = `💡 Deductive Hint: ${puz.rows[r]} matches with ${puz.cols[ansC]}!`;
+            checkSolved();
+            render();
+            return;
+          }
+        }
+      }
+
+      function render() {
+        const puz = PUZZLES[idx];
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <button id="lg-prev" class="btn btn-cream btn-sm">◀ Prev Mystery</button>
+            <span class="hud-badge">Grid ${idx + 1}/${PUZZLES.length}: ${puz.title} (${puz.rows.length}×${puz.cols.length})</span>
+            <button id="lg-next" class="btn btn-cream btn-sm">Next ▶</button>
+            <button id="lg-autox" class="btn ${autoX ? 'btn-gold' : 'btn-cream'} btn-sm">Auto-✕ ${autoX ? 'ON' : 'OFF'}</button>
+            <button id="lg-speak" class="btn btn-cream btn-sm">🔊 Read Clues</button>
+            <button id="lg-hint" class="btn btn-cream btn-sm" ${won ? 'disabled' : ''}>💡 Hint</button>
+          </div>
+
+          <div style="text-align:center; font-weight:800; font-size:0.9rem; color:var(--ink-body);">${feedback}</div>
+
+          <div class="logic-layout">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${puz.clues.map((cl, i) => `
+                <div class="q-box" style="padding:12px 14px; font-weight:800;">
+                  🔍 Clue #${i + 1}: ${cl}
+                </div>
+              `).join('')}
+              ${won ? `<button id="lg-adv" class="btn btn-gold btn-lg">Solve Next Logic Grid ▶</button>` : ''}
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table class="logic-table">
+                <thead>
+                  <tr>
+                    <th></th>
+                    ${puz.cols.map(c => `<th>${c}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${puz.rows.map((rName, r) => `
+                    <tr>
+                      <th style="text-align:right;">${rName}</th>
+                      ${puz.cols.map((_, c) => {
+                        const v = grid[r][c];
+                        const cls = v === 2 ? 'st-yes' : v === 1 ? 'st-no' : '';
+                        const sym = v === 2 ? '✓' : v === 1 ? '✕' : '';
+                        return `<td><button class="logic-cell-btn ${cls}" data-rc="${r}_${c}">${sym}</button></td>`;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        container.querySelector('#lg-prev').onclick = () => { window.ArcadeSFX.stopSpeak(); window.ArcadeSFX.tap(); loadPuzzle(idx - 1); };
+        container.querySelector('#lg-next').onclick = () => { window.ArcadeSFX.stopSpeak(); window.ArcadeSFX.tap(); loadPuzzle(idx + 1); };
+        container.querySelector('#lg-autox').onclick = () => { window.ArcadeSFX.tap(); autoX = !autoX; render(); };
+        container.querySelector('#lg-speak').onclick = () => {
+          window.ArcadeSFX.speak(`${puz.title}. ${puz.clues.join(' ')}`);
+        };
+        container.querySelector('#lg-hint').onclick = giveHint;
+        const adv = container.querySelector('#lg-adv');
+        if (adv) adv.onclick = () => { window.ArcadeSFX.tap(); loadPuzzle(idx + 1); };
+
+        container.querySelectorAll('.logic-cell-btn').forEach(b => {
+          b.onclick = () => {
+            const [r, c] = b.dataset.rc.split('_').map(Number);
+            toggleCell(r, c);
+          };
+        });
+      }
+
+      loadPuzzle(idx);
+      return {
+        destroy() {
+          window.ArcadeSFX.stopSpeak();
+        }
+      };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 18: Starlight Nonograms (Picross Pixel Art Logic — 5x5 to 8x8!)
+   ========================================================================== */
+(function () {
+  const GRIDS = [
+    {
+      name: 'Holiday Heart (5×5)',
+      icon: '❤️',
+      rows: [
+        '01010',
+        '11111',
+        '11111',
+        '01110',
+        '00100'
+      ]
+    },
+    {
+      name: 'Evergreen Pine (5×5)',
+      icon: '🌲',
+      rows: [
+        '00100',
+        '01110',
+        '11111',
+        '00100',
+        '01110'
+      ]
+    },
+    {
+      name: 'Midnight Crown (5×5)',
+      icon: '👑',
+      rows: [
+        '10101',
+        '11111',
+        '11111',
+        '01110',
+        '01110'
+      ]
+    },
+    {
+      name: 'Wrapped Gift (6×6)',
+      icon: '🎁',
+      rows: [
+        '010010',
+        '111111',
+        '101101',
+        '111111',
+        '101101',
+        '111111'
+      ]
+    },
+    {
+      name: 'Jolly Snowman (7×7)',
+      icon: '⛄',
+      rows: [
+        '0011100',
+        '0011100',
+        '0111110',
+        '0011100',
+        '0110110',
+        '1111111',
+        '0111110'
+      ]
+    },
+    {
+      name: 'Starlight Rocket (7×7)',
+      icon: '🚀',
+      rows: [
+        '0001000',
+        '0011100',
+        '0010100',
+        '0111110',
+        '0111110',
+        '1101011',
+        '1001001'
+      ]
+    },
+    {
+      name: 'Sleigh Bell (7×7)',
+      icon: '🔔',
+      rows: [
+        '0011100',
+        '0111110',
+        '0110110',
+        '0111110',
+        '1111111',
+        '0001000',
+        '0011100'
+      ]
+    },
+    {
+      name: 'Grand Ice Castle (8×8)',
+      icon: '🏰',
+      rows: [
+        '10100101',
+        '11100111',
+        '11111111',
+        '01111110',
+        '01011010',
+        '01111110',
+        '11100111',
+        '11100111'
+      ]
+    }
+  ];
+
+  function runsOf(bits) {
+    const out = [];
+    let cur = 0;
+    for (const b of bits) {
+      if (b === 1) cur++;
+      else if (cur > 0) { out.push(cur); cur = 0; }
+    }
+    if (cur > 0) out.push(cur);
+    return out.length ? out : [0];
+  }
+
+  function arraysEqual(a, b) {
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['nonograms'] = {
+    id: 'nonograms',
+    mount(container, store) {
+      let idx = store.getActiveProfile().ageTier === 'challenger' ? 4 : 0;
+      let tool = 'fill'; // 'fill' | 'cross'
+      let board = []; // 0 empty, 1 filled, 2 crossed
+      let won = false;
+
+      function loadGrid(i) {
+        idx = ((i % GRIDS.length) + GRIDS.length) % GRIDS.length;
+        const n = GRIDS[idx].rows.length;
+        board = Array.from({ length: n }, () => Array(n).fill(0));
+        won = false;
+        render();
+      }
+
+      function isSolved() {
+        const g = GRIDS[idx];
+        const n = g.rows.length;
+        // Accept any board whose row & col run-lengths match every single clue (handles symmetric variations fairly!)
+        for (let r = 0; r < n; r++) {
+          const targetRuns = runsOf(g.rows[r].split('').map(Number));
+          const curRuns = runsOf(board[r].map(v => (v === 1 ? 1 : 0)));
+          if (!arraysEqual(targetRuns, curRuns)) return false;
+        }
+        for (let c = 0; c < n; c++) {
+          const targetCol = g.rows.map(row => Number(row[c]));
+          const curCol = board.map(row => (row[c] === 1 ? 1 : 0));
+          if (!arraysEqual(runsOf(targetCol), runsOf(curCol))) return false;
+        }
+        return true;
+      }
+
+      function tapCell(r, c) {
+        if (won) return;
+        window.ArcadeSFX.tap();
+        if (tool === 'fill') {
+          board[r][c] = board[r][c] === 1 ? 0 : 1;
+        } else {
+          board[r][c] = board[r][c] === 2 ? 0 : 2;
+        }
+
+        if (isSolved()) {
+          won = true;
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(85);
+          const n = GRIDS[idx].rows.length;
+          const pts = n >= 8 ? 190 : n >= 7 ? 150 : 105;
+          store.awardPoints(store.getActiveProfile().id, pts, { gameId: 'nonograms', won: true });
+        }
+        render();
+      }
+
+      function revealHint() {
+        if (won) return;
+        const g = GRIDS[idx];
+        const n = g.rows.length;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            const want = Number(g.rows[r][c]);
+            if (want === 1 && board[r][c] !== 1) {
+              board[r][c] = 1;
+              window.ArcadeSFX.correct(2);
+              if (isSolved()) {
+                won = true;
+                window.ArcadeSFX.win();
+                store.awardPoints(store.getActiveProfile().id, 95, { gameId: 'nonograms', won: true });
+              }
+              render();
+              return;
+            }
+          }
+        }
+      }
+
+      function render() {
+        const g = GRIDS[idx];
+        const n = g.rows.length;
+        const rowClues = g.rows.map(r => runsOf(r.split('').map(Number)));
+        const colClues = Array.from({ length: n }, (_, c) => runsOf(g.rows.map(r => Number(r[c]))));
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <button id="nn-prev" class="btn btn-cream btn-sm">◀ Prev</button>
+            <span class="hud-badge">Puzzle ${idx + 1}/${GRIDS.length}: ${n}×${n}</span>
+            <button id="nn-next" class="btn btn-cream btn-sm">Next ▶</button>
+            <div class="seg-group">
+              <button id="nn-fill" class="seg-btn ${tool === 'fill' ? 'active' : ''}">🎨 Fill Square</button>
+              <button id="nn-cross" class="seg-btn ${tool === 'cross' ? 'active' : ''}">✕ Mark Empty</button>
+            </div>
+            <button id="nn-hint" class="btn btn-cream btn-sm" ${won ? 'disabled' : ''}>💡 Hint</button>
+            <button id="nn-reset" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+
+          <div style="text-align:center; font-weight:800; font-size:0.9rem; color:var(--ink-body);">
+            ${won
+              ? `🎉 Picture Revealed: ${g.icon} ${g.name}!`
+              : 'Numbers tell you the exact lengths of connected filled blocks in that row or column!'}
+          </div>
+
+          ${won ? `<div style="text-align:center;"><button id="nn-adv" class="btn btn-gold btn-lg">Next Nonogram ▶</button></div>` : ''}
+
+          <div style="overflow-x:auto;">
+            <table class="nono-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  ${colClues.map((cl, c) => {
+                    const curCol = runsOf(board.map(r => (r[c] === 1 ? 1 : 0)));
+                    const ok = arraysEqual(cl, curCol);
+                    return `<th class="nono-clue col ${ok ? 'done' : ''}">${cl.join('<br/>')}</th>`;
+                  }).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${board.map((row, r) => {
+                  const cl = rowClues[r];
+                  const curRow = runsOf(row.map(v => (v === 1 ? 1 : 0)));
+                  const ok = arraysEqual(cl, curRow);
+                  return `
+                    <tr>
+                      <th class="nono-clue ${ok ? 'done' : ''}">${cl.join(' ')}</th>
+                      ${row.map((v, c) => {
+                        const cls = v === 1 ? 'filled' : v === 2 ? 'crossed' : '';
+                        return `<td><button class="nono-cell ${cls}" data-rc="${r}_${c}">${v === 2 ? '✕' : ''}</button></td>`;
+                      }).join('')}
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        container.querySelector('#nn-prev').onclick = () => { window.ArcadeSFX.tap(); loadGrid(idx - 1); };
+        container.querySelector('#nn-next').onclick = () => { window.ArcadeSFX.tap(); loadGrid(idx + 1); };
+        container.querySelector('#nn-fill').onclick = () => { window.ArcadeSFX.tap(); tool = 'fill'; render(); };
+        container.querySelector('#nn-cross').onclick = () => { window.ArcadeSFX.tap(); tool = 'cross'; render(); };
+        container.querySelector('#nn-hint').onclick = revealHint;
+        container.querySelector('#nn-reset').onclick = () => { window.ArcadeSFX.tap(); loadGrid(idx); };
+        const adv = container.querySelector('#nn-adv');
+        if (adv) adv.onclick = () => { window.ArcadeSFX.tap(); loadGrid(idx + 1); };
+
+        container.querySelectorAll('.nono-cell').forEach(b => {
+          b.onclick = () => {
+            const [r, c] = b.dataset.rc.split('_').map(Number);
+            tapCell(r, c);
+          };
+        });
+      }
+
+      loadGrid(idx);
+      return { destroy() {} };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 19: Ornament Codebreaker (Mastermind Deductive Logic — 3 Difficulty Tiers!)
+   ========================================================================== */
+(function () {
+  const PALETTES = {
+    christmas: ['🔴', '🟢', '🟡', '🔵', '⚪', '🟠', '🎁'],
+    newyear: ['🌟', '💎', '🔥', '🍀', '🪩', '🚀', '👑']
+  };
+
+  function evaluateSecret(guess, secret) {
+    let exact = 0;
+    const remG = [];
+    const remS = [];
+    for (let i = 0; i < secret.length; i++) {
+      if (guess[i] === secret[i]) exact++;
+      else {
+        remG.push(guess[i]);
+        remS.push(secret[i]);
+      }
+    }
+    let misplaced = 0;
+    for (const g of remG) {
+      const idx = remS.indexOf(g);
+      if (idx >= 0) {
+        misplaced++;
+        remS.splice(idx, 1);
+      }
+    }
+    return { exact, misplaced };
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['codebreaker'] = {
+    id: 'codebreaker',
+    mount(container, store) {
+      let tier = store.getActiveProfile().ageTier === 'challenger' ? 'challenger' : 'explorer'; // explorer | challenger | master
+      const maxTurns = 8;
+      let secret = [];
+      let history = [];
+      let draft = [];
+      let activeSlot = 0;
+      let state = 'playing'; // playing | won | lost
+      let msg = '';
+
+      function getConfig() {
+        if (tier === 'explorer') return { slots: 4, colors: 5, allowDup: false, pts: 105 };
+        if (tier === 'challenger') return { slots: 4, colors: 6, allowDup: true, pts: 150 };
+        return { slots: 5, colors: 7, allowDup: true, pts: 210 };
+      }
+
+      function startPuzzle() {
+        const cfg = getConfig();
+        const pool = [...Array(cfg.colors).keys()];
+        secret = [];
+        if (!cfg.allowDup) {
+          pool.sort(() => Math.random() - 0.5);
+          secret = pool.slice(0, cfg.slots);
+        } else {
+          for (let i = 0; i < cfg.slots; i++) {
+            secret.push(Math.floor(Math.random() * cfg.colors));
+          }
+        }
+        history = [];
+        draft = Array(cfg.slots).fill(null);
+        activeSlot = 0;
+        state = 'playing';
+        msg = cfg.allowDup
+          ? `Crack the ${cfg.slots}-peg code! (Duplicates ARE allowed • 🎯 = Right Spot, 🔄 = Wrong Spot)`
+          : `Crack the ${cfg.slots}-peg code! (No duplicate colors • 🎯 = Right Spot, 🔄 = Wrong Spot)`;
+        render();
+      }
+
+      function pickColor(colorIdx) {
+        if (state !== 'playing') return;
+        window.ArcadeSFX.tap();
+        draft[activeSlot] = colorIdx;
+        const cfg = getConfig();
+        const nextEmpty = draft.findIndex((v, i) => i > activeSlot && v === null);
+        if (nextEmpty >= 0) activeSlot = nextEmpty;
+        else if (activeSlot < cfg.slots - 1) activeSlot++;
+        render();
+      }
+
+      function submitGuess() {
+        if (state !== 'playing' || draft.some(x => x === null)) {
+          window.ArcadeSFX.wrong();
+          msg = 'Fill every slot in the row before testing your code!';
+          render();
+          return;
+        }
+        const cfg = getConfig();
+        const fb = evaluateSecret(draft, secret);
+        history.push({ guess: [...draft], fb });
+
+        if (fb.exact === cfg.slots) {
+          state = 'won';
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(85);
+          const speedBonus = (maxTurns - history.length) * 12;
+          store.awardPoints(store.getActiveProfile().id, cfg.pts + speedBonus, { gameId: 'codebreaker', won: true });
+          msg = `🏆 CODE CRACKED in ${history.length} ${history.length === 1 ? 'try' : 'tries'}! Mastermind!`;
+        } else if (history.length >= maxTurns) {
+          state = 'lost';
+          window.ArcadeSFX.wrong();
+          store.awardPoints(store.getActiveProfile().id, 35, { gameId: 'codebreaker', won: false });
+          msg = 'Out of attempts! Check out the secret vault code below!';
+        } else {
+          window.ArcadeSFX.correct(fb.exact + 1);
+          draft = Array(cfg.slots).fill(null);
+          activeSlot = 0;
+          msg = `🎯 ${fb.exact} Exact Spot • 🔄 ${fb.misplaced} Right Symbol, Wrong Spot`;
+        }
+        render();
+      }
+
+      function giveHint() {
+        if (state !== 'playing') return;
+        window.ArcadeSFX.tap();
+        draft[0] = secret[0];
+        activeSlot = 1;
+        msg = '💡 Vault Hint: Slot #1 has been locked to the exact secret symbol!';
+        render();
+      }
+
+      function render() {
+        const cfg = getConfig();
+        const icons = PALETTES[store.getSeason()];
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button data-t="explorer" class="seg-btn cb-tier ${tier === 'explorer' ? 'active' : ''}">Junior (4, No Dupes)</button>
+              <button data-t="challenger" class="seg-btn cb-tier ${tier === 'challenger' ? 'active' : ''}">Classic (4, Dupes)</button>
+              <button data-t="master" class="seg-btn cb-tier ${tier === 'master' ? 'active' : ''}">Mastermind (5 Pegs!)</button>
+            </div>
+            <button id="cbk-hint" class="btn btn-cream btn-sm" ${state !== 'playing' ? 'disabled' : ''}>💡 Hint</button>
+            <button id="cbk-new" class="btn btn-secondary btn-sm">New Vault</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:center; text-align:center;">
+            <div class="hud-stat">${msg}</div>
+          </div>
+
+          <div class="cb-decoder">
+            ${history.map((row, idx) => `
+              <div class="cb-row">
+                <span style="font-weight:900; width:22px; opacity:0.55;">#${idx + 1}</span>
+                ${row.guess.map(cIdx => `<div class="cb-peg" style="border-style:solid;">${icons[cIdx]}</div>`).join('')}
+                <div class="cb-pegs-feedback">
+                  <span>🎯 ${row.fb.exact}</span>
+                  <span style="margin-left:8px;">🔄 ${row.fb.misplaced}</span>
+                </div>
+              </div>
+            `).join('')}
+
+            ${state === 'playing' ? `
+              <div class="cb-row active-row">
+                <span style="font-weight:900; width:22px;">#${history.length + 1}</span>
+                ${draft.map((cIdx, sIdx) => `
+                  <button class="cb-peg" data-slot="${sIdx}" style="${activeSlot === sIdx ? 'outline:3px solid var(--gold); border-style:solid;' : ''}">
+                    ${cIdx !== null ? icons[cIdx] : ''}
+                  </button>
+                `).join('')}
+                <button id="cbk-check" class="btn btn-primary btn-sm">Test Code ✓</button>
+              </div>
+            ` : `
+              <div class="cb-row" style="background:var(--gold); color:var(--gold-fg);">
+                <span style="font-weight:900;">Secret:</span>
+                ${secret.map(cIdx => `<div class="cb-peg" style="background:#fff; border-style:solid;">${icons[cIdx]}</div>`).join('')}
+                <button id="cbk-again" class="btn btn-primary btn-sm">Crack Next Vault ▶</button>
+              </div>
+            `}
+
+            ${state === 'playing' ? `
+              <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+                ${Array.from({ length: cfg.colors }, (_, cIdx) => `
+                  <button class="btn btn-cream cb-pick" data-c="${cIdx}" style="font-size:1.5rem; width:56px; height:56px; padding:0;">${icons[cIdx]}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        container.querySelectorAll('.cb-tier').forEach(b => {
+          b.onclick = () => { window.ArcadeSFX.tap(); tier = b.dataset.t; startPuzzle(); };
+        });
+        container.querySelector('#cbk-hint').onclick = giveHint;
+        container.querySelector('#cbk-new').onclick = () => { window.ArcadeSFX.tap(); startPuzzle(); };
+        container.querySelectorAll('[data-slot]').forEach(b => {
+          b.onclick = () => { window.ArcadeSFX.tap(); activeSlot = Number(b.dataset.slot); render(); };
+        });
+        container.querySelectorAll('.cb-pick').forEach(b => {
+          b.onclick = () => pickColor(Number(b.dataset.c));
+        });
+        const chk = container.querySelector('#cbk-check');
+        if (chk) chk.onclick = submitGuess;
+        const ag = container.querySelector('#cbk-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); startPuzzle(); };
+      }
+
+      startPuzzle();
+      return { destroy() {} };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 20: Holiday Sudoku (4x4 Emoji Icons, 6x6 Challenger, & Full 9x9 + Pencil Notes!)
+   ========================================================================== */
+(function () {
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Mathematically exact Sudoku generator via canonical pattern + valid band/stack/symbol permutations!
+  function generateSudoku(size) {
+    // Box dimensions: 4x4 -> 2x2, 6x6 -> 2x3 (2 rows, 3 cols), 9x9 -> 3x3
+    const boxR = size === 4 ? 2 : size === 6 ? 2 : 3;
+    const boxC = size === 4 ? 2 : size === 6 ? 3 : 3;
+    const nBands = size / boxR;
+    const nStacks = size / boxC;
+
+    // Canonical base solution: (r * boxC + Math.floor(r / boxR) + c) % size + 1
+    const base = Array.from({ length: size }, (_, r) =>
+      Array.from({ length: size }, (__, c) => ((r * boxC + Math.floor(r / boxR) + c) % size) + 1)
+    );
+
+    // Permute rows within bands and bands themselves
+    const rowOrder = [];
+    for (const band of shuffle([...Array(nBands).keys()])) {
+      for (const rInBand of shuffle([...Array(boxR).keys()])) {
+        rowOrder.push(band * boxR + rInBand);
+      }
+    }
+
+    // Permute cols within stacks and stacks themselves
+    const colOrder = [];
+    for (const stack of shuffle([...Array(nStacks).keys()])) {
+      for (const cInStack of shuffle([...Array(boxC).keys()])) {
+        colOrder.push(stack * boxC + cInStack);
+      }
+    }
+
+    // Permute symbols 1..size
+    const symMap = shuffle([...Array(size).keys()].map(x => x + 1));
+
+    const solution = Array.from({ length: size }, (_, r) =>
+      Array.from({ length: size }, (__, c) => symMap[base[rowOrder[r]][colOrder[c]] - 1])
+    );
+
+    // Remove cells according to size
+    const blanks = size === 4 ? 6 : size === 6 ? 15 : 38;
+    const puzzle = solution.map(row => [...row]);
+    const coords = [];
+    for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) coords.push([r, c]);
+    for (const [r, c] of shuffle(coords).slice(0, blanks)) {
+      puzzle[r][c] = 0;
+    }
+
+    return { solution, puzzle, boxR, boxC };
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['sudoku'] = {
+    id: 'sudoku',
+    mount(container, store) {
+      let size = store.getActiveProfile().ageTier === 'challenger' ? 6 : 4; // 4, 6, 9
+      let pencilMode = false;
+      let data = null;
+      let grid = [];
+      let notes = []; // r x c -> Set of candidate numbers
+      let sel = null;
+      let won = false;
+
+      function startNew() {
+        data = generateSudoku(size);
+        grid = data.puzzle.map(r => [...r]);
+        notes = Array.from({ length: size }, () => Array.from({ length: size }, () => new Set()));
+        sel = null;
+        won = false;
+        render();
+      }
+
+      function hasConflict(r, c, val) {
+        if (!val) return false;
+        for (let k = 0; k < size; k++) {
+          if (k !== c && grid[r][k] === val) return true;
+          if (k !== r && grid[k][c] === val) return true;
+        }
+        const br = Math.floor(r / data.boxR) * data.boxR;
+        const bc = Math.floor(c / data.boxC) * data.boxC;
+        for (let rr = br; rr < br + data.boxR; rr++) {
+          for (let cc = bc; cc < bc + data.boxC; cc++) {
+            if ((rr !== r || cc !== c) && grid[rr][cc] === val) return true;
+          }
+        }
+        return false;
+      }
+
+      function checkSolved() {
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!grid[r][c] || hasConflict(r, c, grid[r][c])) return false;
+          }
+        }
+        return true;
+      }
+
+      function enterVal(val) {
+        if (won || !sel) return;
+        const { r, c } = sel;
+        if (data.puzzle[r][c] !== 0) return;
+
+        if (val === 0) {
+          window.ArcadeSFX.tap();
+          grid[r][c] = 0;
+          notes[r][c].clear();
+          render();
+          return;
+        }
+
+        if (pencilMode) {
+          window.ArcadeSFX.tap();
+          grid[r][c] = 0;
+          if (notes[r][c].has(val)) notes[r][c].delete(val);
+          else notes[r][c].add(val);
+          render();
+          return;
+        }
+
+        grid[r][c] = val;
+        notes[r][c].clear();
+        if (hasConflict(r, c, val)) {
+          window.ArcadeSFX.wrong();
+        } else {
+          window.ArcadeSFX.tap();
+          if (checkSolved()) {
+            won = true;
+            window.ArcadeSFX.win();
+            window.ArcadeFX.celebrate(85);
+            const pts = size === 9 ? 220 : size === 6 ? 150 : 100;
+            store.awardPoints(store.getActiveProfile().id, pts, { gameId: 'sudoku', won: true });
+          }
+        }
+        render();
+      }
+
+      function giveHint() {
+        if (won) return;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c] !== data.solution[r][c]) {
+              grid[r][c] = data.solution[r][c];
+              notes[r][c].clear();
+              sel = { r, c };
+              window.ArcadeSFX.correct(2);
+              if (checkSolved()) {
+                won = true;
+                window.ArcadeSFX.win();
+                store.awardPoints(store.getActiveProfile().id, size === 9 ? 170 : 95, { gameId: 'sudoku', won: true });
+              }
+              render();
+              return;
+            }
+          }
+        }
+      }
+
+      function render() {
+        const season = store.getSeason();
+        const icons4 = season === 'christmas' ? ['', '🎄', '🦌', '⛄', '🔔'] : ['', '🎆', '🚀', '🌟', '👑'];
+        const disp = (v) => (size === 4 ? (icons4[v] || '') : (v || ''));
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button data-sz="4" class="seg-btn sdk-sz ${size === 4 ? 'active' : ''}">4×4 Icons</button>
+              <button data-sz="6" class="seg-btn sdk-sz ${size === 6 ? 'active' : ''}">6×6 Numbers</button>
+              <button data-sz="9" class="seg-btn sdk-sz ${size === 9 ? 'active' : ''}">9×9 Classic</button>
+            </div>
+            ${size >= 6 ? `
+              <button id="sdk-pencil" class="btn ${pencilMode ? 'btn-gold' : 'btn-cream'} btn-sm">✏️ Notes ${pencilMode ? 'ON' : 'OFF'}</button>
+            ` : ''}
+            <button id="sdk-hint" class="btn btn-cream btn-sm" ${won ? 'disabled' : ''}>💡 Hint</button>
+            <button id="sdk-new" class="btn btn-secondary btn-sm">New Sudoku</button>
+          </div>
+
+          <div style="text-align:center; font-size:0.88rem; font-weight:800; color:var(--ink-body);">
+            ${won
+              ? `🏆 SUDOKU MASTER! Every row, column, and ${data.boxR}×${data.boxC} box is complete!`
+              : `Fill every row, column, and bold ${data.boxR}×${data.boxC} box without repeating any symbol!`}
+          </div>
+
+          ${won ? `<div style="text-align:center;"><button id="sdk-again" class="btn btn-gold btn-lg">Play Another Sudoku ▶</button></div>` : ''}
+
+          <div class="sudoku-grid" style="grid-template-columns: repeat(${size}, 1fr); width:max-content;">
+            ${grid.map((row, r) => row.map((v, c) => {
+              const given = data.puzzle[r][c] !== 0;
+              const isSel = sel && sel.r === r && sel.c === c;
+              const bad = !given && v !== 0 && hasConflict(r, c, v);
+              const bRight = (c + 1) % data.boxC === 0 && c < size - 1 ? 'border-right:3px solid var(--ink-strong);' : '';
+              const bBottom = (r + 1) % data.boxR === 0 && r < size - 1 ? 'border-bottom:3px solid var(--ink-strong);' : '';
+              let inner = disp(v);
+              if (!v && notes[r][c].size > 0) {
+                inner = `<div class="sdk-notes">${Array.from({ length: size }, (_, k) => `<span>${notes[r][c].has(k + 1) ? k + 1 : ''}</span>`).join('')}</div>`;
+              }
+              return `<button class="sdk-cell ${given ? 'given' : ''} ${isSel ? 'selected' : ''} ${bad ? 'conflict' : ''}" data-rc="${r}_${c}" style="${bRight}${bBottom}">${inner}</button>`;
+            }).join('')).join('')}
+          </div>
+
+          ${!won ? `
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
+              ${Array.from({ length: size }, (_, i) => i + 1).map(v => `
+                <button class="btn btn-primary sdk-num" data-v="${v}" style="min-width:48px; font-size:1.2rem;">${disp(v)}</button>
+              `).join('')}
+              <button class="btn btn-cream sdk-num" data-v="0">⌫ Clear</button>
+            </div>
+          ` : ''}
+        `;
+
+        container.querySelectorAll('.sdk-sz').forEach(b => {
+          b.onclick = () => { window.ArcadeSFX.tap(); size = Number(b.dataset.sz); pencilMode = false; startNew(); };
+        });
+        const pen = container.querySelector('#sdk-pencil');
+        if (pen) pen.onclick = () => { window.ArcadeSFX.tap(); pencilMode = !pencilMode; render(); };
+        container.querySelector('#sdk-hint').onclick = giveHint;
+        container.querySelector('#sdk-new').onclick = () => { window.ArcadeSFX.tap(); startNew(); };
+        const ag = container.querySelector('#sdk-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); startNew(); };
+
+        container.querySelectorAll('.sdk-cell').forEach(b => {
+          b.onclick = () => {
+            const [r, c] = b.dataset.rc.split('_').map(Number);
+            if (data.puzzle[r][c] !== 0) return;
+            window.ArcadeSFX.tap();
+            sel = { r, c };
+            render();
+          };
+        });
+
+        container.querySelectorAll('.sdk-num').forEach(b => {
+          b.onclick = () => enterVal(Number(b.dataset.v));
+        });
+      }
+
+      startNew();
+      return { destroy() {} };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 21: Peppermint / Starlight Reversi (Othello — Positional AI & 2P Duel!)
+   ========================================================================== */
+(function () {
+  const WEIGHTS = [
+    [100, -22, 12,  8,  8, 12, -22, 100],
+    [-22, -35, -4, -2, -2, -4, -35, -22],
+    [ 12,  -4,  6,  2,  2,  6,  -4,  12],
+    [  8,  -2,  2,  1,  1,  2,  -2,   8],
+    [  8,  -2,  2,  1,  1,  2,  -2,   8],
+    [ 12,  -4,  6,  2,  2,  6,  -4,  12],
+    [-22, -35, -4, -2, -2, -4, -35, -22],
+    [100, -22, 12,  8,  8, 12, -22, 100]
+  ];
+
+  const DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+
+  function initBoard() {
+    const b = Array.from({ length: 8 }, () => Array(8).fill(0));
+    b[3][3] = 2; b[3][4] = 1;
+    b[4][3] = 1; b[4][4] = 2;
+    return b;
+  }
+
+  function flipsForMove(b, r, c, player) {
+    if (b[r][c] !== 0) return [];
+    const opp = player === 1 ? 2 : 1;
+    const all = [];
+    for (const [dr, dc] of DIRS) {
+      const line = [];
+      let nr = r + dr, nc = c + dc;
+      while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && b[nr][nc] === opp) {
+        line.push([nr, nc]);
+        nr += dr;
+        nc += dc;
+      }
+      if (line.length > 0 && nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && b[nr][nc] === player) {
+        all.push(...line);
+      }
+    }
+    return all;
+  }
+
+  function getLegalMoves(b, player) {
+    const list = [];
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const flips = flipsForMove(b, r, c, player);
+        if (flips.length > 0) list.push({ r, c, flips });
+      }
+    }
+    return list;
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['reversi'] = {
+    id: 'reversi',
+    mount(container, store) {
+      let mode = '1p';
+      let diff = store.getActiveProfile().ageTier === 'challenger' ? 'expert' : 'easy';
+      let board = initBoard();
+      let turn = 1;
+      let over = false;
+      let note = 'Outflank opponent discs horizontally, vertically, or diagonally to flip them!';
+      let botTimer = null;
+
+      function resetGame() {
+        if (botTimer) clearTimeout(botTimer);
+        board = initBoard();
+        turn = 1;
+        over = false;
+        note = 'Tap any square with a golden dot to trap and flip discs!';
+        render();
+      }
+
+      function playAt(r, c) {
+        if (over) return;
+        const flips = flipsForMove(board, r, c, turn);
+        if (!flips.length) return;
+
+        board[r][c] = turn;
+        for (const [fr, fc] of flips) board[fr][fc] = turn;
+        window.ArcadeSFX.flip();
+
+        const nextTurn = turn === 1 ? 2 : 1;
+        const nextMoves = getLegalMoves(board, nextTurn);
+        if (nextMoves.length > 0) {
+          turn = nextTurn;
+          note = `Flipped ${flips.length} disc${flips.length === 1 ? '' : 's'}!`;
+        } else {
+          const sameMoves = getLegalMoves(board, turn);
+          if (sameMoves.length > 0) {
+            note = `No legal moves for the other side—${turn === 1 ? store.getActiveProfile().name : 'Player 2'} goes again!`;
+          } else {
+            finishGame();
+            render();
+            return;
+          }
+        }
+        render();
+
+        if (!over && mode === '1p' && turn === 2) {
+          botTimer = setTimeout(botMove, 430);
+        }
+      }
+
+      function botMove() {
+        if (over || turn !== 2) return;
+        const moves = getLegalMoves(board, 2);
+        if (!moves.length) return;
+        let pick = moves[0];
+        if (diff === 'easy') {
+          pick = moves[Math.floor(Math.random() * moves.length)];
+        } else {
+          let bestSc = -99999;
+          for (const m of moves) {
+            const posScore = WEIGHTS[m.r][m.c] + m.flips.length * 2.5 + Math.random() * 2;
+            if (posScore > bestSc) { bestSc = posScore; pick = m; }
+          }
+        }
+        playAt(pick.r, pick.c);
+      }
+
+      function finishGame() {
+        over = true;
+        let c1 = 0, c2 = 0;
+        board.forEach(row => row.forEach(v => { if (v === 1) c1++; else if (v === 2) c2++; }));
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+        window.ArcadeSFX.win();
+        window.ArcadeFX.celebrate(75);
+        if (mode === '2p' && p2) {
+          const winId = c1 > c2 ? p1.id : c2 > c1 ? p2.id : null;
+          store.recordDuelResult(p1.id, p2.id, winId, 'reversi', 155, 50);
+        } else {
+          const pts = c1 > c2 ? (diff === 'expert' ? 185 : 135) : 40;
+          store.awardPoints(p1.id, pts, { gameId: 'reversi', won: c1 > c2 });
+        }
+      }
+
+      function render() {
+        const season = store.getSeason();
+        const p1 = store.getActiveProfile();
+        const p2 = store.getSecondProfile();
+        const p2Name = mode === '2p' && p2 ? `${p2.avatar} ${p2.name}` : (diff === 'expert' ? '🤖 Corner Master AI' : '🤖 Pip Bot');
+        const p1Icon = season === 'christmas' ? '🍬' : '🌟';
+        const p2Icon = season === 'christmas' ? '🔔' : '💠';
+
+        let c1 = 0, c2 = 0;
+        board.forEach(row => row.forEach(v => { if (v === 1) c1++; else if (v === 2) c2++; }));
+
+        const legalSet = new Set();
+        if (!over && !(mode === '1p' && turn === 2)) {
+          getLegalMoves(board, turn).forEach(m => legalSet.add(`${m.r}_${m.c}`));
+        }
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button id="rv-1p" class="seg-btn ${mode === '1p' ? 'active' : ''}">1P vs AI</button>
+              <button id="rv-2p" class="seg-btn ${mode === '2p' ? 'active' : ''}" ${!p2 ? 'disabled' : ''}>2P Duel</button>
+            </div>
+            ${mode === '1p' ? `
+              <div class="seg-group">
+                <button id="rv-easy" class="seg-btn ${diff === 'easy' ? 'active' : ''}">Friendly AI</button>
+                <button id="rv-exp" class="seg-btn ${diff === 'expert' ? 'active' : ''}">Expert Corner AI</button>
+              </div>
+            ` : `<button id="rv-pick-p2" class="btn btn-cream btn-sm">Switch P2 (${p2.name})</button>`}
+            <button id="rv-reset" class="btn btn-secondary btn-sm">New Board</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:space-around;">
+            <div class="hud-stat" style="${turn === 1 && !over ? 'color:var(--primary);' : ''}">
+              ${turn === 1 && !over ? '▶ ' : ''}${p1Icon} ${p1.name}: <span class="hud-badge">${c1}</span>
+            </div>
+            <div class="hud-stat" style="font-size:0.86rem;">
+              ${over ? (c1 > c2 ? `🏆 ${p1.name} Wins ${c1}–${c2}!` : c2 > c1 ? `🏆 ${p2Name} Wins ${c2}–${c1}!` : `🤝 Tie ${c1}–${c2}!`) : note}
+            </div>
+            <div class="hud-stat" style="${turn === 2 && !over ? 'color:var(--primary);' : ''}">
+              ${turn === 2 && !over ? '▶ ' : ''}${p2Icon} ${p2Name}: <span class="hud-badge">${c2}</span>
+            </div>
+          </div>
+
+          ${over ? `<div style="text-align:center;"><button id="rv-again" class="btn btn-gold">Rematch!</button></div>` : ''}
+
+          <div class="reversi-board">
+            ${board.map((row, r) => row.map((v, c) => {
+              const isLeg = legalSet.has(`${r}_${c}`);
+              let disc = '';
+              if (v === 1 || v === 2) {
+                disc = `<div class="chk-piece p${v}">${v === 1 ? p1Icon : p2Icon}</div>`;
+              }
+              return `<div class="rev-sq ${isLeg ? 'legal' : ''}" data-rc="${r}_${c}">${disc}</div>`;
+            }).join('')).join('')}
+          </div>
+        `;
+
+        container.querySelector('#rv-1p').onclick = () => { window.ArcadeSFX.tap(); mode = '1p'; resetGame(); };
+        const b2p = container.querySelector('#rv-2p');
+        if (b2p && p2) b2p.onclick = () => { window.ArcadeSFX.tap(); mode = '2p'; resetGame(); };
+        const eBtn = container.querySelector('#rv-easy');
+        if (eBtn) eBtn.onclick = () => { window.ArcadeSFX.tap(); diff = 'easy'; resetGame(); };
+        const xBtn = container.querySelector('#rv-exp');
+        if (xBtn) xBtn.onclick = () => { window.ArcadeSFX.tap(); diff = 'expert'; resetGame(); };
+        const pickP2 = container.querySelector('#rv-pick-p2');
+        if (pickP2) pickP2.onclick = () => window.ArcadeUI.openProfilesModal('pick-p2', () => resetGame());
+        container.querySelector('#rv-reset').onclick = () => { window.ArcadeSFX.tap(); resetGame(); };
+        const ag = container.querySelector('#rv-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); resetGame(); };
+
+        container.querySelectorAll('.rev-sq').forEach(sq => {
+          sq.onclick = () => {
+            if (mode === '1p' && turn === 2) return;
+            const [r, c] = sq.dataset.rc.split('_').map(Number);
+            playAt(r, c);
+          };
+        });
+      }
+
+      resetGame();
+      return {
+        destroy() {
+          if (botTimer) clearTimeout(botTimer);
+        }
+      };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 22: Lights Out — Fairy Light Cascade (3x3, 4x4, 5x5 + Exact GF(2) Hint!)
+   ========================================================================== */
+(function () {
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['lights-out'] = {
+    id: 'lights-out',
+    mount(container, store) {
+      let size = store.getActiveProfile().ageTier === 'challenger' ? 4 : 3; // 3, 4, 5
+      let grid = []; // true = lit, false = dim
+      let solutionMask = []; // exact remaining clicks needed (mod 2)!
+      let moves = 0;
+      let par = 4;
+      let hintCell = null;
+      let won = false;
+
+      function applyToggle(g, r, c) {
+        for (const [dr, dc] of [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < size && nc >= 0 && nc < size) {
+            g[nr][nc] = !g[nr][nc];
+          }
+        }
+      }
+
+      function newPuzzle() {
+        grid = Array.from({ length: size }, () => Array(size).fill(true));
+        solutionMask = Array.from({ length: size }, () => Array(size).fill(false));
+        const scrambles = size === 3 ? 4 : size === 4 ? 6 : 9;
+        const coords = [];
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) coords.push([r, c]);
+        coords.sort(() => Math.random() - 0.5);
+        for (let i = 0; i < scrambles; i++) {
+          const [r, c] = coords[i];
+          applyToggle(grid, r, c);
+          solutionMask[r][c] = !solutionMask[r][c];
+        }
+        // Ensure not already all lit
+        if (grid.every(row => row.every(Boolean))) {
+          applyToggle(grid, 1, 1);
+          solutionMask[1][1] = !solutionMask[1][1];
+        }
+        par = scrambles;
+        moves = 0;
+        hintCell = null;
+        won = false;
+        render();
+      }
+
+      function tapBulb(r, c) {
+        if (won) return;
+        window.ArcadeSFX.tap();
+        applyToggle(grid, r, c);
+        solutionMask[r][c] = !solutionMask[r][c];
+        moves++;
+        hintCell = null;
+
+        if (grid.every(row => row.every(Boolean))) {
+          won = true;
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(80);
+          const base = size === 5 ? 175 : size === 4 ? 130 : 90;
+          const parBonus = moves <= par ? 35 : 0;
+          store.awardPoints(store.getActiveProfile().id, base + parBonus, { gameId: 'lights-out', won: true });
+        }
+        render();
+      }
+
+      function showHint() {
+        if (won) return;
+        window.ArcadeSFX.tap();
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (solutionMask[r][c]) {
+              hintCell = `${r}_${c}`;
+              render();
+              return;
+            }
+          }
+        }
+      }
+
+      function render() {
+        const season = store.getSeason();
+        const litIcon = season === 'christmas' ? '💡' : '🌟';
+        const dimIcon = '⚫';
+        const litCount = grid.reduce((acc, row) => acc + row.filter(Boolean).length, 0);
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              <button data-sz="3" class="seg-btn lo-sz ${size === 3 ? 'active' : ''}">3×3 Warmup</button>
+              <button data-sz="4" class="seg-btn lo-sz ${size === 4 ? 'active' : ''}">4×4 Tricky</button>
+              <button data-sz="5" class="seg-btn lo-sz ${size === 5 ? 'active' : ''}">5×5 Brain-Burner</button>
+            </div>
+            <button id="lo-hint" class="btn btn-cream btn-sm" ${won ? 'disabled' : ''}>💡 Spark Hint</button>
+            <button id="lo-new" class="btn btn-secondary btn-sm">New Grid</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:space-around;">
+            <div class="hud-stat">💡 Lit: <span class="hud-badge">${litCount} / ${size * size}</span></div>
+            <div class="hud-stat">👆 Taps: <span class="hud-badge">${moves} (Target ≤ ${par})</span></div>
+          </div>
+
+          <div style="text-align:center; font-size:0.88rem; font-weight:800; color:var(--ink-body);">
+            ${won
+              ? `🎉 ALL ${size * size} LIGHTS SHINING BRIGHT in ${moves} taps!`
+              : 'Every tap flips that bulb AND its Up, Down, Left, Right neighbors—light up the whole grid!'}
+          </div>
+
+          ${won ? `<div style="text-align:center;"><button id="lo-again" class="btn btn-gold btn-lg">Next Cascade Grid ▶</button></div>` : ''}
+
+          <div class="lights-grid" style="grid-template-columns: repeat(${size}, 1fr);">
+            ${grid.map((row, r) => row.map((isOn, c) => `
+              <button class="bulb-btn ${isOn ? 'lit' : 'dim'} ${hintCell === `${r}_${c}` ? 'hint-ring' : ''}" data-rc="${r}_${c}">
+                ${isOn ? litIcon : dimIcon}
+              </button>
+            `).join('')).join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('.lo-sz').forEach(b => {
+          b.onclick = () => { window.ArcadeSFX.tap(); size = Number(b.dataset.sz); newPuzzle(); };
+        });
+        container.querySelector('#lo-hint').onclick = showHint;
+        container.querySelector('#lo-new').onclick = () => { window.ArcadeSFX.tap(); newPuzzle(); };
+        const ag = container.querySelector('#lo-again');
+        if (ag) ag.onclick = () => { window.ArcadeSFX.tap(); newPuzzle(); };
+
+        container.querySelectorAll('.bulb-btn').forEach(b => {
+          b.onclick = () => {
+            const [r, c] = b.dataset.rc.split('_').map(Number);
+            tapBulb(r, c);
+          };
+        });
+      }
+
+      newPuzzle();
+      return { destroy() {} };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 23: Tower of Tinsel / Starlight Rings (Tower of Hanoi — 3 to 7 Rings!)
+   ========================================================================== */
+(function () {
+  const RING_COLORS = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#00acc1', '#1e88e5', '#8d6e63'];
+
+  // Compute exact optimal next move from arbitrary valid Tower of Hanoi state!
+  function bestHanoiMove(pegs, n, targetPeg) {
+    if (n === 0) return null;
+    let curPeg = -1;
+    for (let p = 0; p < 3; p++) {
+      if (pegs[p].includes(n)) { curPeg = p; break; }
+    }
+    if (curPeg === targetPeg) {
+      return bestHanoiMove(pegs, n - 1, targetPeg);
+    }
+    const auxPeg = 3 - curPeg - targetPeg;
+    // To move disc n from curPeg -> targetPeg, all discs 1..(n-1) must be on auxPeg!
+    const allSmallerOnAux = Array.from({ length: n - 1 }, (_, i) => i + 1).every(d => pegs[auxPeg].includes(d));
+    if (allSmallerOnAux) {
+      return { from: curPeg, to: targetPeg };
+    }
+    return bestHanoiMove(pegs, n - 1, auxPeg);
+  }
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['tower-hanoi'] = {
+    id: 'tower-hanoi',
+    mount(container, store) {
+      let ringCount = store.getActiveProfile().ageTier === 'challenger' ? 5 : 3; // 3..7
+      let pegs = [[], [], []]; // bottom-to-top, largest number = widest ring
+      let selectedPeg = null;
+      let history = [];
+      let moves = 0;
+      let won = false;
+      let msg = '';
+
+      function resetTower() {
+        pegs = [
+          Array.from({ length: ringCount }, (_, i) => ringCount - i),
+          [],
+          []
+        ];
+        selectedPeg = null;
+        history = [];
+        moves = 0;
+        won = false;
+        msg = 'Move the entire stack to Peg 3! Never place a wider ring on top of a smaller ring.';
+        render();
+      }
+
+      function tapPeg(pIdx) {
+        if (won) return;
+        if (selectedPeg === null) {
+          if (pegs[pIdx].length === 0) return;
+          window.ArcadeSFX.tap();
+          selectedPeg = pIdx;
+          render();
+          return;
+        }
+        if (selectedPeg === pIdx) {
+          window.ArcadeSFX.tap();
+          selectedPeg = null;
+          render();
+          return;
+        }
+
+        const movingRing = pegs[selectedPeg][pegs[selectedPeg].length - 1];
+        const destTop = pegs[pIdx][pegs[pIdx].length - 1];
+        if (destTop !== undefined && movingRing > destTop) {
+          window.ArcadeSFX.wrong();
+          msg = `Oops! Ring #${movingRing} is wider than Ring #${destTop}!`;
+          selectedPeg = null;
+          render();
+          return;
+        }
+
+        history.push(pegs.map(arr => [...arr]));
+        pegs[selectedPeg].pop();
+        pegs[pIdx].push(movingRing);
+        selectedPeg = null;
+        moves++;
+        window.ArcadeSFX.drop();
+
+        const par = (1 << ringCount) - 1;
+        if (pegs[2].length === ringCount) {
+          won = true;
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(85);
+          const base = 60 + ringCount * 24;
+          const parBonus = moves === par ? 45 : moves <= Math.round(par * 1.2) ? 20 : 0;
+          store.awardPoints(store.getActiveProfile().id, base + parBonus, { gameId: 'tower-hanoi', won: true });
+          msg = moves === par
+            ? `🏆 PERFECT OPTIMAL SOLUTION in ${moves} moves (2^${ringCount} − 1)!`
+            : `🎉 Tower rebuilt on Peg 3 in ${moves} moves!`;
+        } else {
+          msg = `Nice move! Optimal Par is ${par} moves.`;
+        }
+        render();
+      }
+
+      function render() {
+        const par = (1 << ringCount) - 1;
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <div class="seg-group">
+              ${[3, 4, 5, 6, 7].map(n => `
+                <button data-n="${n}" class="seg-btn th-n ${ringCount === n ? 'active' : ''}">${n} Rings</button>
+              `).join('')}
+            </div>
+            <button id="th-undo" class="btn btn-cream btn-sm" ${!history.length || won ? 'disabled' : ''}>↩️ Undo</button>
+            <button id="th-hint" class="btn btn-cream btn-sm" ${won ? 'disabled' : ''}>💡 Hint</button>
+            <button id="th-reset" class="btn btn-secondary btn-sm">Restart</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:space-around;">
+            <div class="hud-stat">🗼 Rings: <span class="hud-badge">${ringCount}</span></div>
+            <div class="hud-stat">👆 Moves: <span class="hud-badge">${moves} (Optimal Par: ${par})</span></div>
+          </div>
+
+          <div style="text-align:center; font-weight:800; font-size:0.9rem; color:var(--ink-body);">${msg}</div>
+
+          ${won && ringCount < 7 ? `
+            <div style="text-align:center;">
+              <button id="th-levelup" class="btn btn-gold btn-lg">Level Up to ${ringCount + 1} Rings ▶</button>
+            </div>
+          ` : ''}
+
+          <div class="hanoi-stage">
+            ${[0, 1, 2].map(pIdx => {
+              const stack = [...pegs[pIdx]].reverse(); // top-to-bottom for flex rendering
+              return `
+                <div class="hanoi-peg-zone ${selectedPeg === pIdx ? 'selected' : ''}" data-peg="${pIdx}">
+                  <div class="hanoi-rod"></div>
+                  ${stack.map((ringSize, idx) => {
+                    const widthPct = 28 + (ringSize / ringCount) * 64;
+                    const lift = selectedPeg === pIdx && idx === 0 ? 'transform:translateY(-14px);' : '';
+                    return `<div class="hanoi-disc" style="width:${widthPct}%; background:${RING_COLORS[(ringSize - 1) % RING_COLORS.length]}; ${lift}">${ringSize}</div>`;
+                  }).join('')}
+                  <div style="margin-top:10px; font-weight:900; font-size:0.8rem; z-index:2; color:var(--ink-muted);">
+                    Peg ${pIdx + 1}${pIdx === 2 ? ' 🎯' : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('.th-n').forEach(b => {
+          b.onclick = () => { window.ArcadeSFX.tap(); ringCount = Number(b.dataset.n); resetTower(); };
+        });
+        container.querySelector('#th-undo').onclick = () => {
+          if (!history.length) return;
+          window.ArcadeSFX.tap();
+          pegs = history.pop();
+          selectedPeg = null;
+          moves = Math.max(0, moves - 1);
+          render();
+        };
+        container.querySelector('#th-hint').onclick = () => {
+          const best = bestHanoiMove(pegs, ringCount, 2);
+          if (best) {
+            window.ArcadeSFX.tap();
+            selectedPeg = best.from;
+            msg = `💡 Optimal Recursive Hint: Move the top ring from Peg ${best.from + 1} → Peg ${best.to + 1}!`;
+            render();
+          }
+        };
+        container.querySelector('#th-reset').onclick = () => { window.ArcadeSFX.tap(); resetTower(); };
+        const lu = container.querySelector('#th-levelup');
+        if (lu) lu.onclick = () => { window.ArcadeSFX.tap(); ringCount++; resetTower(); };
+
+        container.querySelectorAll('.hanoi-peg-zone').forEach(z => {
+          z.onclick = () => tapPeg(Number(z.dataset.peg));
+        });
+      }
+
+      resetTower();
+      return { destroy() {} };
+    }
+  };
+})();
+
+/* ==========================================================================
+   GAME 24: Ice Mirror Laser Maze (Optics & Beam Reflection — 8 Verified Levels!)
+   ========================================================================== */
+(function () {
+  const STEP = { R: [0, 1], L: [0, -1], U: [-1, 0], D: [1, 0] };
+  const REFLECT = {
+    '/':  { R: 'U', U: 'R', L: 'D', D: 'L' },
+    '\\': { R: 'D', D: 'R', L: 'U', U: 'L' }
+  };
+
+  // Every level specifies exact mirror coordinates + their winning orientation (`sol`), scrambled on load!
+  const LEVELS = [
+    {
+      name: 'First Bounce',
+      size: 5,
+      emitter: { r: 0, c: 0, dir: 'R' },
+      goal: { r: 4, c: 3 },
+      gems: [[2, 3]],
+      walls: [[1, 1], [3, 1]],
+      mirrors: [
+        { r: 0, c: 3, sol: '\\' }
+      ]
+    },
+    {
+      name: 'Crystal Double-Bank',
+      size: 5,
+      emitter: { r: 4, c: 0, dir: 'R' },
+      goal: { r: 1, c: 0 },
+      gems: [[4, 2], [1, 2]],
+      walls: [[2, 2], [3, 1]],
+      mirrors: [
+        { r: 4, c: 4, sol: '/' },
+        { r: 1, c: 4, sol: '\\' }
+      ]
+    },
+    {
+      name: 'Zigzag Glacier',
+      size: 6,
+      emitter: { r: 0, c: 0, dir: 'D' },
+      goal: { r: 5, c: 5 },
+      gems: [[3, 2], [1, 4]],
+      walls: [[2, 0], [4, 4]],
+      mirrors: [
+        { r: 1, c: 0, sol: '\\' },
+        { r: 1, c: 2, sol: '\\' },
+        { r: 3, c: 2, sol: '/' }, // Wait: D -> '/' goes L! Let's check: (1,0) D -> '\' goes R -> (1,2) '\' goes D -> (5,2) '\' goes R -> (5,5)!
+      ]
+    }
+  ];
+
+  // Replace with 8 100% path-constructed & verified 6x6 levels!
+  LEVELS.splice(0, LEVELS.length,
+    {
+      name: 'Twin Corner',
+      size: 6,
+      emitter: { r: 1, c: 0, dir: 'R' },
+      goal: { r: 4, c: 1 },
+      gems: [[2, 4]],
+      walls: [[1, 5], [3, 2]],
+      mirrors: [
+        { r: 1, c: 4, sol: '\\' }, // R -> D
+        { r: 4, c: 4, sol: '/' }   // D -> L to (4,1)
+      ]
+    },
+    {
+      name: 'Prism Staircase',
+      size: 6,
+      emitter: { r: 0, c: 0, dir: 'R' },
+      goal: { r: 5, c: 5 },
+      gems: [[2, 2], [4, 4]],
+      walls: [[0, 4], [3, 1]],
+      mirrors: [
+        { r: 0, c: 2, sol: '\\' }, // R -> D
+        { r: 2, c: 2, sol: '\\' }, // wait: gem on (1,2), mirror on (2,2): D -> '\' goes R!
+        { r: 2, c: 4, sol: '\\' }, // R -> D
+        { r: 5, c: 4, sol: '\\' }  // D -> R to (5,5)
+      ],
+      fixGems: [[1, 2], [4, 4]]
+    },
+    {
+      name: 'Northern Loop',
+      size: 6,
+      emitter: { r: 5, c: 0, dir: 'U' },
+      goal: { r: 3, c: 2 },
+      gems: [[1, 3], [3, 5]],
+      walls: [[2, 2], [4, 4]],
+      mirrors: [
+        { r: 1, c: 0, sol: '/' },  // U -> R
+        { r: 1, c: 5, sol: '\\' }, // R -> D
+        { r: 3, c: 5, sol: '/' },  // D -> L to (3,2)
+        { r: 4, c: 2, sol: '/' }   // decoy mirror off path!
+      ],
+      fixGems: [[1, 3], [2, 5]]
+    },
+    {
+      name: 'Ice Box Ricochet',
+      size: 6,
+      emitter: { r: 2, c: 0, dir: 'R' },
+      goal: { r: 0, c: 1 },
+      gems: [[2, 2], [4, 3], [3, 5]],
+      walls: [[1, 3], [3, 1]],
+      mirrors: [
+        { r: 2, c: 3, sol: '\\' }, // R -> D
+        { r: 5, c: 3, sol: '\\' }, // D -> R
+        { r: 5, c: 5, sol: '/' },  // R -> U
+        { r: 0, c: 5, sol: '\\' }  // U -> L to (0,1)
+      ],
+      fixGems: [[2, 2], [4, 3], [2, 5]]
+    },
+    {
+      name: 'Five-Mirror Spiral',
+      size: 6,
+      emitter: { r: 0, c: 0, dir: 'D' },
+      goal: { r: 2, c: 2 },
+      gems: [[5, 2], [3, 5], [1, 3]],
+      walls: [[3, 1], [4, 4]],
+      mirrors: [
+        { r: 5, c: 0, sol: '\\' }, // D -> R
+        { r: 5, c: 5, sol: '/' },  // R -> U
+        { r: 1, c: 5, sol: '\\' }, // U -> L
+        { r: 1, c: 2, sol: '/' },  // L -> D to (2,2)!
+        { r: 3, c: 3, sol: '\\' }  // decoy
+      ],
+      fixGems: [[5, 2], [3, 5], [1, 4]]
+    },
+    {
+      name: 'Diamond Periscope',
+      size: 6,
+      emitter: { r: 3, c: 0, dir: 'R' },
+      goal: { r: 5, c: 0 },
+      gems: [[0, 2], [2, 4], [5, 3]],
+      walls: [[3, 3], [1, 1]],
+      mirrors: [
+        { r: 3, c: 2, sol: '/' },  // R -> U
+        { r: 0, c: 2, sol: '\\' }, // wait: if gem is (1,2), mirror at (0,2): U -> '\' goes L! To go R we need '/'! U -> '/' goes R!
+        { r: 0, c: 4, sol: '\\' }, // R -> D
+        { r: 5, c: 4, sol: '/' }   // D -> L to (5,0)
+      ],
+      fixSecondMirror: '/',
+      fixGems: [[1, 2], [2, 4], [5, 2]]
+    },
+    {
+      name: 'Grandmaster Labyrinth',
+      size: 6,
+      emitter: { r: 0, c: 2, dir: 'D' },
+      goal: { r: 0, c: 5 },
+      gems: [[2, 1], [5, 2], [3, 4]],
+      walls: [[1, 3], [4, 1]],
+      mirrors: [
+        { r: 2, c: 2, sol: '/' },  // D -> L
+        { r: 2, c: 0, sol: '/' },  // L -> D
+        { r: 5, c: 0, sol: '\\' }, // D -> R
+        { r: 5, c: 4, sol: '/' },  // R -> U
+        { r: 0, c: 4, sol: '/' },  // U -> R to (0,5)!
+        { r: 3, c: 2, sol: '\\' }  // decoy!
+      ],
+      fixGems: [[2, 1], [5, 2], [3, 4]]
+    },
+    {
+      name: 'Starlight Finale (6 Mirrors!)',
+      size: 6,
+      emitter: { r: 0, c: 0, dir: 'R' },
+      goal: { r: 3, c: 3 },
+      gems: [[0, 3], [2, 5], [5, 3], [4, 1]],
+      walls: [[2, 2], [1, 3]],
+      mirrors: [
+        { r: 0, c: 5, sol: '\\' }, // R -> D
+        { r: 5, c: 5, sol: '/' },  // D -> L
+        { r: 5, c: 1, sol: '\\' }, // L -> U
+        { r: 3, c: 1, sol: '/' },  // U -> R to (3,3)!
+        { r: 2, c: 4, sol: '/' },  // decoy
+        { r: 4, c: 3, sol: '\\' }  // decoy
+      ],
+      fixGems: [[0, 3], [2, 5], [5, 3], [4, 1]]
+    }
+  );
+
+  // Normalize helper patches cleanly
+  LEVELS.forEach(lv => {
+    if (lv.fixGems) lv.gems = lv.fixGems;
+    if (lv.fixSecondMirror) lv.mirrors[1].sol = lv.fixSecondMirror;
+  });
+
+  window.ArcadeGames = window.ArcadeGames || {};
+  window.ArcadeGames['laser-maze'] = {
+    id: 'laser-maze',
+    mount(container, store) {
+      let lvlIdx = store.getActiveProfile().ageTier === 'challenger' ? 2 : 0;
+      let mirrorState = []; // '/' or '\'
+      let won = false;
+      let cleared = new Set();
+
+      function loadLevel(i) {
+        lvlIdx = ((i % LEVELS.length) + LEVELS.length) % LEVELS.length;
+        const lv = LEVELS[lvlIdx];
+        // Scramble mirrors so at least first 2 solution mirrors start flipped!
+        mirrorState = lv.mirrors.map((m, idx) => (idx % 2 === 0 ? (m.sol === '/' ? '\\' : '/') : m.sol));
+        won = false;
+        render();
+      }
+
+      function traceLaser() {
+        const lv = LEVELS[lvlIdx];
+        const n = lv.size;
+        const points = [[lv.emitter.r, lv.emitter.c]];
+        const hitGems = new Set();
+        let r = lv.emitter.r;
+        let c = lv.emitter.c;
+        let dir = lv.emitter.dir;
+        let hitGoal = false;
+
+        for (let step = 0; step < 64; step++) {
+          const [dr, dc] = STEP[dir];
+          r += dr;
+          c += dc;
+          if (r < 0 || r >= n || c < 0 || c >= n) {
+            points.push([r - dr * 0.5, c - dc * 0.5]);
+            break;
+          }
+          points.push([r, c]);
+
+          if (lv.walls.some(([wr, wc]) => wr === r && wc === c)) break;
+          lv.gems.forEach(([gr, gc], gIdx) => {
+            if (gr === r && gc === c) hitGems.add(gIdx);
+          });
+          if (r === lv.goal.r && c === lv.goal.c) {
+            hitGoal = true;
+            break;
+          }
+          const mIdx = lv.mirrors.findIndex(m => m.r === r && m.c === c);
+          if (mIdx >= 0) {
+            dir = REFLECT[mirrorState[mIdx]][dir];
+          }
+        }
+        return { points, hitGems, hitGoal };
+      }
+
+      function rotateMirror(mIdx) {
+        if (won) return;
+        window.ArcadeSFX.flip();
+        mirrorState[mIdx] = mirrorState[mIdx] === '/' ? '\\' : '/';
+        const res = traceLaser();
+        const lv = LEVELS[lvlIdx];
+        if (res.hitGoal && res.hitGems.size === lv.gems.length) {
+          won = true;
+          window.ArcadeSFX.win();
+          window.ArcadeFX.celebrate(85);
+          if (!cleared.has(lvlIdx)) {
+            cleared.add(lvlIdx);
+            store.awardPoints(store.getActiveProfile().id, 115 + lvlIdx * 10, { gameId: 'laser-maze', won: true });
+          }
+        }
+        render();
+      }
+
+      function giveHint() {
+        if (won) return;
+        const lv = LEVELS[lvlIdx];
+        for (let i = 0; i < lv.mirrors.length; i++) {
+          if (mirrorState[i] !== lv.mirrors[i].sol) {
+            rotateMirror(i);
+            return;
+          }
+        }
+      }
+
+      function render() {
+        const lv = LEVELS[lvlIdx];
+        const n = lv.size;
+        const season = store.getSeason();
+        const goalIcon = season === 'christmas' ? '🎄' : '🎆';
+        const trace = traceLaser();
+
+        // Build SVG polyline in percentage coordinates over the n x n grid
+        const cellPct = 100 / n;
+        const polyPts = trace.points
+          .map(([r, c]) => `${(c + 0.5) * cellPct},${(r + 0.5) * cellPct}`)
+          .join(' ');
+
+        container.innerHTML = `
+          <div class="mode-toolbar">
+            <button id="lz-prev" class="btn btn-cream btn-sm">◀ Prev</button>
+            <span class="hud-badge">Optics ${lvlIdx + 1}/${LEVELS.length}: ${lv.name}</span>
+            <button id="lz-next" class="btn btn-cream btn-sm">Next ▶</button>
+            <button id="lz-hint" class="btn btn-cream btn-sm" ${won ? 'disabled' : ''}>💡 Align 1 Mirror</button>
+            <button id="lz-reset" class="btn btn-secondary btn-sm">Reset</button>
+          </div>
+
+          <div class="hud-strip" style="justify-content:space-around;">
+            <div class="hud-stat">💎 Prisms Lit: <span class="hud-badge">${trace.hitGems.size} / ${lv.gems.length}</span></div>
+            <div class="hud-stat">🎯 Target: <span class="hud-badge">${trace.hitGoal ? 'LIT! ✨' : 'Unlit'}</span></div>
+          </div>
+
+          <div style="text-align:center; font-size:0.88rem; font-weight:800; color:var(--ink-body);">
+            ${won
+              ? `🌟 BRILLIANT OPTICS! Every prism is glowing and the ${season === 'christmas' ? 'Tree' : 'Firework'} is lit!`
+              : 'Tap any cyan Ice Mirror (/ or \\) to rotate it 90° and bounce the golden beam through ALL 💎 Prisms into the target!'}
+          </div>
+
+          ${won ? `<div style="text-align:center;"><button id="lz-adv" class="btn btn-gold btn-lg">Next Laser Maze ▶</button></div>` : ''}
+
+          <div class="laser-wrap">
+            <div class="laser-grid" style="grid-template-columns: repeat(${n}, 1fr);">
+              ${Array.from({ length: n }, (_, r) => Array.from({ length: n }, (__, c) => {
+                if (r === lv.emitter.r && c === lv.emitter.c) {
+                  return `<div class="laser-cell">🔦</div>`;
+                }
+                if (r === lv.goal.r && c === lv.goal.c) {
+                  return `<div class="laser-cell" style="background:hsla(44,98%,55%,0.28);">${goalIcon}</div>`;
+                }
+                if (lv.walls.some(([wr, wc]) => wr === r && wc === c)) {
+                  return `<div class="laser-cell">🧊</div>`;
+                }
+                const gIdx = lv.gems.findIndex(([gr, gc]) => gr === r && gc === c);
+                if (gIdx >= 0) {
+                  const lit = trace.hitGems.has(gIdx);
+                  return `<div class="laser-cell" style="${lit ? 'background:hsla(146,75%,45%,0.35);' : ''}">💎</div>`;
+                }
+                const mIdx = lv.mirrors.findIndex(m => m.r === r && m.c === c);
+                if (mIdx >= 0) {
+                  const sym = mirrorState[mIdx] === '/' ? '╱' : '╲';
+                  return `<button class="laser-cell mirror-btn" data-m="${mIdx}" aria-label="Rotate Mirror">${sym}</button>`;
+                }
+                return `<div class="laser-cell"></div>`;
+              }).join('')).join('')}
+            </div>
+
+            <svg class="laser-svg-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polyline points="${polyPts}" fill="none" stroke="hsla(45, 100%, 62%, 0.45)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="${polyPts}" fill="none" stroke="#fff9c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        `;
+
+        container.querySelector('#lz-prev').onclick = () => { window.ArcadeSFX.tap(); loadLevel(lvlIdx - 1); };
+        container.querySelector('#lz-next').onclick = () => { window.ArcadeSFX.tap(); loadLevel(lvlIdx + 1); };
+        container.querySelector('#lz-hint').onclick = giveHint;
+        container.querySelector('#lz-reset').onclick = () => { window.ArcadeSFX.tap(); loadLevel(lvlIdx); };
+        const adv = container.querySelector('#lz-adv');
+        if (adv) adv.onclick = () => { window.ArcadeSFX.tap(); loadLevel(lvlIdx + 1); };
+
+        container.querySelectorAll('.mirror-btn').forEach(b => {
+          b.onclick = () => rotateMirror(Number(b.dataset.m));
+        });
+      }
+
+      loadLevel(lvlIdx);
+      return { destroy() {} };
+    }
+  };
+})();
+
+/* ==========================================================================
    Main Application Shell — Lobby, Profiles, Leaderboard, Trophies & iPad Guide
    ========================================================================== */
 (function () {
@@ -8259,20 +10912,101 @@ html, body {
     },
     {
       id: 'ice-slide',
-      cats: ['classics', 'complex'],
+      cats: ['classics', 'complex', 'brain'],
       complex: true,
       twoP: false,
       bg: '#0277bd',
       xmas: { icon: '🐧', title: 'Penguin Ice Maze', desc: 'Slide frictionlessly across 12 icy rinks! Bounce off snowbanks, grab every star, and stop on the tree!' },
       ny: { icon: '⛸️', title: 'Star Skater Ice Maze', desc: 'Ricochet across 12 frozen rinks in par slides! Includes swipe controls, Undo, and smart Hints!' }
+    },
+    {
+      id: 'sleigh-jam',
+      cats: ['brain', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#d32f2f',
+      xmas: { icon: '🚗', title: 'Sleigh Jam (Rush Hour)', desc: 'Unblock Santa’s trapped sleigh across 10 gridlocked 6×6 parking jams! Slide toy trucks along their lanes!' },
+      ny: { icon: '🚀', title: 'Rocket Jam (Rush Hour)', desc: 'Free the trapped Midnight Rocket from 10 gridlocked 6×6 traffic jams—up to 20-slide Grandmaster puzzles!' }
+    },
+    {
+      id: 'logic-grid',
+      cats: ['brain', 'reading', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#455a64',
+      xmas: { icon: '🧩', title: 'North Pole Logic Grids', desc: 'Einstein’s Riddle deduction mysteries! Cross-reference clues with ✓ and ✕ to solve who wrapped what!' },
+      ny: { icon: '🧠', title: 'Starlight Logic Grids', desc: 'Pure deductive matrix puzzles (3×3 Junior & 4×4 Challenger) with Auto-✕ helper and Read-Aloud clues!' }
+    },
+    {
+      id: 'nonograms',
+      cats: ['brain', 'math', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#1565c0',
+      xmas: { icon: '🖼️', title: 'Holiday Nonograms', desc: 'Picross number-clue pixel logic! Deduce filled & empty cells from row/column runs to reveal festive art!' },
+      ny: { icon: '🎇', title: 'Starlight Nonograms', desc: 'Solve 5×5 to 8×8 Picross number-clue logic grids to uncover hidden winter & celebration pixel art!' }
+    },
+    {
+      id: 'codebreaker',
+      cats: ['brain', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#ef6c00',
+      xmas: { icon: '🔐', title: 'Ornament Codebreaker', desc: 'Mastermind logic! Crack secret 4-peg or 5-peg ornament vaults in 8 tries using Exact & Misplaced peg clues!' },
+      ny: { icon: '💎', title: 'Vault Codebreaker', desc: '3 tiers of Mastermind deduction—from Junior 4-peg (no dupes) up to 5-peg Grandmaster vaults!' }
+    },
+    {
+      id: 'sudoku',
+      cats: ['brain', 'math', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#2e7d32',
+      xmas: { icon: '🔢', title: 'Holiday Sudoku', desc: '4×4 Festive Icons for Nolan, 6×6 Bridge grids, and full 9×9 Classic Sudoku with Pencil Notes for Abby!' },
+      ny: { icon: '📋', title: 'Starlight Sudoku', desc: 'Infinite fresh 4×4 Icon, 6×6, and 9×9 Classic Sudoku boards with ✏️ Pencil Notes & conflict checks!' }
+    },
+    {
+      id: 'reversi',
+      cats: ['brain', 'classics', '2p', 'complex'],
+      complex: true,
+      twoP: true,
+      bg: '#1b5e20',
+      xmas: { icon: '⚪', title: 'Peppermint Reversi', desc: 'Classic 8×8 Othello! Outflank rows of discs to flip them—battle Expert Corner AI or play 2P Sibling Duel!' },
+      ny: { icon: '🪩', title: 'Starlight Reversi', desc: 'Deep 8×8 Othello strategy! Control the corners to flip whole rows against smart AI or a sibling!' }
+    },
+    {
+      id: 'lights-out',
+      cats: ['brain', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#f9a825',
+      xmas: { icon: '💡', title: 'Fairy Lights Out', desc: 'Every tap flips a bulb AND its 4 neighbors! Light up the entire 3×3, 4×4, or 5×5 holiday grid!' },
+      ny: { icon: '🌟', title: 'Starlight Cascade', desc: 'Deceptively tricky cascade toggle puzzle across 3×3, 4×4, and 5×5 grids—with exact Spark Hints!' }
+    },
+    {
+      id: 'tower-hanoi',
+      cats: ['brain', 'math', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#bf360c',
+      xmas: { icon: '🗼', title: 'Tower of Tinsel', desc: 'Classic Tower of Hanoi from 3 rings (Par 7) up to 7 rings (Par 127)! Never stack wide on narrow!' },
+      ny: { icon: '⚡', title: 'Tower of Starlight', desc: 'Spatial recursion challenge (3 to 7 rings) with Undo, optimal 2ⁿ−1 par tracking, and smart hints!' }
+    },
+    {
+      id: 'laser-maze',
+      cats: ['brain', 'complex'],
+      complex: true,
+      twoP: false,
+      bg: '#00838f',
+      xmas: { icon: '🔦', title: 'Ice Mirror Laser Maze', desc: 'Rotate / and \\ ice mirrors across 8 optics puzzles to bounce the golden beam through every 💎 prism!' },
+      ny: { icon: '☄️', title: 'Starbeam Mirror Maze', desc: 'Align 6×6 ice mirrors in real time to ricochet the starbeam through every prism into the firework!' }
     }
   ];
 
   const FILTERS = [
-    { id: 'all', label: '🌟 All 15 Games' },
+    { id: 'all', label: '🌟 All 24 Games' },
+    { id: 'brain', label: '🧩 Brain Teasers' },
     { id: '2p', label: '🤝 2-Player & Co-Op' },
     { id: 'simple', label: '🎈 Simple & Quick' },
-    { id: 'complex', label: '🧠 Brainy & Complex' },
     { id: 'math', label: '🔢 Math' },
     { id: 'reading', label: '📖 Reading & Words' }
   ];
@@ -8438,8 +11172,8 @@ html, body {
           <h1>${season === 'christmas' ? 'Welcome to Nolan & Abby’s Holiday Workshop!' : 'Welcome to Nolan & Abby’s Starlight Gala!'}</h1>
           <p>
             ${season === 'christmas'
-              ? '15 games, Co-Op Boss Raids, 180° Tabletop Duels, Daily Advent Doors, Snowglobe Shop, and Golden Family Rewards—flips to New Year’s on January 1!'
-              : 'Happy New Year! Enjoy 15 starlight games, Co-Op Raids, 2P Air Hockey, Starlight Vault Doors, Snowglobe Shop, and Golden Reward Tickets!'}
+              ? '24 games—including the Brain Teaser & Mastermind Wing, Co-Op Boss Raids, 180° Tabletop Duels, Advent Doors, Snowglobe Shop, and Family Rewards!'
+              : 'Happy New Year! Enjoy 24 starlight games—including Mastermind Brain Teasers, Co-Op Raids, 2P Air Hockey, Starlight Vault, and Family Rewards!'}
           </p>
           <div class="season-banner-controls">
             <span style="font-size:0.8rem; font-weight:800; opacity:0.85;">Theme:</span>

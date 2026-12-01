@@ -1,4 +1,4 @@
-const CACHE_NAME = 'holiday-wonder-arcade-v2';
+const CACHE_NAME = 'holiday-wonder-arcade-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -27,6 +27,15 @@ const ASSETS = [
   './js/games/dots-boxes.js',
   './js/games/checkers.js',
   './js/games/coop-boss.js',
+  './js/games/sleigh-jam.js',
+  './js/games/logic-grid.js',
+  './js/games/nonograms.js',
+  './js/games/codebreaker.js',
+  './js/games/sudoku.js',
+  './js/games/reversi.js',
+  './js/games/lights-out.js',
+  './js/games/tower-hanoi.js',
+  './js/games/laser-maze.js',
   './js/app.js'
 ];
 
