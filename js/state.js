@@ -35,7 +35,9 @@
     { id: 'fleet_admiral', icon: '🚢', name: 'Snowball Admiral', desc: 'Win a match of Snowball/Starlight Fleet.' },
     { id: 'advent_explorer', icon: '📅', name: 'Calendar Quester', desc: 'Complete 3+ Advent or New Year Doors.' },
     { id: 'globe_stylist', icon: '🔮', name: 'Snowglobe Designer', desc: 'Unlock a new item in the Workshop Shop!' },
-    { id: 'all_rounder', icon: '🌈', name: 'Grand Explorer', desc: 'Play at least 6 different games!' }
+    { id: 'brain_master', icon: '🧩', name: 'Mastermind Brainiac', desc: 'Play 3+ different Brain Teaser Wing puzzles!' },
+    { id: 'sudoku_pro', icon: '🔦', name: 'Optics & Sudoku Ace', desc: 'Solve a Holiday Sudoku or Laser Mirror Maze!' },
+    { id: 'all_rounder', icon: '🌈', name: 'Grand Explorer', desc: 'Play at least 8 different games!' }
   ];
 
   const RANKS = {
@@ -584,7 +586,11 @@
                           (p.adventOpened && p.adventOpened.newyear ? p.adventOpened.newyear.length : 0));
       if (totalDoors >= 3) grant('advent_explorer');
       if ((p.ownedItems || []).length > 5) grant('globe_stylist');
-      if (p.gamesPlayed.length >= 6) grant('all_rounder');
+      const brainIds = ['sleigh-jam', 'logic-grid', 'nonograms', 'codebreaker', 'sudoku', 'reversi', 'lights-out', 'tower-hanoi', 'laser-maze'];
+      const brainPlayed = (p.gamesPlayed || []).filter(g => brainIds.includes(g)).length;
+      if (brainPlayed >= 3) grant('brain_master');
+      if (won && (gameId === 'sudoku' || gameId === 'laser-maze')) grant('sudoku_pro');
+      if (p.gamesPlayed.length >= 8) grant('all_rounder');
 
       return unlocked;
     }

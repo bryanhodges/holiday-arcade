@@ -1,4 +1,4 @@
-const CACHE_NAME = 'holiday-wonder-arcade-v3';
+const CACHE_NAME = 'holiday-wonder-arcade-v4';
 const ASSETS = [
   './',
   './index.html',
